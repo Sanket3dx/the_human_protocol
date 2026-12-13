@@ -1,0 +1,47 @@
+openapi: 3.1.0
+info:
+  title: The Human Protocol API
+  version: 0.1.0
+  description: Initial health and dashboard contract. Content endpoints will be added with the editorial workflow.
+servers:
+  - url: http://localhost:8080
+paths:
+  /healthz:
+    get:
+      summary: Liveness check
+      responses:
+        '200':
+          description: Process is alive
+  /readyz:
+    get:
+      summary: Readiness check
+      responses:
+        '200':
+          description: Process is ready for requests
+  /api/v1/dashboard:
+    get:
+      summary: Initial public dashboard status
+      responses:
+        '200':
+          description: Dashboard status and published-data availability
+  /api/v1/anomalies:
+    get:
+      summary: List published anomaly cases
+      responses:
+        '200':
+          description: Published anomaly summaries
+  /api/v1/anomalies/{slug}:
+    get:
+      summary: Get one published anomaly case
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Published anomaly detail
+        '404':
+          description: Case not found
+
+# Development-only editorial routes are intentionally omitted until authentication and roles exist.

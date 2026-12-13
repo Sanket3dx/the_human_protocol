@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Search — The Human Protocol" description="Search The Human Protocol intelligence network." noindex>
+  <main class="search-page"><a class="back" href="/">← Command Center</a><p class="eyebrow">NETWORK SEARCH</p><h1>Search the intelligence archive.</h1><form action="/search" method="get"><input type="search" name="q" placeholder="Search briefings, anomalies, occupations…" autofocus /><button type="submit">SEARCH →</button></form><p class="note">Search indexing is being connected to published evidence. Drafts and unreviewed material are never shown publicly.</p></main>
+</BaseLayout>
+
+<style>
+  :global(*){box-sizing:border-box}:global(body){margin:0;background:#08090b;color:#e6edf3;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.search-page{width:min(900px,calc(100% - 2rem));margin:auto;padding:12vh 0}.back{color:#e63946;font:.65rem ui-monospace,monospace;text-decoration:none}.eyebrow{margin-top:5rem;color:#39ff88;font:600 .67rem ui-monospace,monospace;letter-spacing:.16em}.search-page h1{max-width:700px;margin:1rem 0 2rem;font-size:clamp(3rem,8vw,6rem);line-height:.95;letter-spacing:-.07em}.search-page form{display:flex;max-width:700px}.search-page input{min-width:0;flex:1;padding:1rem;border:1px solid #3b424a;background:#111317;color:#e6edf3;font: .8rem ui-monospace,monospace}.search-page button{border:1px solid #e63946;background:#e63946;color:#08090b;font:700 .7rem ui-monospace,monospace}.note{max-width:600px;color:#8b949e;font-size:.8rem;line-height:1.6}@media(max-width:500px){.search-page{padding-top:3rem}.search-page form{display:grid;gap:.5rem}.search-page button{padding:.8rem}}
+</style>

@@ -1,0 +1,5 @@
+---
+interface Props { tag: string; title: string; text: string; index: number }
+const { tag, title, text, index } = Astro.props;
+---
+<article class="card"><div class="card-meta"><span>{tag}</span><small>0{index}</small></div><h3>{title}</h3><p>{text}</p><a class="read-link" href="#methodology">Read status →</a></article>
