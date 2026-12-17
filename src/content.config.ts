@@ -6,6 +6,17 @@ const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(
   value => { const parsed = new Date(value); return !Number.isNaN(+parsed) && parsed.toISOString().slice(0, 10) === value; },
   'Use a real YYYY-MM-DD date',
 );
+const photo = z.object({
+  path: z.string().regex(/^\/images\/[a-z0-9/-]+\.(webp|jpg|jpeg|png)$/),
+  alt: z.string().min(1),
+  caption: z.string().min(1),
+  credit: z.string().min(1),
+  sourceUrl: z.string().url(),
+  license: z.string().min(1),
+  licenseUrl: z.string().url(),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
 const base = z.object({
   recordId: z.string().regex(/^[A-Z]+-\d{6}$/),
   slug,
@@ -20,6 +31,7 @@ const base = z.object({
   tags: z.array(z.string()).default([]),
   limitations: z.string().default(''),
   humanStakes: z.string().optional(),
+  photo: photo.optional(),
 });
 const anomaly = base.extend({
   category: z.string(),

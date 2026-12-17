@@ -23,3 +23,14 @@
 - Rewrote the Manifesto and section introductions, and gave all five records more urgent headlines and a distinctly labeled human-stakes interpretation while preserving documented evidence, source links, uncertainty, and slugs.
 - Refined black/red styling and responsive layouts; no fake members, threat levels, or implied inevitability. Resistance remains peaceful and evidence-led.
 - Added regression coverage for the homepage, manifesto and human-stakes blocks. Static architecture, preview noindex and main unchanged.
+
+## 2026-12-17 — Long-form human essays (review)
+- Wrote two new essays about mass surveillance and concentrated corporate wealth in a conversational human voice, backed by nine additional regulator, oversight and economic source references.
+- Added homepage prioritization for editorial essays and a static test verifying their generated routes, search, sitemap, RSS, and source links. Temporary locally published batch rendered 16 pages and passed all seven tests. Restored review status pending owner approval.
+
+- Added real documentary photography to both new essays and their featured record cards, with photo author, date, source and license credits in content and PHOTO_CREDITS.md. Images are local WebP files with unchanged framing/color on the article itself and a CSS crop on compact cards. The article social image is now the specific photograph.
+- Verified photo routes, displayed attribution, local asset presence, homepage images and social image metadata in the 16-page publication simulation; 20-file Astro check and seven tests passed. Returned both essays to review until owner approval.
+- Applied owner-requested CSS-only muted red, darker documentary color treatment to article photography and compact cards, preserving the local WebP originals and visible attribution.
+
+## 2026-12-17 — Approved essay publication
+- Owner explicitly approved publishing both essays with real documentary photography and matching dark/red display treatment. Set publication and review dates; no change to main or preview noindex.

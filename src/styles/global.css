@@ -34,3 +34,16 @@
 .manifesto-signature{margin:2.5rem 0;font-size:1.35rem;color:var(--accent)!important}
 @media(max-width:900px){.pressure-grid{grid-template-columns:1fr}.rally{align-items:flex-start;flex-direction:column;gap:1rem}}
 @media(max-width:620px){.resistance-hero{min-height:470px}.resistance-hero h1{font-size:clamp(2.45rem,9.5vw,3.5rem)}.resistance-hero:after{background:linear-gradient(90deg,#08090be8,#08090b85),linear-gradient(0deg,#08090bf0,transparent)}.resistance-hero .actions{flex-direction:column;align-items:stretch}.resistance-hero .btn{text-align:center}.pressure-card{padding:1.15rem}.manifesto-prose section{padding-left:1rem}}
+
+/* Documentary originals, with a restrained, reversible resistance color grade. */
+.editorial-photo{margin:1.65rem 0 2rem}
+.editorial-photo-frame{position:relative;isolation:isolate;overflow:hidden;border:1px solid #4d292f;background:#09090b}
+.editorial-photo-frame img{display:block;width:100%;height:auto;filter:saturate(.38) brightness(.74) contrast(1.12)}
+.editorial-photo-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(95,14,24,.32),transparent 60%),linear-gradient(0deg,rgba(8,9,11,.42),transparent 50%);box-shadow:inset 0 0 28px rgba(8,9,11,.24)}
+.editorial-photo figcaption{color:var(--muted);font: .76rem/1.55 system-ui,sans-serif;margin-top:.55rem;overflow-wrap:anywhere}
+.editorial-photo figcaption a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.editorial-photo figcaption a:hover{color:var(--text)}
+.editorial-photo-compact{margin:0 0 1rem}
+.editorial-photo-compact img{height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;filter:saturate(.3) brightness(.65) contrast(1.13)}
+.editorial-photo-compact .editorial-photo-frame::after{background:linear-gradient(125deg,rgba(112,16,28,.35),transparent 65%),linear-gradient(0deg,rgba(8,9,11,.5),transparent 65%)}
+.editorial-photo-compact figcaption{font-size:.69rem}

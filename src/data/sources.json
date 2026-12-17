@@ -98,5 +98,72 @@
     "url": "https://www.thesedonaconference.org/sites/default/files/meeting_paper/Moffet%20v%20AirCanada.pdf",
     "accessedAt": "2026-12-17",
     "publishedAt": "2024-02-14"
+  },
+  {
+    "id": "ftc-social-platform-surveillance-2024",
+    "title": "A Look Behind the Screens: Examining the Data Practices of Social Media and Video Streaming Services",
+    "publisher": "Federal Trade Commission",
+    "url": "https://www.ftc.gov/reports/look-behind-screens-examining-data-practices-social-media-video-streaming-services",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "ftc-social-platform-findings-2024",
+    "title": "FTC staff findings on surveillance by major social media and video streaming services",
+    "publisher": "Federal Trade Commission",
+    "url": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-staff-report-finds-large-social-media-video-streaming-companies-have-engaged-vast-surveillance",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "ftc-xmode-final-order-2024",
+    "title": "FTC final order restricting X-Mode/Outlogic's sharing and sale of sensitive location data",
+    "publisher": "Federal Trade Commission",
+    "url": "https://www.ftc.gov/news-events/news/press-releases/2024/04/ftc-finalizes-order-x-mode-successor-outlogic-prohibiting-it-sharing-or-selling-sensitive-location",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2024-04-11"
+  },
+  {
+    "id": "ohchr-privacy-digital-age-2022",
+    "title": "The right to privacy in the digital age (A/HRC/51/17)",
+    "publisher": "Office of the United Nations High Commissioner for Human Rights",
+    "url": "https://searchlibrary.ohchr.org/nanna/record/32083/files/2022-Encryption%2CPrivacy%2CSurveillance.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2022-08-04"
+  },
+  {
+    "id": "pclob-section702-2023",
+    "title": "Report on the surveillance program operated pursuant to Section 702 of the Foreign Intelligence Surveillance Act (2023)",
+    "publisher": "Privacy and Civil Liberties Oversight Board",
+    "url": "https://documents.pclob.gov/prod/Documents/OversightReport/e9e72454-4156-49b9-961a-855706216063/2023%20PCLOB%20702%20Report%20%28002%29.pdf#page=186",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "sp-dji-shadows-giants-2026",
+    "title": "In the Shadows of Giants",
+    "publisher": "S&P Dow Jones Indices",
+    "url": "https://www.spglobal.com/spdji/en/research/article/in-the-shadows-of-giants/",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2026-05-13"
+  },
+  {
+    "id": "cma-cloud-market-2025",
+    "title": "Cloud services market investigation: Summary of final decision",
+    "publisher": "UK Competition and Markets Authority",
+    "url": "https://assets.publishing.service.gov.uk/media/688b20e6ff8c05468cb7b120/summary_of_final_decision.pdf",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2025-07-31"
+  },
+  {
+    "id": "ftc-ai-partnerships-2025",
+    "title": "FTC Staff Report on AI Partnerships & Investments 6(b) Study",
+    "publisher": "Federal Trade Commission",
+    "url": "https://www.ftc.gov/reports/ftc-staff-report-ai-partnerships-investments-6b-study",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "fred-dfa-equities-2026q2",
+    "title": "Levels of Wealth by Wealth Percentile Groups: Corporate Equities and Mutual Fund Shares, Q2 2026",
+    "publisher": "Federal Reserve Board, via Federal Reserve Bank of St. Louis (FRED)",
+    "url": "https://fred.stlouisfed.org/release/tables?eid=813668&rid=453",
+    "accessedAt": "2026-12-17"
   }
 ]

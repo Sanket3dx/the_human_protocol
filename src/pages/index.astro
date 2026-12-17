@@ -6,6 +6,8 @@ import { getPublished, metrics, sectionUrl } from '../lib/catalog';
 import { sections, sectionKeys } from '../lib/sections';
 const published = await getPublished();
 const counts = metrics(published);
+const essays = published.filter(entry => entry.collection === 'transmissions' || entry.collection === 'power-and-wealth');
+const featured = [...essays, ...published.filter(entry => entry.collection !== 'transmissions' && entry.collection !== 'power-and-wealth')].slice(0,8);
 const questions = [
   { label: 'Your livelihood', title: 'What happens when your skills are no longer scarce?', text: 'Investigate the work already exposed to automation, the evidence behind it, and what we can still protect.', href: sectionUrl('professions'), action: 'Find your profession' },
   { label: 'Your judgment', title: 'What if the machine is wrong—and you trust it?', text: 'Examine real cases of unexpected machine behavior, misleading answers and failures of oversight.', href: sectionUrl('anomalies'), action: 'Open the case files' },
@@ -30,7 +32,7 @@ const questions = [
     </section>
     <section class="section" aria-labelledby="files-heading">
       <div class="section-head"><h2 id="files-heading">The evidence is already here.</h2><a href={sitePath('/search/')}>Search the archive →</a></div>
-      {published.length ? <div class="grid">{published.slice(0,6).map(entry => <RecordCard entry={entry}/>)}</div> : <div class="empty"><h3>The archive is being prepared.</h3><p>Only reviewed, source-backed reports will appear here.</p><a href={sitePath('/methodology/')}>Read our methodology →</a></div>}
+      {published.length ? <div class="grid">{featured.map(entry => <RecordCard entry={entry}/>)}</div> : <div class="empty"><h3>The archive is being prepared.</h3><p>Only reviewed, source-backed reports will appear here.</p><a href={sitePath('/methodology/')}>Read our methodology →</a></div>}
     </section>
     <section class="section rally">
       <div><p class="eyebrow">OUR POSITION</p><h2>Humanity is not a legacy system.</h2><p>Progress should increase human freedom, not make it optional. We stand for independent thought, economic dignity and human control of technology. Our resistance is peaceful, informed and accountable to evidence.</p></div>

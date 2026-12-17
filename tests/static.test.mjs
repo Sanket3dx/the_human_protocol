@@ -73,7 +73,7 @@ test('published JSON records generate indexed articles, sources and related link
     for (const id of record.sourceIds) {
       const source = byId.get(id);
       assert.ok(source, 'Unknown source: '+id);
-      assert.ok(html.includes('href="'+source.url.replaceAll('&','&amp;')+'"'), 'Missing source: '+id);
+      assert.ok(html.replaceAll(/&(?:amp|#x26|#38);/gi,'&').includes('href="'+source.url+'"'), 'Missing source: '+id);
     }
     for (const id of record.relatedIds) {
       const related = recordMap.get(id);
@@ -91,4 +91,51 @@ test('resistance homepage directs readers to available evidence and the manifest
     assert.ok(html.includes('href="'+base+'/'+route+'"'));
   }
   assert.match(read('manifesto/index.html'), /Our resistance is peaceful/);
+});
+
+test('published editorial essays render and appear in the archive and discovery feeds', () => {
+  const registry = JSON.parse(readFileSync(new URL('../src/data/sources.json',import.meta.url),'utf8'));
+  const byId = new Map(registry.map(s => [s.id,s]));
+  const essays = [
+    ['transmissions','mass-surveillance'],
+    ['power-and-wealth','who-owns-the-future'],
+  ];
+  for (const [section,slug] of essays) {
+    const path = new URL('../src/content/'+section+'/'+slug+'.md',import.meta.url);
+    if (!existsSync(path)) continue;
+    const markdown = readFileSync(path,'utf8');
+    const route = section+'/'+slug+'/';
+    if (!/^status: published$/m.test(markdown)) {
+      assert.equal(existsSync(new URL(route+'index.html',dist)),false);
+      continue;
+    }
+    const html = read(route+'index.html');
+    assert.ok(html.includes('rel="canonical" href="'+root+route+'"'));
+    assert.ok(html.includes('<h2>Limitations</h2>'));
+    assert.ok(html.includes('<h2>Sources</h2>'));
+    assert.ok(read('index.html').includes('href="'+base+'/'+route+'"'));
+    assert.ok(read('search/index.html').includes('href="'+base+'/'+route+'"'));
+    assert.ok(read('sitemap.xml').includes('<loc>'+root+route+'</loc>'));
+    if (section === 'transmissions') assert.ok(read('rss.xml').includes('<link>'+root+route+'</link>'));
+    const photo = markdown.match(/^  path: (\/images\/[^\s]+)$/m)?.[1];
+    if (photo) {
+      const photoSrc = base+photo;
+      assert.ok(existsSync(new URL(photo.slice(1),dist)));
+      assert.ok(html.includes('src="'+photoSrc+'"'));
+      assert.ok(html.includes('class="editorial-photo-frame"'));
+      assert.ok(html.includes('display toned'));
+      assert.ok(html.includes('property="og:image" content="'+root+photo.slice(1)+'"'));
+      assert.ok(html.includes('Wikimedia Commons'));
+      assert.ok(read('index.html').includes('src="'+photoSrc+'"'));
+      const licenseUrl = markdown.match(/^  licenseUrl: "([^"]+)"$/m)?.[1];
+      assert.ok(licenseUrl && html.includes('href="'+licenseUrl+'"'));
+    }
+    const sourceBlock = markdown.match(/^sourceIds:\n((?:  - [a-z0-9-]+\n)+)/m)?.[1];
+    assert.ok(sourceBlock);
+    for (const [,id] of sourceBlock.matchAll(/  - ([a-z0-9-]+)/g)) {
+      const source = byId.get(id);
+      assert.ok(source);
+      assert.ok(html.replaceAll(/&(?:amp|#x26|#38);/gi,'&').includes('href="'+source.url+'"'), 'Missing source: '+id);
+    }
+  }
 });

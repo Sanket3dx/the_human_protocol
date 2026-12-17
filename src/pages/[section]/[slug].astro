@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RecordCard from '../../components/RecordCard.astro';
+import ArticlePhoto from '../../components/ArticlePhoto.astro';
 import { getPublished, getSources, relatedRecords, sectionUrl, type RecordEntry } from '../../lib/catalog';
 import { sections } from '../../lib/sections';
 export async function getStaticPaths() {
@@ -15,13 +16,14 @@ const sources = getSources(entry);
 const related = relatedRecords(entry, await getPublished());
 const Content = (entry.collection === 'transmissions' || entry.collection === 'power-and-wealth') ? (await render(entry)).Content : undefined;
 ---
-<BaseLayout title={d.title+' — The Human Protocol'} description={d.summary} type="article" image={info.image} publishedAt={d.publishedAt} updatedAt={d.updatedAt}>
+<BaseLayout title={d.title+' — The Human Protocol'} description={d.summary} type="article" image={d.photo?.path ?? info.image} imageAlt={d.photo?.alt} publishedAt={d.publishedAt} updatedAt={d.updatedAt}>
   <main class="shell">
     <article class="prose">
       <a class="back" href={sectionUrl(entry.collection)}>← {info.label}</a>
       <p class="eyebrow">{d.recordId} / {info.label}</p>
       <h1>{d.title}</h1><p class="article-deck">{d.summary}</p>
       <p class="muted">Published {d.publishedAt} · Reviewed {d.reviewedAt}{d.updatedAt ? ' · Updated '+d.updatedAt : ''}</p>
+      {d.photo && <ArticlePhoto photo={d.photo}/>}
       {d.humanStakes && <aside class="human-stakes"><h2>What is at stake</h2>{paragraphs(d.humanStakes).map(p => <p>{p}</p>)}</aside>}
       {entry.collection === 'anomalies' && <>
         <p>Evidence type: {entry.data.evidenceType.replaceAll('-', ' ')} · Category: {entry.data.category}</p>

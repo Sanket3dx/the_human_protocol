@@ -1,9 +1,11 @@
 ---
 import { type RecordEntry, recordUrl } from '../lib/catalog';
 import { sections } from '../lib/sections';
+import ArticlePhoto from './ArticlePhoto.astro';
 const { entry } = Astro.props as { entry: RecordEntry };
 ---
 <article class="record-card">
+  {entry.data.photo && <ArticlePhoto photo={entry.data.photo} compact/>}
   <p class="eyebrow">{sections[entry.collection].label} · {entry.data.publishedAt}</p>
   <h3><a href={recordUrl(entry)}>{entry.data.title}</a></h3>
   <p>{entry.data.summary}</p>
