@@ -1,1 +1,102 @@
-[]
+[
+  {
+    "id": "peng-copilot-2023",
+    "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+    "publisher": "Peng et al. (arXiv preprint)",
+    "url": "https://arxiv.org/abs/2302.06590",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2023-02-13"
+  },
+  {
+    "id": "metr-developer-2025",
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "publisher": "METR",
+    "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2025-07-10"
+  },
+  {
+    "id": "metr-uplift-2026",
+    "title": "We are Changing our Developer Productivity Experiment Design",
+    "publisher": "METR",
+    "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2026-02-24"
+  },
+  {
+    "id": "bls-computer-projections",
+    "title": "Computers and Information Technology",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/emp/skills/computers-and-information-technology.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "bls-software-developers",
+    "title": "Software Developers, Quality Assurance Analysts, and Testers",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ooh/Computer-and-Information-Technology/Software-developers.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "qje-generative-ai-work",
+    "title": "Generative AI at Work",
+    "publisher": "Brynjolfsson, Li and Raymond; The Quarterly Journal of Economics",
+    "url": "https://doi.org/10.1093/qje/qjae044",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2025-02-04"
+  },
+  {
+    "id": "bls-customer-service",
+    "title": "Customer Service Representatives",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ooh/Office-and-Administrative-Support/Customer-service-representatives.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "alignment-faking-2024",
+    "title": "Alignment Faking in Large Language Models",
+    "publisher": "Anthropic and Redwood Research (arXiv preprint)",
+    "url": "https://arxiv.org/abs/2412.14093",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2024-12-18"
+  },
+  {
+    "id": "anthropic-alignment-faking",
+    "title": "Alignment faking in large language models",
+    "publisher": "Anthropic",
+    "url": "https://www.anthropic.com/research/alignment-faking",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2024-12-18"
+  },
+  {
+    "id": "alignment-faking-followup",
+    "title": "Why Do Some Language Models Fake Alignment While Others Don’t?",
+    "publisher": "Research authors (arXiv preprint)",
+    "url": "https://arxiv.org/abs/2506.18032",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2025-06-22"
+  },
+  {
+    "id": "openai-sycophancy-2025",
+    "title": "Sycophancy in GPT-4o: what happened and what we're doing about it",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/sycophancy-in-gpt-4o/",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2025-04-29"
+  },
+  {
+    "id": "openai-sycophancy-postmortem",
+    "title": "Expanding on what we missed with sycophancy",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/index/expanding-on-sycophancy/",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "moffatt-air-canada-2024",
+    "title": "Moffatt v. Air Canada, 2024 BCCRT 149 (copy of tribunal decision)",
+    "publisher": "British Columbia Civil Resolution Tribunal; PDF hosted by The Sedona Conference",
+    "url": "https://www.thesedonaconference.org/sites/default/files/meeting_paper/Moffet%20v%20AirCanada.pdf",
+    "accessedAt": "2026-12-17",
+    "publishedAt": "2024-02-14"
+  }
+]

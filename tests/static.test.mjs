@@ -47,3 +47,37 @@ test('all root-relative local navigation and image references resolve', () => {
     }
   }
 });
+
+test('published JSON records generate indexed articles, sources and related links', () => {
+  const registry = JSON.parse(readFileSync(new URL('../src/data/sources.json',import.meta.url),'utf8'));
+  const byId = new Map(registry.map(s => [s.id,s]));
+  const records = ['professions','anomalies'].flatMap(section =>
+    files(new URL('../src/content/'+section+'/',import.meta.url).pathname)
+      .filter(path => path.endsWith('.json'))
+      .map(path => ({section,...JSON.parse(readFileSync(path,'utf8'))}))
+      .filter(record => record.status === 'published')
+  );
+  const recordMap = new Map(records.map(r => [r.recordId,r]));
+  const sitemap = read('sitemap.xml');
+  const search = read('search/index.html');
+  for (const record of records) {
+    const route = record.section+'/'+record.slug+'/';
+    const html = read(route+'index.html');
+    assert.ok(html.includes('rel="canonical" href="'+root+route+'"'));
+    assert.ok(html.includes(record.recordId));
+    assert.ok(html.includes('<h2>Limitations</h2>'));
+    assert.ok(html.includes('<h2>Sources</h2>'));
+    assert.ok(sitemap.includes('<loc>'+root+route+'</loc>'));
+    assert.ok(search.includes('href="'+base+'/'+route+'"'));
+    for (const id of record.sourceIds) {
+      const source = byId.get(id);
+      assert.ok(source, 'Unknown source: '+id);
+      assert.ok(html.includes('href="'+source.url.replaceAll('&','&amp;')+'"'), 'Missing source: '+id);
+    }
+    for (const id of record.relatedIds) {
+      const related = recordMap.get(id);
+      if (!related) continue; // Cross-type Markdown records are validated by catalog and internal-link tests.
+      assert.ok(html.includes('href="'+base+'/'+related.section+'/'+related.slug+'/"'), 'Missing related record: '+id);
+    }
+  }
+});

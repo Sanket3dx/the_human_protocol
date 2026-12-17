@@ -1,0 +1,41 @@
+{
+  "recordId": "PRO-000003",
+  "slug": "customer-support-representative",
+  "title": "Customer Support",
+  "summary": "Generative AI can help agents resolve issues faster, particularly early in their careers. Automation also changes which customer interactions still need people.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "sourceIds": [
+    "qje-generative-ai-work",
+    "bls-customer-service"
+  ],
+  "relatedIds": [
+    "PRO-000002",
+    "ANM-000004",
+    "ANM-000003"
+  ],
+  "tags": [
+    "customer service",
+    "contact center",
+    "chatbots",
+    "employment",
+    "productivity"
+  ],
+  "limitations": "The field study concerns one company with an assistive tool, not an autonomous chatbot or the entire support industry. Its average productivity improvement does not establish a headcount reduction. BLS figures apply to the United States, combine AI and other changes, and are projections rather than a count of workers already displaced.",
+  "geography": "United States employment projections; enterprise customer-support field study",
+  "taxonomyCode": "US SOC 43-4051",
+  "affectedTasks": [
+    "Retrieving policy and product information, proposing answers, and summarizing conversations.",
+    "Triaging routine questions and routing common requests to self-service tools.",
+    "Drafting replies and translating or rephrasing messages for agents to check.",
+    "Handling escalations, exceptions, conflicting policy documents, and situations requiring accountability."
+  ],
+  "employmentEvidence": "A peer-reviewed study by Erik Brynjolfsson, Danielle Li, and Lindsey Raymond, published in 2025, examined the gradual introduction of an AI assistant, using data from 5,172 customer-support agents at a large enterprise software company. It offered proposed responses which agents could accept, edit, or ignore. The study measured an average 15% increase in issues resolved per hour, with greater benefits for less experienced and lower-skilled agents. The most experienced agents showed limited productivity gains and some small declines in quality measures.\n\nThe design matters: this system supported employees rather than replacing them. The findings show how a tool can transmit useful practices, shorten the learning curve, and alter the skill mix inside a team. They do not show how many jobs an organization will eliminate.\n\nFor the United States, the Bureau of Labor Statistics projects customer service representative employment to decrease 5% from 2025 to 2035. It nevertheless expects roughly 289,500 openings annually, from workers leaving the occupation or workforce. Self-service technology and automation are among the factors behind the projection.\n\nAn emerging operational challenge is reliability. A chatbot that gives a plausible but incorrect answer about refunds or eligibility can create financial harm, even when it reduces handling time. The Air Canada decision in the anomaly archive illustrates why verified policies and clear human escalation paths matter.",
+  "adaptation": [
+    "Develop expertise in complex issues, product policies, and high-consequence exceptions.",
+    "Learn to check suggested responses against approved knowledge sources before sending them.",
+    "Track resolution quality, incorrect commitments and escalation outcomes alongside speed.",
+    "Practice documenting ambiguous cases and communicating clearly with customers and specialist teams."
+  ]
+}

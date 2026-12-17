@@ -1,0 +1,43 @@
+{
+  "recordId": "PRO-000002",
+  "slug": "software-engineer",
+  "title": "Software Engineering",
+  "summary": "AI coding assistants are changing how software is written and reviewed. The evidence suggests uneven productivity effects, not a simple disappearance of the developer profession.",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "sourceIds": [
+    "peng-copilot-2023",
+    "metr-developer-2025",
+    "metr-uplift-2026",
+    "bls-computer-projections",
+    "bls-software-developers"
+  ],
+  "relatedIds": [
+    "PRO-000003",
+    "ANM-000003"
+  ],
+  "tags": [
+    "software engineering",
+    "coding assistants",
+    "automation",
+    "employment",
+    "productivity"
+  ],
+  "limitations": "The experiments examined different populations, tools, and tasks. They cannot establish a universal productivity effect, a causal AI-driven layoff rate, or future outcomes for Indian software engineers. U.S. BLS projections describe an entire occupation and incorporate several economic and technological influences. They are forecasts, not observed losses or guarantees.",
+  "geography": "United States employment projections; selected developer studies",
+  "taxonomyCode": "US SOC 15-1252 (software developers)",
+  "affectedTasks": [
+    "Generating routine code, scaffolding, and small implementations from specifications.",
+    "Drafting tests, documentation, and explanations of unfamiliar code.",
+    "Suggesting fixes during debugging, refactoring, or code review; validating the suggestions remains a human responsibility.",
+    "Designing and operating systems where security, correctness, integration, and business requirements are context dependent."
+  ],
+  "employmentEvidence": "A 2023 controlled experiment by Peng and colleagues found that participants given GitHub Copilot completed a specified JavaScript HTTP-server task 55.8% faster than participants without the tool. This was a bounded coding exercise, not a measurement of complete software delivery.\n\nMETR's July 2025 randomized study reached a contrasting result: 16 experienced open-source developers working across 246 tasks in repositories they knew took 19% longer when allowed to use early-2025 AI tools. Reviewing suggestions, integrating changes, and maintaining project standards can matter as much as generation speed. A February 2026 METR update suggested newer tools may be more helpful, while explaining that selection effects and task-timing difficulties made the size of the benefit uncertain.\n\nThe U.S. Bureau of Labor Statistics projects employment for software developers to grow 10.2% from 2025 to 2035, while the separate computer programmer occupation is projected to decline 7.3%. These classifications should not be combined or treated as a measure of jobs lost to AI.\n\nThe important exposure is therefore at the task level: when producing code becomes cheaper, requirements, technical judgment, architecture, security, and responsibility for running systems may become more important. This is an interpretation of the evidence, not a quantified labor-market prediction.",
+  "adaptation": [
+    "Measure completed, reviewed work rather than lines of generated code or apparent typing speed.",
+    "Practice reading and verifying code, defining acceptance criteria, writing tests, and diagnosing production failures.",
+    "Build system-design and domain expertise; retain ownership of correctness and security.",
+    "Use AI selectively and compare it against your own baseline on representative tasks."
+  ]
+}
