@@ -72,8 +72,23 @@ export function getPublished(): Promise<RecordEntry[]> {
 export function relatedRecords(entry: RecordEntry, published: RecordEntry[]) {
   return published.filter(other => entry.data.relatedIds.includes(other.data.recordId));
 }
+export function evidenceLabel(entry: RecordEntry) {
+  if (entry.collection === 'professions') return 'Employment & task evidence';
+  if (entry.collection === 'transmissions') return 'Privacy investigation';
+  if (entry.collection === 'power-and-wealth') return 'Economic analysis';
+  if (entry.data.evidenceType === 'controlled-experiment') return 'Controlled experiment';
+  if (entry.data.evidenceType === 'deployment-incident') return 'Deployment incident';
+  if (entry.data.evidenceType === 'allegation') return 'Documented allegation';
+  return 'Documented case file';
+}
+export function agendaAxis(entry: RecordEntry) {
+  if (entry.collection === 'professions') return 'Work';
+  if (entry.collection === 'transmissions') return 'Privacy';
+  if (entry.collection === 'power-and-wealth') return 'Ownership';
+  return 'Judgment';
+}
 export function searchRecords(published: RecordEntry[]) {
-  return published.map(e => ({ title: e.data.title, summary: e.data.summary, tags: [...e.data.tags, e.data.seo!.primaryKeyword, ...e.data.seo!.relatedKeywords], questions: e.data.seo!.questions.map(q => q.question), searchTitle: e.data.seo!.title, section: sections[e.collection].label, url: recordUrl(e) }));
+  return published.map(e => ({ title: e.data.title, summary: e.data.summary, tags: [...e.data.tags, e.data.seo!.primaryKeyword, ...e.data.seo!.relatedKeywords, agendaAxis(e)], questions: e.data.seo!.questions.map(q => q.question), searchTitle: e.data.seo!.title, section: sections[e.collection].label, url: recordUrl(e) }));
 }
 export function metrics(published: RecordEntry[]) {
   return { transmissions: published.filter(e => e.collection === 'transmissions').length,

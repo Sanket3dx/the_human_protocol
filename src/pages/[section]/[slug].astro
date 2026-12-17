@@ -5,7 +5,7 @@ import RecordCard from '../../components/RecordCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { sitePath } from '../../lib/paths';
 import ArticlePhoto from '../../components/ArticlePhoto.astro';
-import { getPublished, getSources, relatedRecords, sectionUrl, type RecordEntry } from '../../lib/catalog';
+import { agendaAxis, evidenceLabel, getPublished, getSources, relatedRecords, sectionUrl, type RecordEntry } from '../../lib/catalog';
 import { sections } from '../../lib/sections';
 export async function getStaticPaths() {
   return (await getPublished()).map(entry => ({ params: { section: entry.collection, slug: entry.data.slug }, props: { entry } }));
@@ -28,7 +28,8 @@ const Content = (entry.collection === 'transmissions' || entry.collection === 'p
       <h1>{d.title}</h1><p class="article-deck">{d.summary}</p>
       <p class="muted byline">By <a rel="author" href={sitePath('/methodology/')}>The Human Protocol</a> · Published <time datetime={d.publishedAt}>{d.publishedAt}</time> · Reviewed <time datetime={d.reviewedAt}>{d.reviewedAt}</time>{d.updatedAt && <> · Updated <time datetime={d.updatedAt}>{d.updatedAt}</time></>}</p>
       {d.photo && <ArticlePhoto photo={d.photo}/>}
-      {d.humanStakes && <aside class="human-stakes"><h2>What is at stake</h2>{paragraphs(d.humanStakes).map(p => <p>{p}</p>)}</aside>}
+      <div class="evidence-summary"><span>AGENDA AXIS: {agendaAxis(entry)}</span><span>EVIDENCE: {evidenceLabel(entry)}</span></div>
+      {d.humanStakes && <aside class="human-stakes"><h2>What this means for you</h2>{paragraphs(d.humanStakes).map(p => <p>{p}</p>)}</aside>}
       {entry.collection === 'anomalies' && <>
         <p>Evidence type: {entry.data.evidenceType.replaceAll('-', ' ')} · Category: {entry.data.category}</p>
         {entry.data.eventDate && <p>Record date: {entry.data.eventDate}</p>}

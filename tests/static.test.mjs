@@ -67,7 +67,7 @@ test('published JSON records generate indexed articles, sources and related link
     assert.ok(html.includes('rel="canonical" href="'+root+route+'"'));
     assert.ok(html.includes(record.recordId));
     assert.ok(html.includes('<h2>Limitations</h2>'));
-    if (record.humanStakes) assert.ok(html.includes('<h2>What is at stake</h2>'));
+    if (record.humanStakes) assert.ok(html.includes('<h2>What this means for you</h2>'));
     assert.ok(html.includes('<h2>Sources</h2>'));
     assert.ok(sitemap.includes('<loc>'+root+route+'</loc>'));
     assert.ok(search.includes('href="'+base+'/'+route+'"'));
@@ -90,6 +90,8 @@ test('resistance homepage directs readers to available evidence and the manifest
   assert.match(html, /AT WHAT COST/);
   assert.match(html, /Explore the evidence/);
   assert.match(html, /Intelligence feed/);
+  assert.match(html, /THE FOUR PRESSURES/);
+  for (const axis of ['Your livelihood','Your private life','Your ability to decide','Your economic freedom']) assert.match(html, new RegExp(axis));
   assert.doesNotMatch(html, /DESIGN PREVIEW/);
   assert.equal(existsSync(new URL('dashboard-preview/index.html',dist)),false);
   for (const route of ['professions/','anomalies/','manifesto/','search/']) {
@@ -158,6 +160,7 @@ test('all published articles contain distinctive SEO metadata, visible reader an
     assert.ok(description && description.length <= 200 && !descriptions.has(description),route);
     titles.add(title); descriptions.add(description);
     assert.match(html,/Questions and answers/);
+    assert.match(html,/What this means for you|EVIDENCE:/);
     assert.ok((html.match(/id="question-\d+"/g)||[]).length>=2,route);
     assert.match(html,/rel="author"/);
     assert.match(html,/aria-label="Breadcrumb"/);

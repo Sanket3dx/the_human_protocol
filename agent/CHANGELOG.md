@@ -44,3 +44,8 @@
 - Reframed the Manifesto around fear of dependence, concentrated ownership and control disguised as convenience.
 - Added a careful distinction between historical chattel slavery and the risk of indirect economic servitude: people formally free but materially unable to refuse systems they do not own or understand.
 - Kept the language peaceful, evidence-led and explicit that these are risks and warnings, not inevitable predictions.
+
+## 2026-12-17 — Four pressure axes
+- Added visible Work, Privacy, Judgment and Ownership axes to the command center.
+- Added evidence-status labels to feed cards and article pages; labels identify the type of evidence without creating unsupported risk scores.
+- Renamed article human-stakes blocks to “What this means for you” and included the agenda axis in each article.

@@ -1,5 +1,5 @@
 ---
-import { type RecordEntry, recordUrl } from '../lib/catalog';
+import { agendaAxis, evidenceLabel, type RecordEntry, recordUrl } from '../lib/catalog';
 import { sections } from '../lib/sections';
 import ArticlePhoto from './ArticlePhoto.astro';
 const { entry } = Astro.props as { entry: RecordEntry };
@@ -7,6 +7,7 @@ const { entry } = Astro.props as { entry: RecordEntry };
 <article class="record-card">
   {entry.data.photo && <ArticlePhoto photo={entry.data.photo} compact/>}
   <p class="eyebrow">{sections[entry.collection].label} · {entry.data.publishedAt}</p>
+  <p class="evidence-meta"><span>AXIS: {agendaAxis(entry)}</span><span>EVIDENCE: {evidenceLabel(entry)}</span></p>
   <h3><a href={recordUrl(entry)}>{entry.data.title}</a></h3>
   <p>{entry.data.summary}</p>
   {entry.data.tags.map(t => <span class="pill">{t}</span>)}
