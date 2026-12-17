@@ -1,0 +1,39 @@
+{
+  "recordId": "PRO-000006",
+  "slug": "paralegal-legal-assistant",
+  "title": "Paralegals: When legal research becomes instant",
+  "summary": "Legal work is built from documents, precedent and deadlines. If software can search and draft faster, who checks whether the answer is actually fit for a person’s case?",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "sourceIds": ["bls-paralegals-legal-assistants"],
+  "relatedIds": ["PRO-000005", "ANM-000004", "ANM-000003"],
+  "tags": ["paralegal", "legal technology", "document automation", "research", "employment"],
+  "limitations": "The BLS projection concerns the United States and includes technological change among several influences. It does not measure hallucinated legal authorities, the rules of a particular court or outcomes for legal workers in other countries.",
+  "geography": "United States employment projections",
+  "taxonomyCode": "US SOC 23-2011",
+  "affectedTasks": [
+    "Researching laws, regulations and legal articles relevant to a matter.",
+    "Gathering facts and organizing case files, exhibits and records.",
+    "Drafting correspondence, contracts and other legal documents for review.",
+    "Tracking filings, deadlines, client details and the difference between a plausible answer and a supportable one."
+  ],
+  "employmentEvidence": "The U.S. Bureau of Labor Statistics projects little or no change in paralegal and legal-assistant employment from 2025 to 2035, while estimating about 40,800 openings each year on average. Its outlook says technology, including AI, may make research and document preparation more efficient and reduce demand for some work.\n\nThat is an occupation-level forecast, not proof that a legal system can safely delegate judgment. A generated citation, omitted fact or wrong filing deadline can harm a client. The exposure is therefore concentrated in document-heavy tasks, while verification, organization, communication and accountability remain part of the job.",
+  "adaptation": [
+    "Verify every generated citation, quotation, deadline and factual assertion against the original record.",
+    "Build subject-matter knowledge so errors are easier to notice, not harder.",
+    "Learn document governance, privacy and secure handling of client information.",
+    "Preserve a clear human review trail for any material sent to a client, court or opposing counsel."
+  ],
+  "humanStakes": "A person seeking legal help cannot tell from a fluent paragraph whether the underlying authority is real. If the first line of review disappears, the client may carry the cost of a machine’s confidence.",
+  "seo": {
+    "title": "Will AI replace paralegals? Legal jobs and evidence",
+    "description": "Will AI replace paralegals and legal assistants? Examine legal research automation, document drafting and the US employment outlook.",
+    "primaryKeyword": "Will AI replace paralegals",
+    "relatedKeywords": ["AI legal assistant jobs", "legal research automation", "AI document review", "paralegal job outlook"],
+    "questions": [
+      {"question": "Will AI replace paralegals?", "answer": "The BLS projects little or no change in US paralegal employment from 2025 to 2035, while noting that technology may reduce demand for some research and document tasks. That forecast does not establish that legal support can operate safely without accountable human review."},
+      {"question": "What legal work is most exposed to AI?", "answer": "Searching documents, summarizing records and preparing routine drafts are more exposed to automation. Checking authorities, understanding the facts of a specific matter, protecting confidentiality and meeting procedural requirements still require careful review."}
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "recordId": "PRO-000008",
+  "slug": "bookkeeping-clerk",
+  "title": "Bookkeeping Clerks: The entry-level work that teaches a business",
+  "summary": "Routine records are exactly what software is good at. But when the first rung of accounting is automated, who learns how the numbers connect to real organizations?",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "sourceIds": ["bls-bookkeeping-clerks"],
+  "relatedIds": ["PRO-000005", "PRO-000003"],
+  "tags": ["bookkeeping", "accounting", "financial clerks", "automation", "employment"],
+  "limitations": "The BLS forecast is for the United States and attributes demand changes to technological change as well as other labor-market forces. It does not isolate generative AI or describe individual employers, countries or career paths.",
+  "geography": "United States employment projections",
+  "taxonomyCode": "US SOC 43-3031",
+  "affectedTasks": [
+    "Computing, classifying and recording financial data.",
+    "Reconciling accounts and maintaining complete records.",
+    "Preparing information for accountants, managers, tax work or audits.",
+    "Recognizing unusual entries and asking what happened outside the spreadsheet."
+  ],
+  "employmentEvidence": "The U.S. Bureau of Labor Statistics projects bookkeeping, accounting and auditing clerk employment to decline 6% from 2025 to 2035, while estimating about 144,100 openings each year on average because workers leave or change occupations. The BLS says software innovations have automated many tasks and may move remaining workers toward analysis and advice.\n\nThe number is a projection, not a guarantee for a particular person. It does reveal a structural concern: when data entry becomes cheaper, the routine work that once served as training may shrink before the analytical opportunities are available to everyone.",
+  "adaptation": [
+    "Learn reconciliation, controls, anomaly detection and the business meaning behind transactions.",
+    "Use accounting software without treating its classifications as unquestionable facts.",
+    "Build communication skills for explaining discrepancies to non-finance teams.",
+    "Protect financial records and understand access, retention and audit trails."
+  ],
+  "humanStakes": "A job can be both repetitive and educational. If software removes the repetitive entry work, it may also remove the practical path by which a new worker learns what a company is really doing.",
+  "seo": {
+    "title": "Will AI replace bookkeeping jobs? Employment evidence",
+    "description": "Will AI replace bookkeepers? Examine software automation, the US bookkeeping job outlook and the shift from data entry to analysis.",
+    "primaryKeyword": "Will AI replace bookkeeping jobs",
+    "relatedKeywords": ["AI bookkeeping automation", "bookkeeper job outlook", "accounting clerk automation", "future of bookkeeping"],
+    "questions": [
+      {"question": "Will AI replace bookkeeping jobs?", "answer": "Software is already automating parts of bookkeeping, and the BLS projects a 6% US employment decline from 2025 to 2035. That projection describes an occupation, not a certainty for every worker, and it also points toward more analytical responsibilities."},
+      {"question": "What bookkeeping tasks are most exposed to automation?", "answer": "Routine data entry, classification and repeated reconciliation are more exposed to software. Finding unusual transactions, understanding the business context and explaining a discrepancy still require judgment and communication."}
+    ]
+  }
+}

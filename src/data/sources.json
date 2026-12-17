@@ -53,6 +53,62 @@
     "accessedAt": "2026-12-17"
   },
   {
+    "id": "bls-graphic-designers",
+    "title": "Graphic Designers",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "bls-accountants-auditors",
+    "title": "Accountants and Auditors",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "bls-paralegals-legal-assistants",
+    "title": "Paralegals and Legal Assistants",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ooh/legal/paralegals-and-legal-assistants.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "bls-interpreters-translators",
+    "title": "Interpreters and Translators",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ooh/media-and-communication/interpreters-and-translators.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "bls-bookkeeping-clerks",
+    "title": "Bookkeeping, Accounting, and Auditing Clerks",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ooh/office-and-administrative-support/bookkeeping-accounting-and-auditing-clerks.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "bls-writers-authors",
+    "title": "Writers and Authors",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ooh/media-and-communication/writers-and-authors.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "bls-financial-analysts",
+    "title": "Financial Analysts",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "bls-secretaries-administrative-assistants",
+    "title": "Secretaries and Administrative Assistants",
+    "publisher": "U.S. Bureau of Labor Statistics",
+    "url": "https://www.bls.gov/ooh/office-and-administrative-support/secretaries-and-administrative-assistants.htm",
+    "accessedAt": "2026-12-17"
+  },
+  {
     "id": "alignment-faking-2024",
     "title": "Alignment Faking in Large Language Models",
     "publisher": "Anthropic and Redwood Research (arXiv preprint)",

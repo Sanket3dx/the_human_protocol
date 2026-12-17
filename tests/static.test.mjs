@@ -61,6 +61,9 @@ test('published JSON records generate indexed articles, sources and related link
   const recordMap = new Map(records.map(r => [r.recordId,r]));
   const sitemap = read('sitemap.xml');
   const search = read('search/index.html');
+  const professionRoutes = records.filter(record => record.section === 'professions').map(record => record.slug);
+  assert.equal(professionRoutes.length, 10);
+  for (const slug of professionRoutes) assert.ok(search.includes('href="'+base+'/professions/'+slug+'/"'));
   for (const record of records) {
     const route = record.section+'/'+record.slug+'/';
     const html = read(route+'index.html');

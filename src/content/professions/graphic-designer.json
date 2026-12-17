@@ -1,0 +1,39 @@
+{
+  "recordId": "PRO-000004",
+  "slug": "graphic-designer",
+  "title": "Graphic Design: When the first draft is almost free",
+  "summary": "Design software can now produce visual directions in seconds. What happens to the person whose value was once measured by how quickly they could make the first draft?",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "sourceIds": ["bls-graphic-designers"],
+  "relatedIds": ["PRO-000002", "PWR-000002"],
+  "tags": ["graphic design", "creative work", "image generation", "automation", "employment"],
+  "limitations": "The BLS outlook is for the United States and includes many forces beyond AI. It does not measure the effect of a particular image generator, freelance pricing, portfolio quality or outcomes for designers in India or elsewhere.",
+  "geography": "United States employment projections",
+  "taxonomyCode": "US SOC 27-1024",
+  "affectedTasks": [
+    "Producing initial visual concepts, layouts, illustrations and image variations.",
+    "Selecting type, color, images and composition for a defined communication goal.",
+    "Revising work after client or art-director feedback and preparing final files.",
+    "Translating an ambiguous brief into a coherent visual system that can survive real use."
+  ],
+  "employmentEvidence": "The U.S. Bureau of Labor Statistics projects graphic-designer employment to decline 2% from 2025 to 2035, while estimating about 16,000 openings per year on average because workers leave or change occupations. The BLS discussion says automated design tools may make designers more productive and reduce the number of workers needed, while continued digital activity still creates demand for layouts and branding.\n\nThat projection is not a count of jobs already lost to generative image systems. It does show why the first draft, routine production and low-cost variation may become easier to purchase. The remaining value may move toward creative direction, context, brand judgment, accessibility and responsibility for what an image communicates.",
+  "adaptation": [
+    "Keep ownership of the brief, audience, visual system and final decision—not only the prompt.",
+    "Build skills in art direction, typography, accessibility, research and brand consistency.",
+    "Show how your work improved a real outcome rather than only displaying polished outputs.",
+    "Use generated variations as material to evaluate, revise and reject when they do not serve the message."
+  ],
+  "humanStakes": "A designer may not lose work because a machine creates one beautiful image. The pressure arrives when a client decides that the first draft should cost almost nothing, and every later revision is treated as a commodity. The fear is about bargaining power as much as software.",
+  "seo": {
+    "title": "Will AI replace graphic designers? Jobs and evidence",
+    "description": "Will AI replace graphic designers? Examine the US job outlook, automated design tasks and the human judgment that remains difficult to commoditize.",
+    "primaryKeyword": "Will AI replace graphic designers",
+    "relatedKeywords": ["AI graphic design jobs", "generative AI designers", "graphic designer job outlook", "AI image generation careers"],
+    "questions": [
+      {"question": "Will AI replace graphic designers?", "answer": "AI can reduce the time and cost of producing some visual drafts, but that is not evidence that the whole occupation disappears. Brief interpretation, visual systems, accessibility, client communication and accountability remain part of the work."},
+      {"question": "Are graphic design jobs declining?", "answer": "The US Bureau of Labor Statistics projects a 2% decline in graphic-designer employment from 2025 to 2035, while still projecting about 16,000 openings annually. The forecast includes more than AI and does not describe every country."}
+    ]
+  }
+}

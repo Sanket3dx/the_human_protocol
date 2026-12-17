@@ -1,0 +1,39 @@
+{
+  "recordId": "PRO-000010",
+  "slug": "financial-analyst",
+  "title": "Financial Analysts: When the forecast has a machine behind it",
+  "summary": "Financial analysis already turns data into a story about the future. If software can generate the model and the memo, where does responsibility for the judgment remain?",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "sourceIds": ["bls-financial-analysts"],
+  "relatedIds": ["PRO-000005", "PWR-000002"],
+  "tags": ["financial analysis", "investment", "forecasting", "automation", "employment"],
+  "limitations": "The BLS outlook is a United States projection and does not isolate AI from market growth, regulation, interest rates, firm strategy or other technologies. It does not predict individual analyst performance or investment outcomes.",
+  "geography": "United States employment projections",
+  "taxonomyCode": "US SOC 13-2051",
+  "affectedTasks": [
+    "Researching economic, business and industry trends.",
+    "Evaluating financial data and building forecasts or valuation models.",
+    "Preparing reports and recommendations for businesses or investors.",
+    "Explaining assumptions, uncertainty and downside risk when evidence conflicts."
+  ],
+  "employmentEvidence": "The U.S. Bureau of Labor Statistics projects financial-analyst employment to grow 7% from 2025 to 2035, faster than the average for all occupations. The BLS describes work that combines research, financial data, forecasts and recommendations.\n\nA growing occupation can still experience task-level automation. Software may prepare a model or first-pass report, but the value of an analyst depends on choosing relevant evidence, challenging assumptions and explaining what a forecast cannot know. The BLS projection is not an AI productivity study or a guarantee of demand for every analyst.",
+  "adaptation": [
+    "Learn to audit models, assumptions and data provenance rather than only operate tools.",
+    "Develop domain knowledge that helps distinguish a meaningful signal from a convenient number.",
+    "Communicate uncertainty clearly when a recommendation could move money or jobs.",
+    "Keep confidential financial data out of unapproved external systems."
+  ],
+  "humanStakes": "A forecast can look objective because it contains numbers. If the machine chooses the assumptions, the analyst may become the person who gives institutional confidence to a decision nobody truly understands.",
+  "seo": {
+    "title": "Will AI replace financial analysts? Jobs and evidence",
+    "description": "Will AI replace financial analysts? Explore forecasting automation, model judgment and the US employment projection for financial analysis careers.",
+    "primaryKeyword": "Will AI replace financial analysts",
+    "relatedKeywords": ["AI finance jobs", "financial analyst automation", "AI investment research", "financial analyst job outlook"],
+    "questions": [
+      {"question": "Will AI replace financial analysts?", "answer": "The BLS projects US financial-analyst employment to grow 7% from 2025 to 2035, but that does not rule out automation of models, summaries and routine research. The occupation may grow while the tasks and skills inside it change."},
+      {"question": "What financial-analysis tasks can AI assist with?", "answer": "Data gathering, comparison, model setup and first-pass reporting are candidates for assistance. Selecting evidence, challenging assumptions, explaining uncertainty and accepting responsibility for a recommendation remain human judgment tasks."}
+    ]
+  }
+}

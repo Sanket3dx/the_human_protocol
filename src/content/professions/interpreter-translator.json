@@ -1,0 +1,39 @@
+{
+  "recordId": "PRO-000007",
+  "slug": "interpreter-translator",
+  "title": "Interpreters and Translators: When language is treated like a utility",
+  "summary": "A machine can produce a fluent sentence without understanding the person who must live with its consequences. What disappears when translation becomes a button?",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "sourceIds": ["bls-interpreters-translators"],
+  "relatedIds": ["PRO-000003", "ANM-000004"],
+  "tags": ["translation", "interpreting", "language technology", "communication", "employment"],
+  "limitations": "The BLS outlook is for the United States and does not measure the quality, pay or availability of language work in India or other countries. Machine translation performance varies by language, domain, accent, privacy setting and consequence of error.",
+  "geography": "United States employment projections",
+  "taxonomyCode": "US SOC 27-3091",
+  "affectedTasks": [
+    "Converting meaning, tone and cultural references between languages.",
+    "Interpreting spoken or signed communication in settings where timing matters.",
+    "Building and checking terminology for medical, legal, technical or public-service work.",
+    "Maintaining confidentiality and noticing when a literal translation changes the meaning."
+  ],
+  "employmentEvidence": "The U.S. Bureau of Labor Statistics projects interpreter and translator employment to grow 2% from 2025 to 2035, with about 6,000 openings each year on average. The BLS describes machine translation software that automatically generates text and is then reviewed by translators in a post-editing process.\n\nThis is a clear example of task change without a simple replacement conclusion. A draft translation may be inexpensive, but a court, hospital or family still needs someone who can understand context, protect confidentiality and take responsibility when a sentence can change a person’s choices.",
+  "adaptation": [
+    "Build deep subject-matter expertise in medical, legal, technical or public-service domains.",
+    "Use translation tools as drafts and maintain a deliberate terminology and quality-review process.",
+    "Develop interpreting, cultural mediation and client-communication skills that do not reduce to text conversion.",
+    "Protect sensitive documents from tools that retain or reuse input data."
+  ],
+  "humanStakes": "Language is not only a sequence of equivalent words. In a hospital, courtroom or immigration office, a small error can change what someone understands about their own life.",
+  "seo": {
+    "title": "Will AI replace translators? Language jobs and evidence",
+    "description": "Will AI replace translators and interpreters? Explore machine translation, post-editing, high-stakes language work and the US job outlook.",
+    "primaryKeyword": "Will AI replace translators",
+    "relatedKeywords": ["AI translation jobs", "machine translation careers", "AI interpreter risks", "translator job outlook"],
+    "questions": [
+      {"question": "Will AI replace translators and interpreters?", "answer": "Machine translation can draft text and reduce the time spent on routine work, but the BLS outlook does not show the occupation disappearing. Context, culture, confidentiality and high-stakes human communication still require skilled review."},
+      {"question": "What is post-editing in machine translation?", "answer": "Post-editing is the process of reviewing and correcting machine-generated translation so that meaning, tone, terminology and accuracy are fit for the intended use. It shifts work rather than proving that human language expertise is unnecessary."}
+    ]
+  }
+}

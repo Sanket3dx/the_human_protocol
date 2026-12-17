@@ -1,0 +1,39 @@
+{
+  "recordId": "PRO-000005",
+  "slug": "accountant-auditor",
+  "title": "Accountants and Auditors: When the ledger starts explaining itself",
+  "summary": "Software can classify transactions and surface patterns. If routine accounting becomes easier to automate, does the profession become smaller—or more responsible?",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "sourceIds": ["bls-accountants-auditors"],
+  "relatedIds": ["PRO-000008", "PRO-000002", "PWR-000002"],
+  "tags": ["accounting", "auditing", "finance", "automation", "employment"],
+  "limitations": "The BLS outlook is a United States projection and does not isolate AI from other technologies, regulation, business cycles or outsourcing. It does not predict individual salaries, licensing outcomes or the future of accounting in India.",
+  "geography": "United States employment projections",
+  "taxonomyCode": "US SOC 13-2011",
+  "affectedTasks": [
+    "Preparing and examining financial records and reports.",
+    "Reconciling entries, testing controls and identifying inconsistencies.",
+    "Explaining financial information to managers, clients, regulators or investors.",
+    "Applying professional judgment when records are incomplete or a decision has consequences."
+  ],
+  "employmentEvidence": "The U.S. Bureau of Labor Statistics projects employment for accountants and auditors to grow 5% from 2025 to 2035, with about 115,300 openings each year on average. The BLS also says cloud computing, AI and other platforms may automate routine accounting tasks such as data entry, making advisory and analytical duties more prominent.\n\nThe contrast matters. A positive occupation-level forecast can coexist with painful changes to entry-level work if the tasks used to learn the profession are automated first. The projection does not establish that AI will reduce the total number of accountants, and it does not make the transition equal for every worker.",
+  "adaptation": [
+    "Learn to test automated outputs against source documents, controls and accounting standards.",
+    "Develop skills in explaining uncertainty, advising decision-makers and investigating anomalies.",
+    "Protect confidentiality and understand how financial data moves through software vendors.",
+    "Treat AI as a proposed assistant whose work requires professional responsibility."
+  ],
+  "humanStakes": "The quiet danger is not that every accountant vanishes. It is that the apprenticeship changes: fewer people learn by performing the routine work that once taught them how a business actually records reality.",
+  "seo": {
+    "title": "Will AI replace accountants? Jobs and evidence",
+    "description": "Will AI replace accountants and auditors? Compare US employment projections with the routine accounting tasks that AI and software may automate.",
+    "primaryKeyword": "Will AI replace accountants",
+    "relatedKeywords": ["AI accounting jobs", "AI auditing automation", "accountant job outlook", "automation in accounting"],
+    "questions": [
+      {"question": "Will AI replace accountants and auditors?", "answer": "The BLS projects accountant and auditor employment to grow in the United States from 2025 to 2035. It also expects routine tasks to become more automated, which may change entry-level work and increase the importance of analysis, advice and professional judgment."},
+      {"question": "Which accounting tasks can AI automate?", "answer": "Data entry, classification and other routine processing are more exposed to software automation. That does not remove the need to check records, investigate exceptions, apply standards and take responsibility for a filed report."}
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "recordId": "PRO-000009",
+  "slug": "writer-author",
+  "title": "Writers and Authors: When words become infinitely cheap",
+  "summary": "A machine can produce a paragraph before a writer has finished thinking. If text is abundant, what becomes scarce—and who is still paid to find the truth?",
+  "status": "published",
+  "publishedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "sourceIds": ["bls-writers-authors"],
+  "relatedIds": ["PRO-000004", "ANM-000003"],
+  "tags": ["writing", "content", "generative AI", "media", "employment"],
+  "limitations": "The BLS outlook covers the United States and is not a direct measurement of generative-AI adoption, freelance rates, publishing economics or the quality of machine-produced text. Writer and author work varies substantially by medium and audience.",
+  "geography": "United States employment projections",
+  "taxonomyCode": "US SOC 27-3043",
+  "affectedTasks": [
+    "Researching facts, sources and lived detail before writing.",
+    "Developing a structure, voice and argument for a particular audience.",
+    "Drafting, revising and editing text for accuracy, tone and consequence.",
+    "Making editorial choices when the available information is incomplete or contradictory."
+  ],
+  "employmentEvidence": "The U.S. Bureau of Labor Statistics projects little or no change in writer and author employment from 2025 to 2035. Its occupational description emphasizes research, developing content for many media and revising work for a purpose and audience.\n\nThe projection does not measure the effect of generative AI on commissioning, freelance rates or public trust. The task exposure is obvious in first drafts and routine rewrites, but a fluent draft is not the same as verified reporting, distinctive experience or responsibility for a claim.",
+  "adaptation": [
+    "Keep source verification, interviewing, subject knowledge and editorial judgment at the center of the work.",
+    "Build a recognizable point of view and a record of accurate, useful reporting.",
+    "Use AI for bounded assistance while checking every factual assertion and preserving confidential material.",
+    "Learn audience, distribution and multimedia skills without letting volume replace quality."
+  ],
+  "humanStakes": "When words become cheap, the pressure moves to the writer: produce more, faster, for less. The public then has to live with an information system where polished language can hide the absence of reporting.",
+  "seo": {
+    "title": "Will AI replace writers? Content jobs and evidence",
+    "description": "Will AI replace writers and authors? Examine generative text, research and editing tasks, and the US employment outlook for writing work.",
+    "primaryKeyword": "Will AI replace writers",
+    "relatedKeywords": ["AI writing jobs", "generative AI content careers", "future of authors", "AI journalism risks"],
+    "questions": [
+      {"question": "Will AI replace writers and authors?", "answer": "AI can produce drafts and variations quickly, but the BLS projects little or no change in US writer and author employment from 2025 to 2035. The forecast does not measure pay or commissioning, and it cannot determine whether generated text is accurate or worth reading."},
+      {"question": "What writing tasks are most exposed to generative AI?", "answer": "Routine drafts, summaries and rewrites are easier to automate than reporting, original research, interviewing, source verification and editorial responsibility. Exposure changes the economics of a task without proving that the whole profession disappears."}
+    ]
+  }
+}

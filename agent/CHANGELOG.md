@@ -60,3 +60,8 @@
 - Added a public Corrections and Updates page, visible RSS return-visit calls to action, and share links for LinkedIn, X and email on article pages.
 - Added question-led discovery links to the homepage and promoted the tracker in navigation, footer and feed links to strengthen internal linking and search intent coverage.
 - Added tracker/corrections routes to the sitemap and expanded static regression coverage. Preview remains `noindex`; no email provider or indexing change was made.
+
+## 2026-12-17 — Profession search expansion
+- Added eight published, source-backed profession dossiers: graphic designers, accountants and auditors, paralegals, interpreters and translators, bookkeeping clerks, writers and authors, financial analysts, and secretaries/administrative assistants.
+- Added eight official BLS source records and distinct question-led SEO targets. The profession index now contains ten searchable records.
+- Each dossier distinguishes task exposure from occupation-level employment projections and states its U.S.-scope limitations. No unsupported global or India-specific labor-market claims were added.
