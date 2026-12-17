@@ -9,11 +9,8 @@ const { photo, compact = false } = Astro.props;
 ---
 <figure class:list={['editorial-photo', {'editorial-photo-compact': compact}]}>
   <div class="editorial-photo-frame"><img src={sitePath(photo.path)} alt={photo.alt} width={photo.width} height={photo.height} loading={compact ? 'lazy' : 'eager'} decoding="async" /></div>
-  <figcaption>
-    {compact ? <small><a href={photo.sourceUrl} title={photo.credit}>Photo: {photo.credit}</a> · <a href={photo.licenseUrl}>{photo.license}</a> · Cropped / toned</small> : <>
-
-    {!compact && <span>{photo.caption} </span>}
-    <a href={photo.sourceUrl}>{photo.credit}</a> · <a href={photo.licenseUrl}>{photo.license}</a> · Resized and converted to WebP; display toned{compact ? ' and cropped in preview' : ''}.
-    </>}
-  </figcaption>
+  {!compact && <figcaption id="image-credits">
+    <span>{photo.caption} </span>
+    <a href={photo.sourceUrl}>{photo.credit}</a> · <a href={photo.licenseUrl}>{photo.license}</a> · Resized and converted to WebP; display toned and cropped in previews.
+  </figcaption>}
 </figure>
