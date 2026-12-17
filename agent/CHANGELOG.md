@@ -54,3 +54,9 @@
 - Added static responsive bar charts and metric panels to the dashboard and relevant article pages.
 - Visualized BLS 2025–2035 occupation projections, Federal Reserve corporate-equity ownership shares, the QJE customer-support productivity result and CMA cloud-market concentration.
 - Every visualization links to the repository's source registry and states its denominator, geography or limitation where needed. No unsupported aggregate fear/risk score was introduced.
+
+## 2026-12-17 — Audience and trust growth pack
+- Added an evidence-only Incident Tracker that reuses published anomaly and privacy records, clearly separating controlled experiments, deployed incidents and investigations.
+- Added a public Corrections and Updates page, visible RSS return-visit calls to action, and share links for LinkedIn, X and email on article pages.
+- Added question-led discovery links to the homepage and promoted the tracker in navigation, footer and feed links to strengthen internal linking and search intent coverage.
+- Added tracker/corrections routes to the sitemap and expanded static regression coverage. Preview remains `noindex`; no email provider or indexing change was made.

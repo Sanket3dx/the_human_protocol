@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { sitePath } from '../lib/paths';
+const breadcrumbs = [{ name: 'Home', path: '/' }, { name: 'Corrections', path: '/corrections/' }];
+---
+<BaseLayout title="Corrections and updates — The Human Protocol" description="How The Human Protocol records corrections, withdrawals, source updates and changes to published investigations." breadcrumbs={breadcrumbs} pageType="AboutPage">
+  <main class="shell"><Breadcrumbs items={breadcrumbs}/><article class="prose">
+    <p class="eyebrow">EDITORIAL ACCOUNTABILITY</p>
+    <h1>If we get it wrong, the record should show it.</h1>
+    <p class="article-deck">Evidence changes. Sources are revised. A careful publication makes those changes visible instead of quietly rewriting the past.</p>
+    <h2>What we correct</h2>
+    <p>We correct factual errors, broken source links, wrong dates, misleading descriptions and claims that go beyond the evidence. A correction may update the article, its source list, its search description or its visualizations.</p>
+    <h2>How updates appear</h2>
+    <p>Published records carry publication, review and update dates. When a material change is made, the article's limitation or source section should explain what changed. The repository history preserves the implementation record.</p>
+    <h2>When we withdraw a record</h2>
+    <p>We withdraw a record when its central claim cannot be supported, a source is materially unreliable, or keeping it public would mislead readers. Withdrawn records are excluded from the public archive, sitemap and RSS feed.</p>
+    <h2>How to report an error</h2>
+    <p>For now, send a reproducible report through the project's <a href="https://github.com/Sanket3dx/the_human_protocol/issues" rel="noopener noreferrer">GitHub issue tracker</a>. Include the page URL, the exact claim, the original source and the correction you recommend. We do not promise to adopt every request, but every evidence-based report should be reviewable.</p>
+    <p><a href={sitePath('/methodology/')}>Read the full methodology →</a></p>
+  </article></main>
+</BaseLayout>

@@ -8,7 +8,7 @@ const files = dir => readdirSync(dir,{withFileTypes:true}).flatMap(e => e.isDire
 const origin = process.env.SITE_ORIGIN || 'https://humanprotocol.net';
 const base = (process.env.SITE_BASE || '').replace(/\/+$/, '');
 const root = origin.replace(/\/+$/, '') + base + '/';
-const paths = ['','transmissions/','professions/','anomalies/','power-and-wealth/','manifesto/','methodology/','search/'];
+const paths = ['','transmissions/','professions/','anomalies/','power-and-wealth/','manifesto/','methodology/','tracker/','corrections/','search/'];
 
 test('static core routes emit HTML with one canonical and no backend dependency', () => {
   for (const path of paths) {
@@ -96,12 +96,16 @@ test('resistance homepage directs readers to available evidence and the manifest
   assert.match(html, /US employment projections/);
   assert.match(html, /Measured ownership of corporate equities/);
   assert.match(html, /Source-backed visualization/i);
+  assert.match(html, /QUESTIONS PEOPLE ARE ASKING/);
+  assert.match(html, /Keep the evidence close/);
   assert.doesNotMatch(html, /DESIGN PREVIEW/);
   assert.equal(existsSync(new URL('dashboard-preview/index.html',dist)),false);
-  for (const route of ['professions/','anomalies/','manifesto/','search/']) {
+  for (const route of ['professions/','anomalies/','manifesto/','tracker/','corrections/','search/']) {
     assert.ok(html.includes('href="'+base+'/'+route+'"'));
   }
   assert.match(read('manifesto/index.html'), /Our resistance is peaceful/);
+  assert.match(read('tracker/index.html'), /Published signals/);
+  assert.match(read('corrections/index.html'), /If we get it wrong/);
 });
 
 test('published editorial essays render and appear in the archive and discovery feeds', () => {
@@ -167,6 +171,8 @@ test('all published articles contain distinctive SEO metadata, visible reader an
     assert.match(html,/What this means for you|EVIDENCE:/);
     assert.ok((html.match(/id="question-\d+"/g)||[]).length>=2,route);
     assert.match(html,/rel="author"/);
+    assert.match(html,/Share this investigation/);
+    assert.match(html,/Subscribe via RSS/);
     assert.match(html,/aria-label="Breadcrumb"/);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
     const article = graph.find(n=>n['@type']==='Article'), page = graph.find(n=>n['@type']==='WebPage'), trail = graph.find(n=>n['@type']==='BreadcrumbList');

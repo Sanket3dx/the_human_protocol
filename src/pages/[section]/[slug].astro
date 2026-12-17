@@ -5,6 +5,8 @@ import RecordCard from '../../components/RecordCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { sitePath } from '../../lib/paths';
 import ArticlePhoto from '../../components/ArticlePhoto.astro';
+import ShareLinks from '../../components/ShareLinks.astro';
+import StayInformed from '../../components/StayInformed.astro';
 import DataBarChart from '../../components/DataBarChart.astro';
 import DataMetric from '../../components/DataMetric.astro';
 import { agendaAxis, evidenceLabel, getPublished, getSources, relatedRecords, sectionUrl, type RecordEntry } from '../../lib/catalog';
@@ -29,6 +31,7 @@ const Content = (entry.collection === 'transmissions' || entry.collection === 'p
       <p class="eyebrow">{d.recordId} / {info.label}</p>
       <h1>{d.title}</h1><p class="article-deck">{d.summary}</p>
       <p class="muted byline">By <a rel="author" href={sitePath('/methodology/')}>The Human Protocol</a> · Published <time datetime={d.publishedAt}>{d.publishedAt}</time> · Reviewed <time datetime={d.reviewedAt}>{d.reviewedAt}</time>{d.updatedAt && <> · Updated <time datetime={d.updatedAt}>{d.updatedAt}</time></>}</p>
+      <ShareLinks title={d.title}/>
       {d.photo && <ArticlePhoto photo={d.photo}/>}
       <div class="evidence-summary"><span>AGENDA AXIS: {agendaAxis(entry)}</span><span>EVIDENCE: {evidenceLabel(entry)}</span></div>
       {d.humanStakes && <aside class="human-stakes"><h2>What this means for you</h2>{paragraphs(d.humanStakes).map(p => <p>{p}</p>)}</aside>}
@@ -57,6 +60,7 @@ const Content = (entry.collection === 'transmissions' || entry.collection === 'p
       <h2>Limitations</h2>{paragraphs(d.limitations).map(p => <p>{p}</p>)}
       <h2>Sources</h2><ol class="source-list">{sources.map(source => <li><a href={source.url}>{source.title}</a><br/><span class="muted">{source.publisher} · Accessed {source.accessedAt}{source.publishedAt ? ' · Published '+source.publishedAt:''}</span></li>)}</ol>
       {related.length > 0 && <section class="section"><h2>Follow the evidence</h2><div class="record-list">{related.map(record => <RecordCard entry={record}/>)}</div></section>}
+      <StayInformed compact/>
     </article>
   </main>
 </BaseLayout>

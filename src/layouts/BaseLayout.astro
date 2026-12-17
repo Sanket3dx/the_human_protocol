@@ -31,7 +31,7 @@ const height = imageHeight ?? imageInfo?.height;
 const alt = imageAlt ?? imageInfo?.alt;
 const isPreview = import.meta.env.PUBLIC_PREVIEW !== 'false';
 const blocked = noindex || isPreview;
-const nav = [{label:'Command Center', href:sitePath('/')}, ...sectionKeys.map(k => ({ label:sections[k].label, href:sitePath('/')+k+'/' })), {label:'Manifesto',href:sitePath('/manifesto/')}];
+const nav = [{label:'Command Center', href:sitePath('/')}, ...sectionKeys.map(k => ({ label:sections[k].label, href:sitePath('/')+k+'/' })), {label:'Incident Tracker',href:sitePath('/tracker/')}, {label:'Manifesto',href:sitePath('/manifesto/')}];
 const root = absolute('/');
 const organization = {'@type':'Organization','@id':root+'#organization',name:'The Human Protocol',url:root,logo:{'@type':'ImageObject',url:absolute('/favicon.png')},description:'Independent editorial project examining AI, human autonomy and economic power.'};
 const website = {'@type':'WebSite','@id':root+'#website',name:'The Human Protocol',url:root,inLanguage:'en',publisher:{'@id':organization['@id']}};
@@ -59,6 +59,7 @@ const schema = {'@context':'https://schema.org','@graph':[organization,website,p
   <meta property="og:description" content={description}/>
   <meta property="og:url" content={canonical.href}/>
   <meta property="og:image" content={socialImage}/>
+  <meta property="og:locale" content="en_US"/>
   {alt && <meta property="og:image:alt" content={alt}/>}
   {width && <meta property="og:image:width" content={String(width)}/>}
   {height && <meta property="og:image:height" content={String(height)}/>}
@@ -89,7 +90,7 @@ const schema = {'@context':'https://schema.org','@graph':[organization,website,p
   <div id="main" tabindex="-1"><slot/></div>
   <footer class="site-footer">
     <span>THE HUMAN PROTOCOL <span class="muted">/ Stay aware. Stay independent. Remain human.</span></span>
-    <div><a href={sitePath('/methodology/')}>Methodology & editorial policy</a><a href={sitePath('/manifesto/')}>Manifesto</a><a href={sitePath('/rss.xml')}>RSS</a></div>
+    <div><a href={sitePath('/tracker/')}>Incident tracker</a><a href={sitePath('/methodology/')}>Methodology &amp; editorial policy</a><a href={sitePath('/corrections/')}>Corrections</a><a href={sitePath('/manifesto/')}>Manifesto</a><a href={sitePath('/rss.xml')}>RSS</a></div>
   </footer>
 </body>
 </html>

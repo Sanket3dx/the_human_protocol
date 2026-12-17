@@ -1,0 +1,14 @@
+---
+import { sitePath } from '../lib/paths';
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+---
+<section class:list={["stay-informed", { "stay-informed-compact": compact }]} aria-labelledby="stay-informed-heading">
+  <p class="eyebrow">THE NEXT TRANSMISSION</p>
+  <h2 id="stay-informed-heading">Keep the evidence close.</h2>
+  <p>New investigations will appear in the public feed. Subscribe with any RSS reader, or return to the archive when the next signal is published.</p>
+  <div class="actions">
+    <a class="btn" href={sitePath('/rss.xml')}>Subscribe via RSS</a>
+    <a class="btn secondary" href={sitePath('/tracker/')}>Open the incident tracker</a>
+  </div>
+</section>

@@ -4,3 +4,5 @@
 - P1-007 — GitHub Pages preview. First article batch deployment and archive search verified; owner-approved resistance editorial revision deployed and visually verified. Verify the approved seven-record deployment and complete mobile and release-readiness checks.
 
 - P1-007 — Dashboard promoted to homepage per owner; old preview route removed. Verify both preview and simulated production static builds. Core Web Vitals field data is unavailable until indexed production has real traffic.
+
+- P1-009 — Audience and trust growth pack. Added an evidence-only incident tracker, corrections policy, RSS return-visit CTA, share links, question-led homepage discovery and expanded navigation. Remaining before production: connect a real newsletter provider, add more source-reviewed profession dossiers, and enable indexing only after the custom domain is ready.

@@ -1,0 +1,14 @@
+---
+import { sitePath } from '../lib/paths';
+interface Props { title: string; label?: string; }
+const { title, label = 'Share this investigation' } = Astro.props;
+const shareUrl = new URL(sitePath(Astro.url.pathname), Astro.site).href;
+const encodedUrl = encodeURIComponent(shareUrl);
+const encodedTitle = encodeURIComponent(title);
+---
+<div class="share-links" aria-label={label}>
+  <span>{label}</span>
+  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a href={`https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer">X</a>
+  <a href={`mailto:?subject=${encodedTitle}&body=${encodeURIComponent(shareUrl)}`}>Email</a>
+</div>
