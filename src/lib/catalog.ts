@@ -24,6 +24,11 @@ export function getSources(entry: RecordEntry) {
     return source;
   });
 }
+export function sourceById(id: string) {
+  const source = sourceMap.get(id);
+  if (!source) throw new Error('Unknown visualization source ' + id);
+  return source;
+}
 
 let cache: Promise<RecordEntry[]> | undefined;
 export function getPublished(): Promise<RecordEntry[]> {

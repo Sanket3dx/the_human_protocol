@@ -1,0 +1,16 @@
+---
+import { sourceById } from '../lib/catalog';
+interface Props { label: string; value: string; detail: string; sourceId: string; note: string; }
+const { label, value, detail, sourceId, note } = Astro.props;
+const source = sourceById(sourceId);
+---
+<figure class="data-figure data-metric">
+  <p class="data-kicker">SOURCE-BACKED VISUALIZATION</p>
+  <p class="metric-label">{label}</p>
+  <strong class="metric-value">{value}</strong>
+  <p class="metric-detail">{detail}</p>
+  <figcaption>{note} <a href={source.url}>Source: {source.publisher}</a>.</figcaption>
+</figure>
+<style>
+.data-figure{margin:2rem 0;background:#101113;border:1px solid #3c2d30;padding:18px}.data-kicker{margin:0;color:#ff626c;font:10px monospace;letter-spacing:.1em}.metric-label{color:#bcb1b1;font:11px monospace;letter-spacing:.1em;text-transform:uppercase}.metric-value{display:block;color:#ff626c;font:clamp(2.8rem,6vw,4.3rem) monospace;letter-spacing:-.08em;margin:.5rem 0}.metric-detail{font-size:1rem;color:#eee;line-height:1.45}.data-figure figcaption{color:#aeb0b5;font-size:.74rem;line-height:1.5;margin-top:1.5rem}.data-figure figcaption a{color:#d58a91;text-decoration:underline}
+</style>

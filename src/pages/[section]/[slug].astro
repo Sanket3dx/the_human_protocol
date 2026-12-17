@@ -5,6 +5,8 @@ import RecordCard from '../../components/RecordCard.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { sitePath } from '../../lib/paths';
 import ArticlePhoto from '../../components/ArticlePhoto.astro';
+import DataBarChart from '../../components/DataBarChart.astro';
+import DataMetric from '../../components/DataMetric.astro';
 import { agendaAxis, evidenceLabel, getPublished, getSources, relatedRecords, sectionUrl, type RecordEntry } from '../../lib/catalog';
 import { sections } from '../../lib/sections';
 export async function getStaticPaths() {
@@ -45,6 +47,9 @@ const Content = (entry.collection === 'transmissions' || entry.collection === 'p
         {entry.data.adaptation.length > 0 && <><h2>Protect your agency</h2><ul>{entry.data.adaptation.map(task => <li>{task}</li>)}</ul></>}
       </>}
       {Content && <Content/>}
+      {d.recordId === 'PRO-000002' && <DataBarChart title="Where the occupation is projected to move" subtitle="US employment projections, 2025–2035" valueLabel="Percent" sourceId="bls-computer-projections" note="These are occupation-level projections, not a forecast of AI-caused job losses." items={[{label:'Software developers',value:10.2,display:'+10.2%'},{label:'Computer programmers',value:-7.3,display:'−7.3%'}]}/>}
+      {d.recordId === 'PRO-000003' && <DataMetric label="Measured productivity change" value="+15%" detail="Issues resolved per hour after an AI assistant was introduced to 5,172 customer-support agents." sourceId="qje-generative-ai-work" note="The study examined one company and an assistive tool; it did not estimate jobs eliminated."/>}
+      {d.recordId === 'PWR-000002' && <DataBarChart title="Who holds measured corporate-equity wealth?" subtitle="Share of US corporate equities and mutual fund shares" valueLabel="Share" sourceId="fred-dfa-equities-2026q2" note="This is one Federal Reserve asset category; it is not a measure of every form of wealth." items={[{label:'Wealthiest 10%',value:88,display:'≈88%'},{label:'Bottom 50%',value:0.9,display:'<1%'}]}/>}
       <section class="reader-questions" aria-labelledby="reader-questions-heading">
         <h2 id="reader-questions-heading">Questions and answers</h2>
         {seo.questions.map(({question,answer}, i) => <div><h3 id={'question-'+(i+1)}>{question}</h3><p>{answer}</p></div>)}

@@ -49,3 +49,8 @@
 - Added visible Work, Privacy, Judgment and Ownership axes to the command center.
 - Added evidence-status labels to feed cards and article pages; labels identify the type of evidence without creating unsupported risk scores.
 - Renamed article human-stakes blocks to “What this means for you” and included the agenda axis in each article.
+
+## 2026-12-17 — Source-backed visualizations
+- Added static responsive bar charts and metric panels to the dashboard and relevant article pages.
+- Visualized BLS 2025–2035 occupation projections, Federal Reserve corporate-equity ownership shares, the QJE customer-support productivity result and CMA cloud-market concentration.
+- Every visualization links to the repository's source registry and states its denominator, geography or limitation where needed. No unsupported aggregate fear/risk score was introduced.

@@ -92,6 +92,10 @@ test('resistance homepage directs readers to available evidence and the manifest
   assert.match(html, /Intelligence feed/);
   assert.match(html, /THE FOUR PRESSURES/);
   for (const axis of ['Your livelihood','Your private life','Your ability to decide','Your economic freedom']) assert.match(html, new RegExp(axis));
+  assert.match(html, /THE NUMBERS BEHIND THE FEAR/);
+  assert.match(html, /US employment projections/);
+  assert.match(html, /Measured ownership of corporate equities/);
+  assert.match(html, /Source-backed visualization/i);
   assert.doesNotMatch(html, /DESIGN PREVIEW/);
   assert.equal(existsSync(new URL('dashboard-preview/index.html',dist)),false);
   for (const route of ['professions/','anomalies/','manifesto/','search/']) {

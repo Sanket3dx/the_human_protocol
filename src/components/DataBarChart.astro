@@ -1,0 +1,29 @@
+---
+import { sourceById } from '../lib/catalog';
+interface Item { label: string; value: number; display: string; note?: string; }
+interface Props {
+  title: string;
+  subtitle: string;
+  items: Item[];
+  sourceId: string;
+  note: string;
+  valueLabel?: string;
+}
+const { title, subtitle, items, sourceId, note, valueLabel = 'Change' } = Astro.props;
+const source = sourceById(sourceId);
+const max = Math.max(...items.map(item => Math.abs(item.value)), 1);
+---
+<figure class="data-figure data-bar-chart">
+  <div class="data-heading"><div><p class="data-kicker">SOURCE-BACKED VISUALIZATION</p><h3>{title}</h3><p>{subtitle}</p></div><span class="data-unit">{valueLabel}</span></div>
+  <div class="data-bars" role="list" aria-label={title}>
+    {items.map(item => <div class="data-row" role="listitem">
+      <div class="data-label"><span>{item.label}</span>{item.note && <small>{item.note}</small>}</div>
+      <div class="data-track" aria-hidden="true"><span class:list={{negative:item.value < 0}} style={'width:' + Math.max(5, Math.abs(item.value) / max * 100) + '%'}></span></div>
+      <strong>{item.display}</strong>
+    </div>)}
+  </div>
+  <figcaption>{note} <a href={source.url}>Source: {source.publisher}</a>.</figcaption>
+</figure>
+<style>
+.data-figure{margin:2rem 0;background:#101113;border:1px solid #3c2d30;padding:18px}.data-heading{display:flex;justify-content:space-between;gap:1rem;align-items:start}.data-heading h3{margin:.25rem 0;font-size:1.15rem;color:#eee}.data-heading p:not(.data-kicker){margin:0;font-size:.86rem}.data-kicker{margin:0;color:#ff626c;font:10px monospace;letter-spacing:.1em}.data-unit{color:#bcb1b1;font:10px monospace;text-transform:uppercase}.data-bars{display:grid;gap:12px;margin:20px 0}.data-row{display:grid;grid-template-columns:minmax(110px,1fr) 1.2fr auto;align-items:center;gap:10px}.data-label{display:grid;font-size:.82rem;color:#eee}.data-label small{color:#aeb0b5;font-size:.7rem}.data-track{height:10px;background:#292124;overflow:hidden}.data-track span{display:block;height:100%;background:linear-gradient(90deg,#8a303c,#e45353)}.data-track span.negative{background:linear-gradient(90deg,#6b8091,#aab8c4)}.data-row strong{min-width:4.2rem;text-align:right;color:#ff626c;font:1rem monospace}.data-figure figcaption{color:#aeb0b5;font-size:.74rem;line-height:1.5}.data-figure figcaption a{color:#d58a91;text-decoration:underline}@media(max-width:620px){.data-row{grid-template-columns:minmax(100px,1fr) 1fr auto}}
+</style>
