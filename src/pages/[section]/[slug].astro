@@ -22,7 +22,7 @@ const sources = getSources(entry);
 const seo = d.seo!;
 const breadcrumbs = [{name:'Home', path:'/'},{name:info.label,path:sectionUrl(entry.collection)}, {name:seo.title,path:Astro.url.pathname}];
 const related = relatedRecords(entry, await getPublished());
-const Content = (entry.collection === 'transmissions' || entry.collection === 'power-and-wealth') ? (await render(entry)).Content : undefined;
+const Content = (entry.collection === 'transmissions' || entry.collection === 'power-and-wealth' || entry.collection === 'force-and-autonomy') ? (await render(entry)).Content : undefined;
 ---
 <BaseLayout title={seo.title} description={seo.description} type="article" headline={d.title} articleSection={info.label} image={d.photo?.path ?? info.image} imageAlt={d.photo?.alt} imageWidth={d.photo?.width} imageHeight={d.photo?.height} publishedAt={d.publishedAt} updatedAt={d.updatedAt} citations={sources.map(source=>source.url)} breadcrumbs={breadcrumbs}>
   <main class="shell">

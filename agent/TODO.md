@@ -6,3 +6,4 @@
 | P1-008 | P0 | Public release | Owner approval, substantive reviewed content, deployment verification, DNS separately authorized |
 | P1-009 | P1 | Audience and trust growth | Connect an approved email provider; publish additional source-reviewed profession dossiers and incident records; distribute share cards; measure Search Console queries after indexing |
 | P1-010 | P1 | India and global profession coverage | Add India-specific or global occupational evidence only after identifying comparable official datasets; do not mix BLS projections with Indian labor-market claims |
+| P1-011 | P1 | Force & Autonomy series | Add separately reviewed dossiers on human control, private military power, battlefield surveillance and accountability; keep every claim source-backed and non-operational |

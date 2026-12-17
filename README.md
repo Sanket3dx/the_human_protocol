@@ -24,11 +24,12 @@ Output: `dist/`. No database, API, Docker, authentication, secrets, or runtime e
 - `src/content/professions/*.json`: occupational profiles.
 - `src/content/transmissions/*.md`: editorial briefings.
 - `src/content/power-and-wealth/*.md`: economic analysis.
+- `src/content/force-and-autonomy/*.md`: autonomous weapons, private force and human-control dossiers.
 - `src/data/sources.json`: canonical source metadata (one record per source).
 - `src/content.config.ts`: collection schemas.
 - `src/lib/catalog.ts`: published projection, referential validation, metrics and search.
 
-The four draft templates are placeholders for authors; none are public. Start by copying a template to a meaningful slug and assigning a new permanent ID. See [TECHNICAL_SPEC.md](TECHNICAL_SPEC.md) for field rules and publishing. All claims need human verification. Seven source-backed records are approved for the preview. New articles require owner review and approval. Every published record needs a distinct SEO title, description, keyword target, related search phrases and at least two reader questions answered from the evidence.
+The four draft templates are placeholders for authors; none are public. Start by copying a template to a meaningful slug and assigning a new permanent ID. See [TECHNICAL_SPEC.md](TECHNICAL_SPEC.md) for field rules and publishing. All claims need human verification. Sixteen source-backed records are currently approved for the preview, including the first Force & Autonomy dossier. New articles require owner review and approval. Every published record needs a distinct SEO title, description, keyword target, related search phrases and at least two reader questions answered from the evidence.
 
 ## Deployment — GitHub Pages
 

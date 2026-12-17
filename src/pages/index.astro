@@ -10,13 +10,15 @@ const entries = await getPublished();
 const modules = [
  {key:'professions', title:'Human displacement', line:'What happens when machines no longer need us?', image:'/images/transmissions-hero.webp'},
  {key:'anomalies', title:'AI anomaly files', line:'Are we losing control of what we created?', image:'/images/anomaly-archives-hero.webp'},
- {key:'power-and-wealth', title:'Power and wealth', line:'Who owns the intelligence?', image:'/images/manifesto-hero.webp'}
+ {key:'power-and-wealth', title:'Power and wealth', line:'Who owns the intelligence?', image:'/images/manifesto-hero.webp'},
+ {key:'force-and-autonomy', title:'Private force', line:'Who controls machines that can use force?', image:'/images/anomaly-archives-hero.webp'}
 ] as const;
 const axes = [
  {key:'professions', label:'WORK', title:'Your livelihood', line:'If machines make your skills cheaper, who keeps the gains?', href:sectionUrl('professions')},
  {key:'transmissions', label:'PRIVACY', title:'Your private life', line:'What remains yours when every ordinary act leaves a trail?', href:sectionUrl('transmissions')},
  {key:'anomalies', label:'JUDGMENT', title:'Your ability to decide', line:'What happens when an automated answer is wrong and nobody is accountable?', href:sectionUrl('anomalies')},
  {key:'power-and-wealth', label:'OWNERSHIP', title:'Your economic freedom', line:'Who owns the intelligence that determines your choices?', href:sectionUrl('power-and-wealth')},
+ {key:'force-and-autonomy', label:'FORCE', title:'Your physical safety', line:'What happens when private wealth can command autonomous force?', href:sectionUrl('force-and-autonomy')},
 ] as const;
 const questions = [
  {question:'Will AI replace software engineers?', href:sitePath('/professions/software-engineer/')},
@@ -26,7 +28,7 @@ const questions = [
  {question:'Who owns the infrastructure behind AI?', href:sitePath('/power-and-wealth/who-owns-the-future/')},
 ] as const;
 ---
-<BaseLayout title="The Human Protocol — AI Risks, Jobs, Privacy & Power" description="Investigate AI job displacement, mass surveillance, AI safety failures and corporate wealth concentration. An independent archive for human freedom.">
+<BaseLayout title="The Human Protocol — AI, Jobs, Privacy, Power & Force" description="Investigate AI job displacement, mass surveillance, AI safety failures, corporate wealth concentration and autonomous force. An independent archive for human freedom.">
 <main class="shell dashboard">
   <div class="status"><span class="pulse"></span> HUMAN INTELLIGENCE NETWORK</div>
   <section class="cinema">
@@ -44,7 +46,7 @@ const questions = [
       <DataMetric label="Cloud infrastructure concentration" value="30–40%" detail="Approximate share held by each of AWS and Microsoft in the investigated UK cloud market." sourceId="cma-cloud-market-2025" note="The market definition and geography matter; this is not global cloud ownership."/>
     </div>
   </section>
-  <section class="axes" aria-labelledby="axes-heading"><div class="unit-heading"><h2 id="axes-heading">THE FOUR PRESSURES</h2><p>Every file in the archive asks what AI could take from ordinary people—and who gains control.</p></div><div class="axis-grid">{axes.map(axis=><a class="axis" href={axis.href}><small>{axis.label}</small><strong>{axis.title}</strong><span>{axis.line}</span><em>Investigate →</em></a>)}</div></section>
+  <section class="axes" aria-labelledby="axes-heading"><div class="unit-heading"><h2 id="axes-heading">THE FIVE PRESSURES</h2><p>Every file in the archive asks what AI could take from ordinary people—and who gains control.</p></div><div class="axis-grid">{axes.map(axis=><a class="axis" href={axis.href}><small>{axis.label}</small><strong>{axis.title}</strong><span>{axis.line}</span><em>Investigate →</em></a>)}</div></section>
   <div class="console" id="intelligence">
     <section class="unit feed"><h2>01 // Intelligence feed</h2><p>Source-backed investigations into AI, job displacement, digital privacy and corporate power.</p>{entries.map(e=><a class="file" href={recordUrl(e)}><small>{e.data.recordId} / {agendaAxis(e)} / {evidenceLabel(e)} / {e.data.publishedAt}</small><strong>{e.data.title}</strong><span aria-hidden="true">↗</span></a>)}<p class="feed-links"><a href={sitePath('/search/')}>Search the archive →</a> <a href={sitePath('/tracker/')}>Incident tracker →</a> <a href={sitePath('/transmissions/')}>Privacy &amp; surveillance →</a></p></section>
     <div class="side">

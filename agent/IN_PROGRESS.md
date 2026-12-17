@@ -8,3 +8,5 @@
 - P1-009 — Audience and trust growth pack. Added an evidence-only incident tracker, corrections policy, RSS return-visit CTA, share links, question-led homepage discovery and expanded navigation. Remaining before production: connect a real newsletter provider, add more source-reviewed profession dossiers, and enable indexing only after the custom domain is ready.
 
 - P1-010 — Profession search expansion. Added eight source-backed U.S. occupation dossiers, bringing the published profession index to ten records. Each has a distinct search question, BLS source, task exposure, employment evidence and limitations; India-specific projections remain a future research batch.
+
+- P1-011 — Force & Autonomy archive. Added a new top-level section and the first dossier, “The one-person army,” framing a billionaire-controlled 5,000-machine force as a hypothetical governance scenario. It distinguishes remote-controlled, AI-assisted and autonomous systems and publishes no operational weapon guidance.

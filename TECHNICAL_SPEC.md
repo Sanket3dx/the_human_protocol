@@ -13,6 +13,7 @@ A single pinned Astro 5 application, TypeScript, CSS, local WebP assets. Static 
 - `/professions/`, `/professions/{slug}/` — occupation profiles
 - `/anomalies/`, `/anomalies/{slug}/` — case files
 - `/power-and-wealth/`, `/power-and-wealth/{slug}/` — economic analysis
+- `/force-and-autonomy/`, `/force-and-autonomy/{slug}/` — autonomous weapons, private force and human-control analysis
 - `/manifesto/`, `/methodology/` — editorial foundations
 - `/search/` — static page with client-side filtering (noindex)
 - `/sitemap.xml`, `/robots.txt`, `/rss.xml` — discovery
@@ -22,7 +23,7 @@ Trailing slashes are canonical for pages; sitemap and links use the same convent
 
 ## Data model and author workflow
 
-Every record has a globally unique permanent `recordId` (ANM/PRO/TRN/PWR prefixes), section-local stable lowercase `slug`, title, summary, status, optional ISO dates, tags, limits/uncertainties, source IDs, related record IDs. Published records also require SEO title/description, a distinct primary keyword, related phrases, and source-backed reader questions. Questions are rendered in ordinary visible HTML, not unsupported rich-result promises. JSON records have type-specific fields. Markdown articles carry these fields in frontmatter and the narrative in the body. Read the schemas and draft templates for examples.
+Every record has a globally unique permanent `recordId` (ANM/PRO/TRN/PWR/FOR prefixes), section-local stable lowercase `slug`, title, summary, status, optional ISO dates, tags, limits/uncertainties, source IDs, related record IDs. Published records also require SEO title/description, a distinct primary keyword, related phrases, and source-backed reader questions. Questions are rendered in ordinary visible HTML, not unsupported rich-result promises. JSON records have type-specific fields. Markdown articles carry these fields in frontmatter and the narrative in the body. Read the schemas and draft templates for examples.
 
 Source registry entries:
 

@@ -62,4 +62,5 @@ export const collections = {
   professions: defineCollection({ loader: glob({ pattern: '**/*.json', base: './src/content/professions' }), schema: profession }),
   transmissions: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/transmissions' }), schema: base }),
   'power-and-wealth': defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/power-and-wealth' }), schema: base }),
+  'force-and-autonomy': defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/force-and-autonomy' }), schema: base }),
 };

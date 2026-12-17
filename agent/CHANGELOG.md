@@ -65,3 +65,8 @@
 - Added eight published, source-backed profession dossiers: graphic designers, accountants and auditors, paralegals, interpreters and translators, bookkeeping clerks, writers and authors, financial analysts, and secretaries/administrative assistants.
 - Added eight official BLS source records and distinct question-led SEO targets. The profession index now contains ten searchable records.
 - Each dossier distinguishes task exposure from occupation-level employment projections and states its U.S.-scope limitations. No unsupported global or India-specific labor-market claims were added.
+
+## 2026-12-17 — Force & Autonomy archive
+- Added a fifth pressure axis and top-level section for autonomous weapons, private force and human control.
+- Added the first dossier, “The one-person army,” using UN and ICRC sources to define autonomy and discuss accountability while explicitly labeling the billionaire/5,000-machine scenario as hypothetical.
+- Added documentary photo attribution, source registry entries, sitemap/search/navigation coverage and no operational weapon-building or deployment guidance.

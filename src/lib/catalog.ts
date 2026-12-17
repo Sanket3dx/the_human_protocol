@@ -68,7 +68,7 @@ export function getPublished(): Promise<RecordEntry[]> {
         throw new Error('Anomaly requires documented behavior and context: ' + d.recordId);
       if (entry.collection === 'professions' && (!entry.data.employmentEvidence.trim() || !entry.data.affectedTasks.length))
         throw new Error('Profession requires tasks and employment evidence: ' + d.recordId);
-      if ((entry.collection === 'transmissions' || entry.collection === 'power-and-wealth') && !entry.body?.trim())
+      if ((entry.collection === 'transmissions' || entry.collection === 'power-and-wealth' || entry.collection === 'force-and-autonomy') && !entry.body?.trim())
         throw new Error('Article body is required: ' + d.recordId);
     }
     return publicEntries.sort((a,b) => b.data.publishedAt!.localeCompare(a.data.publishedAt!) || a.data.recordId.localeCompare(b.data.recordId));
@@ -81,6 +81,7 @@ export function evidenceLabel(entry: RecordEntry) {
   if (entry.collection === 'professions') return 'Employment & task evidence';
   if (entry.collection === 'transmissions') return 'Privacy investigation';
   if (entry.collection === 'power-and-wealth') return 'Economic analysis';
+  if (entry.collection === 'force-and-autonomy') return 'Force & autonomy investigation';
   if (entry.data.evidenceType === 'controlled-experiment') return 'Controlled experiment';
   if (entry.data.evidenceType === 'deployment-incident') return 'Deployment incident';
   if (entry.data.evidenceType === 'allegation') return 'Documented allegation';
@@ -90,6 +91,7 @@ export function agendaAxis(entry: RecordEntry) {
   if (entry.collection === 'professions') return 'Work';
   if (entry.collection === 'transmissions') return 'Privacy';
   if (entry.collection === 'power-and-wealth') return 'Ownership';
+  if (entry.collection === 'force-and-autonomy') return 'Force';
   return 'Judgment';
 }
 export function searchRecords(published: RecordEntry[]) {

@@ -221,5 +221,33 @@
     "publisher": "Federal Reserve Board, via Federal Reserve Bank of St. Louis (FRED)",
     "url": "https://fred.stlouisfed.org/release/tables?eid=813668&rid=453",
     "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "un-autonomous-weapons-faq-2026",
+    "title": "Autonomous Weapon Systems: Frequently Asked Questions",
+    "publisher": "United Nations",
+    "url": "https://www.un.org/en/peaceandsecurity/autonomous-weapon-systems-frequently-asked-questions",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "icrc-autonomous-weapons-faq-2026",
+    "title": "Frequently asked questions: autonomous weapon systems",
+    "publisher": "International Committee of the Red Cross",
+    "url": "https://www.icrc.org/en/article/faq-autonomous-weapon-systems",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "unoda-lethal-autonomous-weapons",
+    "title": "Lethal Autonomous Weapons Systems",
+    "publisher": "United Nations Office for Disarmament Affairs",
+    "url": "https://disarmament.unoda.org/en/our-work/emerging-challenges/lethal-autonomous-weapon-systems",
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "icrc-autonomous-weapons-ihl-2026",
+    "title": "Autonomous Weapon Systems and International Humanitarian Law: Selected Issues",
+    "publisher": "International Committee of the Red Cross",
+    "url": "https://www.icrc.org/sites/default/files/2026-03/4896_002_Autonomous_Weapons_Systems_-_IHL-ICRC.pdf",
+    "accessedAt": "2026-12-17"
   }
 ]

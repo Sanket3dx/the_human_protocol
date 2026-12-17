@@ -8,7 +8,7 @@ const files = dir => readdirSync(dir,{withFileTypes:true}).flatMap(e => e.isDire
 const origin = process.env.SITE_ORIGIN || 'https://humanprotocol.net';
 const base = (process.env.SITE_BASE || '').replace(/\/+$/, '');
 const root = origin.replace(/\/+$/, '') + base + '/';
-const paths = ['','transmissions/','professions/','anomalies/','power-and-wealth/','manifesto/','methodology/','tracker/','corrections/','search/'];
+const paths = ['','transmissions/','professions/','anomalies/','power-and-wealth/','force-and-autonomy/','manifesto/','methodology/','tracker/','corrections/','search/'];
 
 test('static core routes emit HTML with one canonical and no backend dependency', () => {
   for (const path of paths) {
@@ -93,8 +93,8 @@ test('resistance homepage directs readers to available evidence and the manifest
   assert.match(html, /AT WHAT COST/);
   assert.match(html, /Explore the evidence/);
   assert.match(html, /Intelligence feed/);
-  assert.match(html, /THE FOUR PRESSURES/);
-  for (const axis of ['Your livelihood','Your private life','Your ability to decide','Your economic freedom']) assert.match(html, new RegExp(axis));
+  assert.match(html, /THE FIVE PRESSURES/);
+  for (const axis of ['Your livelihood','Your private life','Your ability to decide','Your economic freedom','Your physical safety']) assert.match(html, new RegExp(axis));
   assert.match(html, /THE NUMBERS BEHIND THE FEAR/);
   assert.match(html, /US employment projections/);
   assert.match(html, /Measured ownership of corporate equities/);
@@ -103,7 +103,7 @@ test('resistance homepage directs readers to available evidence and the manifest
   assert.match(html, /Keep the evidence close/);
   assert.doesNotMatch(html, /DESIGN PREVIEW/);
   assert.equal(existsSync(new URL('dashboard-preview/index.html',dist)),false);
-  for (const route of ['professions/','anomalies/','manifesto/','tracker/','corrections/','search/']) {
+  for (const route of ['professions/','anomalies/','manifesto/','force-and-autonomy/','tracker/','corrections/','search/']) {
     assert.ok(html.includes('href="'+base+'/'+route+'"'));
   }
   assert.match(read('manifesto/index.html'), /Our resistance is peaceful/);
