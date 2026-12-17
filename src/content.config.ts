@@ -19,6 +19,7 @@ const base = z.object({
   relatedIds: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),
   limitations: z.string().default(''),
+  humanStakes: z.string().optional(),
 });
 const anomaly = base.extend({
   category: z.string(),

@@ -16,3 +16,10 @@
 - Two profiles (software engineering and customer support) distinguish task exposure, productivity evidence, and geographically scoped employment projections; three anomaly records distinguish a controlled alignment study, a deployed model rollback, and an automated support misinformation case.
 - Added 13 source references, stable record IDs, related-record links, and readable multi-paragraph record text.
 - Added static regression checks for published JSON detail routes, citations, search, sitemap and related articles. Preview noindex unchanged; main untouched.
+
+## 2026-12-17 — Resistance editorial direction
+- Owner approved stronger resistance framing, not an academic research portal.
+- Reworked the Command Center around human livelihood, judgment and freedom; foregrounded existing dossiers instead of empty briefings.
+- Rewrote the Manifesto and section introductions, and gave all five records more urgent headlines and a distinctly labeled human-stakes interpretation while preserving documented evidence, source links, uncertainty, and slugs.
+- Refined black/red styling and responsive layouts; no fake members, threat levels, or implied inevitability. Resistance remains peaceful and evidence-led.
+- Added regression coverage for the homepage, manifesto and human-stakes blocks. Static architecture, preview noindex and main unchanged.

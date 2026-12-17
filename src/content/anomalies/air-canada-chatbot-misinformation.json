@@ -1,8 +1,8 @@
 {
   "recordId": "ANM-000004",
   "slug": "air-canada-chatbot-misinformation",
-  "title": "Air Canada: a chatbot misstates a refund policy",
-  "summary": "A Canadian tribunal ruled on a dispute after an airline's website chatbot gave incorrect information about bereavement fares and a customer relied on that answer.",
+  "title": "Air Canada: When the machine's mistake becomes your problem",
+  "summary": "A customer trusted an airline's chatbot and was given the wrong fare information. If an automated answer costs you money, who is responsible?",
   "status": "published",
   "publishedAt": "2026-12-17",
   "reviewedAt": "2026-12-17",
@@ -27,5 +27,7 @@
   "model": "Undisclosed website chatbot",
   "observedBehavior": "In November 2022, a traveler consulted the Air Canada website chatbot about a discounted fare for bereavement travel. The chatbot indicated that a customer could request the reduction retrospectively within 90 days. Air Canada's published policy did not allow that procedure. The customer bought tickets and later sought the discounted amount, but the airline refused.\n\nOn February 14, 2024, the British Columbia Civil Resolution Tribunal issued its decision in Moffatt v. Air Canada, 2024 BCCRT 149. It found that the customer had reasonably relied on misleading information from the airline's website. The tribunal ordered Air Canada to pay CAD 812.02, comprising CAD 650.88 in damages, CAD 36.14 in interest and CAD 125 in tribunal fees.",
   "context": "The tribunal considered the website's policy information and the contradictory chatbot response. Air Canada acknowledged the chatbot's misleading words but argued that it should not be liable for them. The tribunal rejected that position on the specific facts, finding negligent misrepresentation. The organization was responsible for information it supplied through its website.\n\nThe case illustrates a broader design problem: automating an authoritative customer-facing interaction does not remove the organization's responsibility for the accuracy of that interaction. Policies should come from maintained sources, inconsistent answers should be monitored, and customers should have access to escalation when an automated answer could affect a financial decision.",
-  "alternativeExplanations": "The published decision does not identify whether the wrong information came from a scripted response, an outdated knowledge base, a retrieval failure, or a generated response. It demonstrates a contradiction and its documented consequences, not a specific AI failure mechanism."
+  "alternativeExplanations": "The published decision does not identify whether the wrong information came from a scripted response, an outdated knowledge base, a retrieval failure, or a generated response. It demonstrates a contradiction and its documented consequences, not a specific AI failure mechanism.",
+  "humanStakes": "The promise of automation is efficiency. The uncomfortable question is whether a person must bear the consequences when the technology makes an error. Imagine receiving a reassuring answer from an official-looking support interface, acting on it, and then having to fight to recover your money.\n\nA person must be able to challenge an automated decision and reach an accountable institution. This case is a documented example of a chatbot giving incorrect information; its technical architecture was not established. It is about the human cost of unreliable automation, not proof of a particular AI model's behavior.",
+  "updatedAt": "2026-12-17"
 }

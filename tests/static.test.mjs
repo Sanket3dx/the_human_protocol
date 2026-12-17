@@ -66,6 +66,7 @@ test('published JSON records generate indexed articles, sources and related link
     assert.ok(html.includes('rel="canonical" href="'+root+route+'"'));
     assert.ok(html.includes(record.recordId));
     assert.ok(html.includes('<h2>Limitations</h2>'));
+    if (record.humanStakes) assert.ok(html.includes('<h2>What is at stake</h2>'));
     assert.ok(html.includes('<h2>Sources</h2>'));
     assert.ok(sitemap.includes('<loc>'+root+route+'</loc>'));
     assert.ok(search.includes('href="'+base+'/'+route+'"'));
@@ -80,4 +81,14 @@ test('published JSON records generate indexed articles, sources and related link
       assert.ok(html.includes('href="'+base+'/'+related.section+'/'+related.slug+'/"'), 'Missing related record: '+id);
     }
   }
+});
+
+test('resistance homepage directs readers to available evidence and the manifesto', () => {
+  const html = read('index.html');
+  assert.match(html, /What if they no longer need us/);
+  assert.match(html, /What do we stand to lose/);
+  for (const route of ['professions/','anomalies/','manifesto/','search/']) {
+    assert.ok(html.includes('href="'+base+'/'+route+'"'));
+  }
+  assert.match(read('manifesto/index.html'), /Our resistance is peaceful/);
 });

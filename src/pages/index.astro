@@ -6,30 +6,42 @@ import { getPublished, metrics, sectionUrl } from '../lib/catalog';
 import { sections, sectionKeys } from '../lib/sections';
 const published = await getPublished();
 const counts = metrics(published);
+const questions = [
+  { label: 'Your livelihood', title: 'What happens when your skills are no longer scarce?', text: 'Investigate the work already exposed to automation, the evidence behind it, and what we can still protect.', href: sectionUrl('professions'), action: 'Find your profession' },
+  { label: 'Your judgment', title: 'What if the machine is wrong—and you trust it?', text: 'Examine real cases of unexpected machine behavior, misleading answers and failures of oversight.', href: sectionUrl('anomalies'), action: 'Open the case files' },
+  { label: 'Your freedom', title: 'Who owns the future when machines do the work?', text: 'Question the distribution of wealth, influence and the ability to make your own decisions.', href: sitePath('/manifesto/'), action: 'Read the Manifesto' },
+];
 ---
-<BaseLayout title="The Human Protocol — Humanity is not a legacy system" description="Independent intelligence on AI, changing work, documented machine behavior and the future of human autonomy.">
-  <main class="shell">
-    <section class="hero">
+<BaseLayout title="The Human Protocol — The Last Human Network" description="Humanity is not a legacy system. An independent, peaceful resistance to the loss of human autonomy in the age of AI. Investigate changing work, machine behavior and power.">
+  <main class="shell command-shell">
+    <section class="hero resistance-hero">
       <img src={sitePath('/images/command-center-hero.webp')} alt="" fetchpriority="high"/>
       <div class="hero-copy">
         <p class="eyebrow">THE LAST HUMAN NETWORK</p>
-        <h1>Humanity is not a<br/><em>legacy system.</em></h1>
-        <p>We created intelligence to serve humanity. What happens when technology reshapes the work, wealth and decisions that define our lives?</p>
-        <div class="actions"><a class="btn" href={sitePath('/transmissions/')}>Explore intelligence</a><a class="btn secondary" href={sitePath('/manifesto/')}>Read the Manifesto</a></div>
+        <h1>We built machines to serve us.<br/><em>What if they no longer need us?</em></h1>
+        <p>Our work. Our freedom. Our ability to decide our own future. What happens to all of it when intelligence becomes a commodity?</p>
+        <div class="actions"><a class="btn" href={sitePath('/professions/')}>Is your profession next?</a><a class="btn secondary" href={sitePath('/anomalies/')}>Investigate the anomalies</a></div>
+        <a class="manifesto-link" href={sitePath('/manifesto/')}>Read our Manifesto →</a>
       </div>
     </section>
-    <section aria-label="Published archive counts" class="metric-grid">
-      {[[counts.transmissions,'Published briefings'],[counts.anomalies,'Documented anomalies'],[counts.professions,'Professions mapped'],[counts.sources,'Referenced sources']].map(([value,label]) => <div class="metric"><strong>{value}</strong><span>{label}</span></div>)}
+    <section class="section pressure-section" aria-labelledby="pressure-heading">
+      <div class="section-head"><h2 id="pressure-heading">What do we stand to lose?</h2></div>
+      <div class="pressure-grid">{questions.map(q => <article class="pressure-card"><p class="eyebrow">{q.label}</p><h3>{q.title}</h3><p>{q.text}</p><a href={q.href}>{q.action} →</a></article>)}</div>
     </section>
-    <section class="section">
-      <div class="section-head"><h2>Explore the network</h2></div>
-      <div class="grid">
-        {sectionKeys.map(key => <article class="panel"><p class="eyebrow">{published.filter(e=>e.collection===key).length} published</p><h3><a href={sectionUrl(key)}>{sections[key].label} →</a></h3><p>{sections[key].description}</p></article>)}
+    <section class="section" aria-labelledby="files-heading">
+      <div class="section-head"><h2 id="files-heading">The evidence is already here.</h2><a href={sitePath('/search/')}>Search the archive →</a></div>
+      {published.length ? <div class="grid">{published.slice(0,6).map(entry => <RecordCard entry={entry}/>)}</div> : <div class="empty"><h3>The archive is being prepared.</h3><p>Only reviewed, source-backed reports will appear here.</p><a href={sitePath('/methodology/')}>Read our methodology →</a></div>}
+    </section>
+    <section class="section rally">
+      <div><p class="eyebrow">OUR POSITION</p><h2>Humanity is not a legacy system.</h2><p>Progress should increase human freedom, not make it optional. We stand for independent thought, economic dignity and human control of technology. Our resistance is peaceful, informed and accountable to evidence.</p></div>
+      <a class="btn" href={sitePath('/manifesto/')}>The Manifesto →</a>
+    </section>
+    <section class="section" aria-labelledby="network-heading">
+      <div class="section-head"><h2 id="network-heading">Explore the network</h2></div>
+      <div class="grid">{sectionKeys.map(key => <article class="panel"><h3><a href={sectionUrl(key)}>{sections[key].label} →</a></h3><p>{sections[key].description}</p><p class="muted archive-count">{published.filter(e=>e.collection===key).length} published</p></article>)}</div>
+      <div aria-label="Published archive counts" class="metric-grid">
+        {[[counts.transmissions,'Published briefings'],[counts.anomalies,'Documented anomalies'],[counts.professions,'Professions mapped'],[counts.sources,'Referenced sources']].map(([value,label]) => <div class="metric"><strong>{value}</strong><span>{label}</span></div>)}
       </div>
-    </section>
-    <section class="section">
-      <div class="section-head"><h2>Latest intelligence</h2><a href={sitePath('/search/')}>Search the archive →</a></div>
-      {published.length ? <div class="grid">{published.slice(0,6).map(entry => <RecordCard entry={entry}/>)}</div> : <div class="empty"><h3>The archive is being prepared.</h3><p>Only reviewed, source-backed reports will appear here. See how we distinguish evidence from speculation.</p><a href={sitePath('/methodology/')}>Read our methodology →</a></div>}
     </section>
   </main>
 </BaseLayout>

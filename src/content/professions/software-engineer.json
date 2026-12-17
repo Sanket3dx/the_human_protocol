@@ -1,8 +1,8 @@
 {
   "recordId": "PRO-000002",
   "slug": "software-engineer",
-  "title": "Software Engineering",
-  "summary": "AI coding assistants are changing how software is written and reviewed. The evidence suggests uneven productivity effects, not a simple disappearance of the developer profession.",
+  "title": "Software Engineering: The machines are learning your job",
+  "summary": "Code was once your leverage. If software can be produced with less human effort, who captures the gains—and what happens to the people who build it?",
   "status": "published",
   "publishedAt": "2026-12-17",
   "reviewedAt": "2026-12-17",
@@ -39,5 +39,7 @@
     "Practice reading and verifying code, defining acceptance criteria, writing tests, and diagnosing production failures.",
     "Build system-design and domain expertise; retain ownership of correctness and security.",
     "Use AI selectively and compare it against your own baseline on representative tasks."
-  ]
+  ],
+  "humanStakes": "Imagine a world where a company can build and maintain more software with fewer people. If that becomes possible, the fear is not simply having to learn a new tool. It is that the economic leverage of knowing how to build software may change.\n\nThe critical question is who benefits from the saved time. It could mean better products, shorter working hours and more opportunities. It could also put pressure on hiring, wages and career pathways. Neither outcome is inevitable. The studies below establish task-level effects, not a predetermined end to software engineering.",
+  "updatedAt": "2026-12-17"
 }

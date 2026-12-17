@@ -3,3 +3,34 @@
 @media(max-width:1100px){.topbar{flex-wrap:wrap;gap:.5rem 1rem}.topbar nav{order:3;flex-basis:100%}.header-search{margin-left:auto}.hero{min-height:320px}}
 @media(max-width:620px){.shell{padding-top:1rem}.hero{min-height:360px}.hero:after{background:linear-gradient(90deg,#08090bdc,#08090b7a),linear-gradient(0deg,#08090be0,transparent)}.grid,.metric-grid{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.header-search{max-width:155px}.topbar nav{gap:1rem}.panel,.record-card{padding:1rem}.grid{grid-template-columns:1fr}.site-footer{align-items:start;flex-direction:column}.metric strong{font-size:1.8rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* The resistance identity: cinematic editorial hierarchy, not a fictional alert system. */
+:root{--accent:#ff626c;--line:#302a30;--surface:#121215}
+.eyebrow{color:var(--accent)}
+.resistance-hero{min-height:clamp(440px,54vw,630px);align-content:center;border-color:#48282e}
+.resistance-hero:after{background:linear-gradient(90deg,#08090bf7 2%,#08090be0 38%,#08090b20 100%),linear-gradient(0deg,#08090be0,transparent 60%)}
+.resistance-hero .hero-copy{max-width:870px}
+.resistance-hero h1{font-size:clamp(2.6rem,5.9vw,5.5rem);max-width:15ch;letter-spacing:-.055em;line-height:1.02}
+.resistance-hero .eyebrow{letter-spacing:.22em}
+.resistance-hero p:not(.eyebrow){max-width:650px}
+.manifesto-link{display:inline-block;margin-top:1.25rem;color:#d0d0d2;font-size:.95rem}
+.pressure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.pressure-card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.2rem,2.5vw,2rem);background:linear-gradient(145deg,#211416,#121215 65%);border:1px solid #442c32;border-top:2px solid var(--accent)}
+.pressure-card h3{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.2}
+.pressure-card p:not(.eyebrow){margin-bottom:1.25rem}
+.pressure-card a{margin-top:auto;font-weight:650}
+.command-shell .record-card{border-left:2px solid #663039}
+.command-shell .record-card h3{font-size:clamp(1.2rem,1.9vw,1.5rem)}
+.rally{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:clamp(1.3rem,3vw,2.5rem);background:linear-gradient(100deg,#24161a,#121215);border:1px solid #553239}
+.rally h2{margin-bottom:.8rem}
+.rally p:not(.eyebrow){max-width:70ch;margin-bottom:0}
+.rally .btn{flex-shrink:0}
+.archive-count{font: .75rem/1.4 var(--mono)}
+.article-deck{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.55!important;color:#e0dce1!important}
+.human-stakes{margin:1.8rem 0;padding:clamp(1.15rem,2.8vw,2rem);border:1px solid #532f36;border-left:3px solid var(--accent);background:linear-gradient(130deg,#211418,#121215)}
+.human-stakes h2{margin:0 0 1rem;color:var(--accent);font-size:1.45rem}
+.human-stakes p:last-child{margin-bottom:0}
+.manifesto-prose section{border-left:1px solid #502d34;padding-left:1.3rem}
+.manifesto-signature{margin:2.5rem 0;font-size:1.35rem;color:var(--accent)!important}
+@media(max-width:900px){.pressure-grid{grid-template-columns:1fr}.rally{align-items:flex-start;flex-direction:column;gap:1rem}}
+@media(max-width:620px){.resistance-hero{min-height:470px}.resistance-hero h1{font-size:clamp(2.45rem,9.5vw,3.5rem)}.resistance-hero:after{background:linear-gradient(90deg,#08090be8,#08090b85),linear-gradient(0deg,#08090bf0,transparent)}.resistance-hero .actions{flex-direction:column;align-items:stretch}.resistance-hero .btn{text-align:center}.pressure-card{padding:1.15rem}.manifesto-prose section{padding-left:1rem}}

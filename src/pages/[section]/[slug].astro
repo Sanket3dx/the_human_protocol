@@ -20,8 +20,9 @@ const Content = (entry.collection === 'transmissions' || entry.collection === 'p
     <article class="prose">
       <a class="back" href={sectionUrl(entry.collection)}>← {info.label}</a>
       <p class="eyebrow">{d.recordId} / {info.label}</p>
-      <h1>{d.title}</h1><p>{d.summary}</p>
+      <h1>{d.title}</h1><p class="article-deck">{d.summary}</p>
       <p class="muted">Published {d.publishedAt} · Reviewed {d.reviewedAt}{d.updatedAt ? ' · Updated '+d.updatedAt : ''}</p>
+      {d.humanStakes && <aside class="human-stakes"><h2>What is at stake</h2>{paragraphs(d.humanStakes).map(p => <p>{p}</p>)}</aside>}
       {entry.collection === 'anomalies' && <>
         <p>Evidence type: {entry.data.evidenceType.replaceAll('-', ' ')} · Category: {entry.data.category}</p>
         {entry.data.eventDate && <p>Record date: {entry.data.eventDate}</p>}
@@ -34,12 +35,12 @@ const Content = (entry.collection === 'transmissions' || entry.collection === 'p
         <p>Geography: {entry.data.geography}{entry.data.taxonomyCode ? ' · '+entry.data.taxonomyCode : ''}</p>
         <h2>Tasks exposed to AI</h2><ul>{entry.data.affectedTasks.map(task => <li>{task}</li>)}</ul>
         <h2>Employment evidence</h2>{paragraphs(entry.data.employmentEvidence).map(p => <p>{p}</p>)}
-        {entry.data.adaptation.length > 0 && <><h2>Adaptation</h2><ul>{entry.data.adaptation.map(task => <li>{task}</li>)}</ul></>}
+        {entry.data.adaptation.length > 0 && <><h2>Protect your agency</h2><ul>{entry.data.adaptation.map(task => <li>{task}</li>)}</ul></>}
       </>}
       {Content && <Content/>}
       <h2>Limitations</h2>{paragraphs(d.limitations).map(p => <p>{p}</p>)}
       <h2>Sources</h2><ol class="source-list">{sources.map(source => <li><a href={source.url}>{source.title}</a><br/><span class="muted">{source.publisher} · Accessed {source.accessedAt}{source.publishedAt ? ' · Published '+source.publishedAt:''}</span></li>)}</ol>
-      {related.length > 0 && <section class="section"><h2>Related intelligence</h2><div class="record-list">{related.map(record => <RecordCard entry={record}/>)}</div></section>}
+      {related.length > 0 && <section class="section"><h2>Follow the evidence</h2><div class="record-list">{related.map(record => <RecordCard entry={record}/>)}</div></section>}
     </article>
   </main>
 </BaseLayout>

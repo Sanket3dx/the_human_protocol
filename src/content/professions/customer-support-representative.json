@@ -1,8 +1,8 @@
 {
   "recordId": "PRO-000003",
   "slug": "customer-support-representative",
-  "title": "Customer Support",
-  "summary": "Generative AI can help agents resolve issues faster, particularly early in their careers. Automation also changes which customer interactions still need people.",
+  "title": "Customer Support: Is the human voice becoming optional?",
+  "summary": "Your voice, product knowledge and patience once made the difference. If machines can answer more questions, what happens to the people on the other end of the conversation?",
   "status": "published",
   "publishedAt": "2026-12-17",
   "reviewedAt": "2026-12-17",
@@ -37,5 +37,7 @@
     "Learn to check suggested responses against approved knowledge sources before sending them.",
     "Track resolution quality, incorrect commitments and escalation outcomes alongside speed.",
     "Practice documenting ambiguous cases and communicating clearly with customers and specialist teams."
-  ]
+  ],
+  "humanStakes": "The danger is not that every support agent disappears tomorrow. It is a shift in who has the power: a company may decide which conversations deserve a human and which are left to automation. Workers may find that the tasks once used to learn their profession are reorganized. Customers may find themselves unable to reach someone empowered to help.\n\nA faster resolution is valuable, but a performance metric cannot replace dignity, accessible escalation, and a person who can take responsibility for an incorrect answer. The evidence below shows both the potential benefit and why human oversight matters.",
+  "updatedAt": "2026-12-17"
 }

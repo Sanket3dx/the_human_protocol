@@ -45,6 +45,8 @@ Use real, checked sources only. Dates shown are illustrative, not facts. Source 
 4. Only after owner-authorized human review, set `published`, `reviewedAt`, `publishedAt` and substantive limitations. Build validation rejects missing review dates, sources, invalid relationships, duplicate IDs/URLs, incorrect date order, and empty required type-specific fields.
 5. Corrections update the content and `updatedAt`; retain a clear correction note in the body/details and Git history. Withdrawal changes the status to `withdrawn`; remove incoming public links to it before building. No fake metrics or claims.
 
+Editorial voice: owner-approved, urgent and human-centered resistance framing. Lead with human consequences or open questions, then distinguish documented evidence from hypothetical risks and opinions. The optional `humanStakes` field adds a clearly labeled interpretation; it must not invent evidence, threat levels, job-loss figures, or imply inevitability. Keep resistance peaceful, civic, and nonviolent.
+
 For profession evidence, distinguish AI task capability, exposure, measured employment change, and verified displacement. For anomalies, identify evidence type, environment, observed behavior, alternative explanations and scope. For analysis, distinguish observed evidence from interpretation, forecasts and scenarios.
 
 ## Phase 1 release limits
