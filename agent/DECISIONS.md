@@ -8,3 +8,6 @@ JSON for structured cases/professions; Markdown for briefings/analysis; stable I
  
 ## P1-D03 — Static search and assets (2026-12-17)
 Search filters a small pre-rendered record list locally; no search service. Reuse existing cinematic art, re-encode four PNGs as WebP. Cloudflare Pages configuration is documented but not deployed. No external analytics enabled.
+
+## P1-D04 — GitHub Pages preview (2026-12-17, owner approved)
+Replace the proposed Cloudflare deployment with GitHub Pages. Deploy only from phase1; use configure-pages origin/base metadata to avoid broken project-subpath links. Preview output is noindex and publicly accessible. No custom domain or DNS change. Owner reported selecting GitHub Actions in Pages settings.

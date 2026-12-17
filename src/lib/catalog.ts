@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { sitePath } from './paths';
 import { sectionKeys, sections, type Section } from './sections';
 import registry from '../data/sources.json';
 
@@ -14,8 +15,8 @@ for (const source of sources) {
   }
   sourceMap.set(source.id, source);
 }
-export const recordUrl = (entry: RecordEntry) => '/' + entry.collection + '/' + entry.data.slug + '/';
-export const sectionUrl = (section: Section) => '/' + section + '/';
+export const recordUrl = (entry: RecordEntry) => sitePath('/' + entry.collection + '/' + entry.data.slug + '/');
+export const sectionUrl = (section: Section) => sitePath('/' + section + '/');
 export function getSources(entry: RecordEntry) {
   return [...new Set(entry.data.sourceIds)].map(id => {
     const source = sourceMap.get(id);

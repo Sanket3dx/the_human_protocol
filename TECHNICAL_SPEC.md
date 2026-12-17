@@ -4,7 +4,7 @@ The owner approved a separate `phase1` branch and a much smaller first release o
 
 ## Architecture
 
-A single pinned Astro 5 application, TypeScript, CSS, local WebP assets. Static HTML with minimal browser JavaScript for search. Build-time content collections generate all public entity detail pages. The site needs only a static web host. No external database, API calls, React runtime, paid services, or backend process. Git is the canonical content store and review/correction history.
+A single pinned Astro 5 application, TypeScript, CSS, local WebP assets. Static HTML with minimal browser JavaScript for search. Build-time content collections generate all public entity detail pages. GitHub Pages is the chosen first host; the deployment workflow reads the origin and base path from configure-pages and sets PUBLIC_PREVIEW=true for noindex metadata. Domain-root builds remain supported. The site needs only a static web host. No external database, API calls, React runtime, paid services, or backend process. Git is the canonical content store and review/correction history.
 
 ## URLs
 
@@ -53,4 +53,4 @@ Curate the first evidence-backed records; provisional targets are 20 professions
 
 ## Build and launch gates
 
-Use `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm build`, `pnpm test`. CI verifies this without deploying. Before production launch, approve reviewed content, corrections/contact/privacy policies, complete brand and domain checks, verify mobile and browser behavior, and confirm the hosting project and preview index controls. No production deployment or DNS change without owner approval.
+Use `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm build`, `pnpm test`. The check workflow verifies the root build; the separate deploy-pages workflow builds, tests and publishes the Pages preview on phase1 pushes. Before production launch, approve reviewed content, corrections/contact/privacy policies, complete brand and domain checks, verify mobile and browser behavior, and confirm the hosting project and preview index controls. No production deployment or DNS change without owner approval.

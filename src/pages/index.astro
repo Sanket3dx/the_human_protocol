@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/paths';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RecordCard from '../components/RecordCard.astro';
 import { getPublished, metrics, sectionUrl } from '../lib/catalog';
@@ -9,12 +10,12 @@ const counts = metrics(published);
 <BaseLayout title="The Human Protocol — Humanity is not a legacy system" description="Independent intelligence on AI, changing work, documented machine behavior and the future of human autonomy.">
   <main class="shell">
     <section class="hero">
-      <img src="/images/command-center-hero.webp" alt="" fetchpriority="high"/>
+      <img src={sitePath('/images/command-center-hero.webp')} alt="" fetchpriority="high"/>
       <div class="hero-copy">
         <p class="eyebrow">THE LAST HUMAN NETWORK</p>
         <h1>Humanity is not a<br/><em>legacy system.</em></h1>
         <p>We created intelligence to serve humanity. What happens when technology reshapes the work, wealth and decisions that define our lives?</p>
-        <div class="actions"><a class="btn" href="/transmissions/">Explore intelligence</a><a class="btn secondary" href="/manifesto/">Read the Manifesto</a></div>
+        <div class="actions"><a class="btn" href={sitePath('/transmissions/')}>Explore intelligence</a><a class="btn secondary" href={sitePath('/manifesto/')}>Read the Manifesto</a></div>
       </div>
     </section>
     <section aria-label="Published archive counts" class="metric-grid">
@@ -27,8 +28,8 @@ const counts = metrics(published);
       </div>
     </section>
     <section class="section">
-      <div class="section-head"><h2>Latest intelligence</h2><a href="/search/">Search the archive →</a></div>
-      {published.length ? <div class="grid">{published.slice(0,6).map(entry => <RecordCard entry={entry}/>)}</div> : <div class="empty"><h3>The archive is being prepared.</h3><p>Only reviewed, source-backed reports will appear here. See how we distinguish evidence from speculation.</p><a href="/methodology/">Read our methodology →</a></div>}
+      <div class="section-head"><h2>Latest intelligence</h2><a href={sitePath('/search/')}>Search the archive →</a></div>
+      {published.length ? <div class="grid">{published.slice(0,6).map(entry => <RecordCard entry={entry}/>)}</div> : <div class="empty"><h3>The archive is being prepared.</h3><p>Only reviewed, source-backed reports will appear here. See how we distinguish evidence from speculation.</p><a href={sitePath('/methodology/')}>Read our methodology →</a></div>}
     </section>
   </main>
 </BaseLayout>

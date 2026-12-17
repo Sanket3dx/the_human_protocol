@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/paths';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Methodology & editorial policy — The Human Protocol" description="How The Human Protocol evaluates evidence, publishes intelligence and handles uncertainty.">
@@ -10,6 +11,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2>AI behavior</h2><p>Controlled evaluations are distinguished from incidents in deployed systems, allegations and other evidence. Observed model behavior is not evidence of consciousness or independent intent on its own.</p>
     <h2>Economic analysis</h2><p>We distinguish measured outcomes from interpretation, forecast and hypothetical scenario, including the risks and alternative outcomes of economic concentration.</p>
     <h2>Corrections and independence</h2><p>Corrections must be reflected in the updated record and repository history. Withdrawn content is excluded from the public archive. We do not fabricate statistics, members, events or threat levels; the homepage counts only published records and their referenced sources.</p>
-    <p>For the principles motivating this project, see <a href="/manifesto/">the Manifesto</a>.</p>
+    <p>For the principles motivating this project, see <a href={sitePath('/manifesto/')}>the Manifesto</a>.</p>
   </article></main>
 </BaseLayout>

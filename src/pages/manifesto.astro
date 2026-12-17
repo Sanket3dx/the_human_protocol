@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/paths';
 import BaseLayout from '../layouts/BaseLayout.astro';
 const principles = [
   ['Human autonomy', 'Technology must remain accountable to people. Human judgment, dignity, privacy, and the ability to make meaningful choices are not obsolete requirements.'],
@@ -12,7 +13,7 @@ const principles = [
 ---
 <BaseLayout title="The Manifesto — The Human Protocol" description="Our principles for human autonomy, evidence, economic dignity and peaceful civic action." image="/images/manifesto-hero.webp">
   <main class="shell">
-    <section class="hero"><img src="/images/manifesto-hero.webp" alt="" fetchpriority="high"/><div class="hero-copy"><p class="eyebrow">THE LAST HUMAN NETWORK</p><h1>The future is<br/><em>still ours.</em></h1><p>We created intelligence to serve humanity. We refuse to accept a future where people become spectators in decisions that shape their lives.</p></div></section>
-    <article class="prose">{principles.map(([title, description]) => <section><h2>{title}</h2><p>{description}</p></section>)}<p><strong>Stay aware. Stay independent. Remain human.</strong></p><a href="/methodology/">Explore our editorial principles →</a></article>
+    <section class="hero"><img src={sitePath('/images/manifesto-hero.webp')} alt="" fetchpriority="high"/><div class="hero-copy"><p class="eyebrow">THE LAST HUMAN NETWORK</p><h1>The future is<br/><em>still ours.</em></h1><p>We created intelligence to serve humanity. We refuse to accept a future where people become spectators in decisions that shape their lives.</p></div></section>
+    <article class="prose">{principles.map(([title, description]) => <section><h2>{title}</h2><p>{description}</p></section>)}<p><strong>Stay aware. Stay independent. Remain human.</strong></p><a href={sitePath('/methodology/')}>Explore our editorial principles →</a></article>
   </main>
 </BaseLayout>

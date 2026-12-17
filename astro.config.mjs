@@ -1,7 +1,8 @@
 import { defineConfig } from 'astro/config';
 export default defineConfig({
   output: 'static',
-  site: 'https://humanprotocol.net',
+  site: process.env.SITE_ORIGIN || 'https://humanprotocol.net',
+  base: process.env.SITE_BASE || '/',
   trailingSlash: 'always',
   build: { format: 'directory' },
 });
