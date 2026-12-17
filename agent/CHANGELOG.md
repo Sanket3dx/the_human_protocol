@@ -39,3 +39,8 @@
 - Promote animated command center dashboard to homepage and remove the separate preview route. CTA now reads Explore the evidence; homepage links to the full archive and privacy analysis.
 - Add manually chosen query-intent titles, meta descriptions, related search terms, and visible source-backed Q&A to all seven existing records. Retain the original editorial voice and stable article URLs.
 - Add schema graph, visible breadcrumb trail, project byline, image dimensions and responsive WebP, favicon, improved on-site search, default noindex and explicit production opt-in. No fake authors, unsupported rich results or keyword stuffing.
+
+## 2026-12-17 — Manifesto agenda revision
+- Reframed the Manifesto around fear of dependence, concentrated ownership and control disguised as convenience.
+- Added a careful distinction between historical chattel slavery and the risk of indirect economic servitude: people formally free but materially unable to refuse systems they do not own or understand.
+- Kept the language peaceful, evidence-led and explicit that these are risks and warnings, not inevitable predictions.
