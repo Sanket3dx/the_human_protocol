@@ -1,0 +1,16 @@
+{
+  "recordId": "ANM-000001",
+  "slug": "draft-template",
+  "title": "Anomaly record template",
+  "summary": "Internal draft template; not a factual incident.",
+  "status": "draft",
+  "category": "Unclassified",
+  "evidenceType": "other",
+  "observedBehavior": "",
+  "context": "",
+  "alternativeExplanations": "",
+  "limitations": "",
+  "sourceIds": [],
+  "relatedIds": [],
+  "tags": []
+}

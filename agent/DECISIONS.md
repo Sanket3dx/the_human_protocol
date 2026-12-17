@@ -1,21 +1,10 @@
 # Decisions
 
-## D-001 — Use pnpm workspace for the web application
+## P1-D01 — Static first release (2026-12-17, owner approved)
+Separate branch phase1; retain main including Go, PostgreSQL, editorial APIs and original design assets. Single Astro project; no runtime backend, accounts, forum, external storage or React. Tradeoff: content edits require rebuilds; acceptable for small data.
 
-- Date: 2026-12-13 UTC
-- Context: The technical specification recommends pnpm and an Astro/React web application.
-- Choice: Use a root pnpm workspace with `apps/web` as the first package.
-- Alternatives: npm workspaces; separate frontend repository.
-- Tradeoffs: One lockfile and consistent scripts, with a small amount of workspace configuration.
-- Status: provisional; confirm after dependency installation.
-- Owner approval needed: no for local scaffolding.
-
-## D-002 — Start with static Astro output
-
-- Date: 2026-12-13 UTC
-- Context: The initial homepage is public and content is not yet connected to the API.
-- Choice: Use static Astro output for the first shell; move to hybrid SSR when published content and caching requirements are implemented.
-- Alternatives: Start with Astro SSR immediately.
-- Tradeoffs: Faster local foundation, but later integration must select and document the deployment adapter and same-origin API routing.
-- Status: provisional.
-- Owner approval needed: no for local scaffolding.
+## P1-D02 — Git-backed editorial records (2026-12-17)
+JSON for structured cases/professions; Markdown for briefings/analysis; stable IDs, validated source registry and related IDs. Only published records with review/publication dates and source links appear in output. Git retains review/correction history. Human editorial approval remains a release gate.
+ 
+## P1-D03 — Static search and assets (2026-12-17)
+Search filters a small pre-rendered record list locally; no search service. Reuse existing cinematic art, re-encode four PNGs as WebP. Cloudflare Pages configuration is documented but not deployed. No external analytics enabled.

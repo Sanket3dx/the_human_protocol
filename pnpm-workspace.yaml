@@ -1,5 +1,4 @@
-packages:
-  - apps/web
+# pnpm configuration only; this is a single-package project.
 allowBuilds:
-  esbuild: set this to true or false
-  sharp: set this to true or false
+  esbuild: true
+  sharp: true

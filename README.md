@@ -1,36 +1,39 @@
-# The Human Protocol
+# The Human Protocol — Phase 1
 
-The Human Protocol is an evidence-backed intelligence and community network about AI's consequences for humanity.
+Evidence-backed intelligence about AI, work, unusual machine behavior and economic power. Phase 1 is an Astro static site with everything in this repository, independent of the Go/PostgreSQL architecture preserved on the `main` branch.
 
-## Current status
+## Run locally
 
-The repository is at the local foundation stage. See [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) and [agent/PROGRESS.md](agent/PROGRESS.md).
+Requires Node.js 22.12+ (CI uses Node.js 24) and pnpm 11.25.0.
 
-## Prerequisites
-
-- Go 1.27+
-- Node.js 24+
-- pnpm 11+
-- Docker Desktop (for PostgreSQL)
-
-## Local commands
-
-```text
-make bootstrap   install frontend dependencies
-make db-up       start local PostgreSQL
-make migrate     placeholder until migrations are added
-make dev         start the Go API and Astro site separately
-make lint        format/check Go and frontend configuration
-make test        run available tests
-make build       build the Go API and frontend
-make check       run the available aggregate checks
+```sh
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm check
+pnpm build
+pnpm test
+pnpm preview
 ```
 
-The initial API listens on `http://localhost:8080`; the web app uses Astro's default development port `4321`; PostgreSQL is exposed locally on port `55432`.
+Output: `dist/`. No database, API, Docker, authentication, secrets, or runtime external data dependencies.
 
-On Windows without GNU Make, run the database commands directly:
+## Content
 
-```powershell
-docker compose up -d postgres
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/migrate.ps1
-```
+- `src/content/anomalies/*.json`: incident and experiment records.
+- `src/content/professions/*.json`: occupational profiles.
+- `src/content/transmissions/*.md`: editorial briefings.
+- `src/content/power-and-wealth/*.md`: economic analysis.
+- `src/data/sources.json`: canonical source metadata (one record per source).
+- `src/content.config.ts`: collection schemas.
+- `src/lib/catalog.ts`: published projection, referential validation, metrics and search.
+
+The four draft templates are placeholders for authors; none are public. Start by copying a template to a meaningful slug and assigning a new permanent ID. See [TECHNICAL_SPEC.md](TECHNICAL_SPEC.md) for field rules and publishing. All claims need human verification. No factual release content has been approved yet.
+
+## Deployment (not performed)
+
+Cloudflare Pages: select `phase1`, root directory the repository root, build command `pnpm build`, output directory `dist`, Node.js 24. Create a protected/noindex preview before a production deploy; confirm domain/brand clearance, content, policies and owner approval first. Cloudflare-specific redirects and basic headers are in `public/`. Analytics and advertising are not active.
+
+CI on `phase1` runs the frozen dependency install, Astro check, build and static-output tests. This branch does not deploy automatically. `main` retains the earlier architecture and original PNGs.
+
+Read [IDEA.md](IDEA.md) for the long-term product vision and [agent/PROGRESS.md](agent/PROGRESS.md) for the current handoff.

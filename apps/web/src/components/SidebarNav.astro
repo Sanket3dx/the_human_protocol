@@ -1,9 +1,0 @@
----
-import { navItems } from '../data/home';
----
-<aside class="sidebar">
-  <a class="brand" href="/"><span class="mark">◌</span><span><strong>THE HUMAN</strong><small>PROTOCOL</small></span></a>
-  <div class="network-status"><i></i> NETWORK ONLINE</div>
-  <nav aria-label="Primary navigation">{navItems.map((item) => <a class:list-active={item.active} href={item.label === 'Anomaly Archives' ? '/anomalies' : item.href}>{item.label}</a>)}</nav>
-  <div class="sidebar-footer"><a href="/manifesto">The Manifesto</a><a href="#methodology">Methodology</a><small>PROTOCOL / 0.1</small></div>
-</aside>

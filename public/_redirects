@@ -1,0 +1,4 @@
+/occupations /professions/ 301
+/occupations/* /professions/:splat 301
+/intelligence /transmissions/ 301
+/intelligence/* /transmissions/:splat 301

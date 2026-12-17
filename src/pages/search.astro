@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublished, searchRecords } from '../lib/catalog';
+const index = searchRecords(await getPublished());
+---
+<BaseLayout title="Search intelligence — The Human Protocol" description="Search the published archive of AI research, professions, anomalies and analysis." noindex>
+  <main class="shell">
+    <h1>Search the archive.</h1>
+    <form role="search" action="/search/" method="get" class="search-form" id="archive-search">
+      <label class="sr-only" for="archive-q">Search published records</label>
+      <input type="search" name="q" id="archive-q" placeholder="Search by title, topic or profession"/>
+      <button type="submit">Search</button>
+    </form>
+    <p id="result-status" role="status">{index.length} published records available.</p>
+    <div id="results" class="search-results">
+      {index.map(record => <article class="record-card" data-search={[record.title, record.summary, record.section, ...record.tags].join(' ').toLowerCase()}><p class="eyebrow">{record.section}</p><h3><a href={record.url}>{record.title}</a></h3><p>{record.summary}</p></article>)}
+    </div>
+    <noscript><p>Search filtering needs JavaScript; all published records are listed above.</p></noscript>
+  </main>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#archive-search')!;
+  const input = document.querySelector<HTMLInputElement>('#archive-q')!;
+  const status = document.querySelector<HTMLElement>('#result-status')!;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#results [data-search]'));
+  const filter = () => {
+    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const card of cards) {
+      const match = terms.every(term => card.dataset.search?.includes(term));
+      card.hidden = !match;
+      if (match) count++;
+    }
+    status.textContent = count === 0 ? 'No matching published records.' : count + (count === 1 ? ' published record' : ' published records');
+  };
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  input.addEventListener('input', filter);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const url = new URL(location.href);
+    if (input.value.trim()) url.searchParams.set('q',input.value.trim()); else url.searchParams.delete('q');
+    history.replaceState(null,'',url);
+    filter();
+  });
+  filter();
+</script>

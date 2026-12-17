@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecordCard from '../../components/RecordCard.astro';
+import { getPublished, getSources, relatedRecords, sectionUrl, type RecordEntry } from '../../lib/catalog';
+import { sections } from '../../lib/sections';
+export async function getStaticPaths() {
+  return (await getPublished()).map(entry => ({ params: { section: entry.collection, slug: entry.data.slug }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: RecordEntry };
+const d = entry.data;
+const info = sections[entry.collection];
+const sources = getSources(entry);
+const related = relatedRecords(entry, await getPublished());
+const Content = (entry.collection === 'transmissions' || entry.collection === 'power-and-wealth') ? (await render(entry)).Content : undefined;
+---
+<BaseLayout title={d.title+' — The Human Protocol'} description={d.summary} type="article" image={info.image} publishedAt={d.publishedAt} updatedAt={d.updatedAt}>
+  <main class="shell">
+    <article class="prose">
+      <a class="back" href={sectionUrl(entry.collection)}>← {info.label}</a>
+      <p class="eyebrow">{d.recordId} / {info.label}</p>
+      <h1>{d.title}</h1><p>{d.summary}</p>
+      <p class="muted">Published {d.publishedAt} · Reviewed {d.reviewedAt}{d.updatedAt ? ' · Updated '+d.updatedAt : ''}</p>
+      {entry.collection === 'anomalies' && <>
+        <p>Evidence type: {entry.data.evidenceType.replaceAll('-', ' ')} · Category: {entry.data.category}</p>
+        {entry.data.eventDate && <p>Event date: {entry.data.eventDate}</p>}
+        {entry.data.model && <p>Model: {entry.data.model}</p>}
+        <h2>Observed behavior</h2><p>{entry.data.observedBehavior}</p>
+        <h2>Context</h2><p>{entry.data.context}</p>
+        {entry.data.alternativeExplanations && <><h2>Alternative explanations</h2><p>{entry.data.alternativeExplanations}</p></>}
+      </>}
+      {entry.collection === 'professions' && <>
+        <p>Geography: {entry.data.geography}{entry.data.taxonomyCode ? ' · '+entry.data.taxonomyCode : ''}</p>
+        <h2>Tasks exposed to AI</h2><ul>{entry.data.affectedTasks.map(task => <li>{task}</li>)}</ul>
+        <h2>Employment evidence</h2><p>{entry.data.employmentEvidence}</p>
+        {entry.data.adaptation.length > 0 && <><h2>Adaptation</h2><ul>{entry.data.adaptation.map(task => <li>{task}</li>)}</ul></>}
+      </>}
+      {Content && <Content/>}
+      <h2>Limitations</h2><p>{d.limitations}</p>
+      <h2>Sources</h2><ol class="source-list">{sources.map(source => <li><a href={source.url}>{source.title}</a><br/><span class="muted">{source.publisher} · Accessed {source.accessedAt}{source.publishedAt ? ' · Published '+source.publishedAt:''}</span></li>)}</ol>
+      {related.length > 0 && <section class="section"><h2>Related intelligence</h2><div class="record-list">{related.map(record => <RecordCard entry={record}/>)}</div></section>}
+    </article>
+  </main>
+</BaseLayout>

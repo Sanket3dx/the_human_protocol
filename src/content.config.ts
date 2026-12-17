@@ -1,0 +1,44 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(
+  value => { const parsed = new Date(value); return !Number.isNaN(+parsed) && parsed.toISOString().slice(0, 10) === value; },
+  'Use a real YYYY-MM-DD date',
+);
+const base = z.object({
+  recordId: z.string().regex(/^[A-Z]+-\d{6}$/),
+  slug,
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  status: z.enum(['draft', 'in_review', 'published', 'withdrawn']).default('draft'),
+  publishedAt: date.optional(),
+  reviewedAt: date.optional(),
+  updatedAt: date.optional(),
+  sourceIds: z.array(slug).default([]),
+  relatedIds: z.array(z.string()).default([]),
+  tags: z.array(z.string()).default([]),
+  limitations: z.string().default(''),
+});
+const anomaly = base.extend({
+  category: z.string(),
+  evidenceType: z.enum(['controlled-experiment', 'deployment-incident', 'allegation', 'other']),
+  eventDate: date.optional(),
+  model: z.string().optional(),
+  observedBehavior: z.string(),
+  context: z.string(),
+  alternativeExplanations: z.string().default(''),
+});
+const profession = base.extend({
+  geography: z.string().default('Not specified'),
+  taxonomyCode: z.string().optional(),
+  affectedTasks: z.array(z.string()).default([]),
+  employmentEvidence: z.string(),
+  adaptation: z.array(z.string()).default([]),
+});
+export const collections = {
+  anomalies: defineCollection({ loader: glob({ pattern: '**/*.json', base: './src/content/anomalies' }), schema: anomaly }),
+  professions: defineCollection({ loader: glob({ pattern: '**/*.json', base: './src/content/professions' }), schema: profession }),
+  transmissions: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/transmissions' }), schema: base }),
+  'power-and-wealth': defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/power-and-wealth' }), schema: base }),
+};

@@ -1,10 +1,17 @@
 {
-  "name": "human-protocol",
+  "name": "the-human-protocol",
+  "version": "0.1.0",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22.12.0" },
   "scripts": {
-    "dev:web": "pnpm --dir apps/web dev",
-    "build:web": "pnpm --dir apps/web build",
-    "check:web": "pnpm --dir apps/web check"
-  }
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": { "astro": "5.18.2" },
+  "devDependencies": { "@astrojs/check": "0.9.12", "typescript": "5.9.3" }
 }

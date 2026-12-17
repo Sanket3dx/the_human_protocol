@@ -1,18 +1,6 @@
 # Completed tasks
 
-## HP-001 — Repository inspection and agent workspace
-
-- Completed: 2026-12-13 UTC
-- Scope: Inspected repository; confirmed only product vision, technical specification, and phased development plan existed. Added root guidance, README, and persistent agent workspace.
-- Acceptance checks: File inventory completed; next tasks and status lifecycle documented.
-- Verification: PowerShell inventory command passed.
-- Limitations: Repository is not currently a Git worktree; no implementation existed before this task.
-
-## HP-005 — API foundation
-
-- Completed: 2026-12-13 UTC
-- Scope: Modular Go API with config, PostgreSQL pool, structured request logging, request IDs, safe JSON errors, health/readiness, dashboard count, and generated sqlc published-content query.
-- Changed paths: `backend/cmd/server`, `backend/internal/platform`, `backend/internal/intelligence`, `backend/internal/platform/db`, `backend/go.mod`, `backend/go.sum`, and `docker-compose.yml`.
-- Acceptance checks: API routes registered; generated sqlc code used by content reads; database readiness is live; OpenAPI starter exists.
-- Verification: `gofmt -w internal`; `go test ./...`; `go build ./...`; live smoke on port 18080 returned health `ok`, readiness `ready` with database `ok`, dashboard `published_content: 0`, and content list empty.
-- Limitations: No published editorial content exists yet. GNU Make is unavailable on this Windows environment; direct PowerShell commands were used.
+- P1-001 — Phase 1 isolation: created the phase1 branch based on main; flattened the Astro application and removed runtime Go, PostgreSQL, Docker, API contracts and monorepo layout from the new branch's tree. Older files stay on main.
+- P1-002 — Static content model: local JSON/Markdown collections, source relationships, status filter, publication validation and generated list/detail paths. Verified temporary local fixture build produced detail pages for all four collections, source citations, related links, search entries and feed/sitemap entries. A published fixture with no source failed the build as required. Fixtures were removed before final build.
+- P1-003 — Design and discovery: responsive black/red shared layout, homepage, manifesto, four archives, methodology, noindex search and 404, canonical/social metadata, sitemap, robots, RSS and static host headers/redirects. Converted four reused PNGs from 8,191,632 bytes to 349,038 bytes combined.
+- P1-004 — Build reproducibility, static checks and documentation: pinned Astro/TypeScript/pnpm, committed dependency-lock approach, CI checks, updated Phase 1 README/spec/plan and agent handoff. `pnpm install --frozen-lockfile` passed after allowing required esbuild/sharp install scripts. `pnpm check` passed (18 files, 0 errors/warnings/hints). `pnpm build` passed (9 HTML pages, 3 discovery endpoints); `pnpm test` passed (4 tests, including local links/images, canonicals, sitemap/RSS and draft exclusion). Final dist is ~464 KiB on disk. Browser smoke could not run: Chromium wrapper exists but its executable is missing. No deployment, real editorial content, ads or analytics enabled.

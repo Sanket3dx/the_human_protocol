@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const principles = [
+  ['Human autonomy', 'Technology must remain accountable to people. Human judgment, dignity, privacy, and the ability to make meaningful choices are not obsolete requirements.'],
+  ['Evidence before alarm', 'We document what happened, what is known, what is uncertain, and what the evidence cannot establish. We do not turn speculation into fact.'],
+  ['Peaceful civic action', 'Our resistance is peaceful. We support informed debate, education, human rights, accountability, and democratic control over powerful technology.'],
+  ['No false certainty', 'Exposure is not displacement. A demonstration is not proof of intent. A risk is not a countdown. We show limitations and competing explanations.'],
+  ['Economic dignity', 'We examine who owns AI systems, who benefits from productivity, who bears the costs, and whether automation widens the gap between owners and everyone else.'],
+  ['The concentration risk', 'AI and robotics could concentrate wealth, production, and decision-making among a small group of owners. If autonomous machines reduce the dependence of powerful institutions on human labor, the financial and political gap could become more severe. This is a risk to investigate, not a prediction of an inevitable outcome.'],
+  ['Independent intelligence', 'We follow evidence rather than sponsors, hype cycles, political pressure, or the interests of any single company, ideology, or institution.'],
+];
+---
+<BaseLayout title="The Manifesto — The Human Protocol" description="Our principles for human autonomy, evidence, economic dignity and peaceful civic action." image="/images/manifesto-hero.webp">
+  <main class="shell">
+    <section class="hero"><img src="/images/manifesto-hero.webp" alt="" fetchpriority="high"/><div class="hero-copy"><p class="eyebrow">THE LAST HUMAN NETWORK</p><h1>The future is<br/><em>still ours.</em></h1><p>We created intelligence to serve humanity. We refuse to accept a future where people become spectators in decisions that shape their lives.</p></div></section>
+    <article class="prose">{principles.map(([title, description]) => <section><h2>{title}</h2><p>{description}</p></section>)}<p><strong>Stay aware. Stay independent. Remain human.</strong></p><a href="/methodology/">Explore our editorial principles →</a></article>
+  </main>
+</BaseLayout>

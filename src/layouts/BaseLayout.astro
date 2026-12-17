@@ -1,0 +1,62 @@
+---
+import { sections, sectionKeys } from '../lib/sections';
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  publishedAt?: string;
+  updatedAt?: string;
+}
+const { title, description, image = '/images/command-center-hero.webp', noindex = false, type = 'website', publishedAt, updatedAt } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(image, Astro.site);
+const nav = [{label:'Command Center', href:'/'}, ...sectionKeys.map(k => ({ label:sections[k].label, href:'/'+k+'/' })), {label:'Manifesto',href:'/manifesto/'}];
+const schema = { '@context':'https://schema.org', '@type':type === 'article' ? 'Article':'WebPage', name:title, headline:type === 'article' ? title:undefined, description, url:canonical.href, image:socialImage.href, datePublished:publishedAt, dateModified:updatedAt ?? publishedAt, publisher:{'@type':'Organization',name:'The Human Protocol',url:Astro.site?.href} };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'}/>
+  <meta name="theme-color" content="#08090b"/>
+  <link rel="canonical" href={canonical.href}/>
+  <link rel="alternate" type="application/rss+xml" title="The Human Protocol Transmissions" href="/rss.xml"/>
+  <meta property="og:type" content={type}/>
+  <meta property="og:site_name" content="The Human Protocol"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical.href}/>
+  <meta property="og:image" content={socialImage.href}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={title}/>
+  <meta name="twitter:description" content={description}/>
+  <meta name="twitter:image" content={socialImage.href}/>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}/>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="The Human Protocol home"><span class="mark" aria-hidden="true">◌</span><span>THE HUMAN<strong>PROTOCOL</strong></span></a>
+    <nav aria-label="Primary navigation">{nav.map(item => {
+      const active = item.href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(item.href);
+      return <a href={item.href} aria-current={active ? 'page':undefined}>{item.label}</a>;
+    })}</nav>
+    <form action="/search/" method="get" role="search" class="header-search">
+      <label class="sr-only" for="header-q">Search intelligence</label>
+      <input type="search" name="q" id="header-q" placeholder="Search intelligence"/>
+      <button type="submit" aria-label="Search">⌕</button>
+    </form>
+  </header>
+  <div id="main" tabindex="-1"><slot/></div>
+  <footer class="site-footer">
+    <span>THE HUMAN PROTOCOL <span class="muted">/ Stay aware. Stay independent. Remain human.</span></span>
+    <div><a href="/methodology/">Methodology & editorial policy</a><a href="/manifesto/">Manifesto</a><a href="/rss.xml">RSS</a></div>
+  </footer>
+</body>
+</html>
