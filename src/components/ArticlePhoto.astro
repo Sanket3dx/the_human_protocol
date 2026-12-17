@@ -6,9 +6,11 @@ interface Props {
   compact?: boolean;
 }
 const { photo, compact = false } = Astro.props;
+const hasSmall = ['/images/editorial/london-cctv.webp','/images/editorial/wall-street-buildings.webp'].includes(photo.path);
+const srcset = hasSmall ? sitePath(photo.path.replace('.webp','-640.webp'))+' 640w, '+sitePath(photo.path)+' '+photo.width+'w' : undefined;
 ---
 <figure class:list={['editorial-photo', {'editorial-photo-compact': compact}]}>
-  <div class="editorial-photo-frame"><img src={sitePath(photo.path)} alt={photo.alt} width={photo.width} height={photo.height} loading={compact ? 'lazy' : 'eager'} decoding="async" /></div>
+  <div class="editorial-photo-frame"><img src={sitePath(photo.path)} srcset={srcset} sizes={compact ? "(max-width: 620px) 92vw, (max-width: 1600px) 44vw, 700px" : "(max-width: 800px) 92vw, 740px"} alt={photo.alt} width={photo.width} height={photo.height} loading={compact ? 'lazy' : 'eager'} decoding="async" /></div>
   {!compact && <figcaption id="image-credits">
     <span>{photo.caption} </span>
     <a href={photo.sourceUrl}>{photo.credit}</a> · <a href={photo.licenseUrl}>{photo.license}</a> · Resized and converted to WebP; display toned and cropped in previews.

@@ -29,5 +29,35 @@
   "context": "The tribunal considered the website's policy information and the contradictory chatbot response. Air Canada acknowledged the chatbot's misleading words but argued that it should not be liable for them. The tribunal rejected that position on the specific facts, finding negligent misrepresentation. The organization was responsible for information it supplied through its website.\n\nThe case illustrates a broader design problem: automating an authoritative customer-facing interaction does not remove the organization's responsibility for the accuracy of that interaction. Policies should come from maintained sources, inconsistent answers should be monitored, and customers should have access to escalation when an automated answer could affect a financial decision.",
   "alternativeExplanations": "The published decision does not identify whether the wrong information came from a scripted response, an outdated knowledge base, a retrieval failure, or a generated response. It demonstrates a contradiction and its documented consequences, not a specific AI failure mechanism.",
   "humanStakes": "The promise of automation is efficiency. The uncomfortable question is whether a person must bear the consequences when the technology makes an error. Imagine receiving a reassuring answer from an official-looking support interface, acting on it, and then having to fight to recover your money.\n\nA person must be able to challenge an automated decision and reach an accountable institution. This case is a documented example of a chatbot giving incorrect information; its technical architecture was not established. It is about the human cost of unreliable automation, not proof of a particular AI model's behavior.",
-  "updatedAt": "2026-12-17"
+  "updatedAt": "2026-12-17",
+  "seo": {
+    "title": "Air Canada chatbot case: what happened and why it matters",
+    "description": "Read what happened in the 2024 Air Canada chatbot case, how misleading bereavement fare information led to a tribunal decision, and its limits.",
+    "primaryKeyword": "Air Canada chatbot case",
+    "relatedKeywords": [
+      "Moffatt v Air Canada",
+      "Air Canada chatbot lawsuit",
+      "chatbot misinformation",
+      "Air Canada bereavement fare case",
+      "chatbot accountability"
+    ],
+    "questions": [
+      {
+        "question": "What happened in the Air Canada chatbot case?",
+        "answer": "A traveler relied on incorrect bereavement fare information supplied by the airline's website chatbot. When the airline refused the requested fare reduction, the dispute reached the British Columbia Civil Resolution Tribunal."
+      },
+      {
+        "question": "How much did Air Canada have to pay in the chatbot case?",
+        "answer": "The tribunal ordered CAD 812.02 in total: CAD 650.88 in damages, plus interest and tribunal fees, in its February 2024 decision."
+      },
+      {
+        "question": "Was the Air Canada chatbot using generative AI?",
+        "answer": "The published decision did not establish its technical architecture. The case documents misleading automated support information, not a verified large language model hallucination."
+      },
+      {
+        "question": "Does the Air Canada decision make every company liable for chatbot errors?",
+        "answer": "The decision addressed specific facts under British Columbia law. It highlights the need for accountability and accurate support information but is not a universal legal rule."
+      }
+    ]
+  }
 }

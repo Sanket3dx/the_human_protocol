@@ -47,3 +47,13 @@
 .editorial-photo-compact img{height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;filter:saturate(.3) brightness(.65) contrast(1.13)}
 .editorial-photo-compact .editorial-photo-frame::after{background:linear-gradient(125deg,rgba(112,16,28,.35),transparent 65%),linear-gradient(0deg,rgba(8,9,11,.5),transparent 65%)}
 .editorial-photo-compact figcaption{font-size:.69rem}
+
+/* Navigation trail and reader questions are part of the article, not hidden SEO copy. */
+.breadcrumbs{display:block;margin:0 0 1.5rem;overflow:visible}
+.breadcrumbs ol{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .65rem;margin:0;padding:0;list-style:none}
+.breadcrumbs li{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.breadcrumbs li+li::before{content:"/";color:var(--muted);margin-right:.65rem}
+.breadcrumbs a{color:var(--accent);white-space:normal;padding:0}
+.byline{font-size:.85rem}
+.reader-questions{margin-top:2rem;padding-top:.25rem;border-top:1px solid var(--line)}
+.reader-questions h3{font-size:1.15rem;line-height:1.4;letter-spacing:-.02em;margin:1.3rem 0 .5rem}

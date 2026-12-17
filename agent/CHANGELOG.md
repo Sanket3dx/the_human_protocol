@@ -34,3 +34,8 @@
 
 ## 2026-12-17 — Approved essay publication
 - Owner explicitly approved publishing both essays with real documentary photography and matching dark/red display treatment. Set publication and review dates; no change to main or preview noindex.
+
+## 2026-12-17 — SEO and approved dashboard homepage
+- Promote animated command center dashboard to homepage and remove the separate preview route. CTA now reads Explore the evidence; homepage links to the full archive and privacy analysis.
+- Add manually chosen query-intent titles, meta descriptions, related search terms, and visible source-backed Q&A to all seven existing records. Retain the original editorial voice and stable article URLs.
+- Add schema graph, visible breadcrumb trail, project byline, image dimensions and responsive WebP, favicon, improved on-site search, default noindex and explicit production opt-in. No fake authors, unsupported rich results or keyword stuffing.

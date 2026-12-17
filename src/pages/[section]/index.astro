@@ -1,17 +1,21 @@
 ---
 import { sitePath } from '../../lib/paths';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import HeroImage from '../../components/HeroImage.astro';
 import RecordCard from '../../components/RecordCard.astro';
-import { getPublished } from '../../lib/catalog';
+import { getPublished, sectionUrl } from '../../lib/catalog';
 import { sections, sectionKeys, type Section } from '../../lib/sections';
 export function getStaticPaths() { return sectionKeys.map(section => ({ params: { section } })); }
 const section = Astro.params.section as Section;
 const info = sections[section];
+const breadcrumbs = [{name:"Home",path:"/"},{name:info.label,path:sectionUrl(section)}];
 const records = (await getPublished()).filter(e => e.collection === section);
 ---
-<BaseLayout title={info.label+' — The Human Protocol'} description={info.description} image={info.image}>
+<BaseLayout title={info.seoTitle+' | The Human Protocol'} description={info.seoDescription} image={info.image} breadcrumbs={breadcrumbs} pageType="CollectionPage">
   <main class="shell">
-    <section class="hero"><img src={sitePath(info.image)} alt="" fetchpriority="high"/><div class="hero-copy"><h1>{info.label}</h1><p>{info.description}</p></div></section>
+    <Breadcrumbs items={breadcrumbs}/>
+    <section class="hero"><HeroImage path={info.image}/><div class="hero-copy"><h1>{info.label}</h1><p>{info.seoDescription}</p></div></section>
     <section class="section">
       <div class="section-head"><h2>Published records</h2><span class="muted">{records.length} records</span></div>
       {records.length ? <div class="record-list">{records.map(entry => <RecordCard entry={entry}/>)}</div> : <div class="empty"><p>{info.empty}</p><a href={sitePath('/methodology/')}>How we review evidence →</a></div>}

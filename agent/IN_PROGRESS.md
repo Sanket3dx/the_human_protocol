@@ -2,3 +2,5 @@
 
 - P1-005 — First editorial dataset. Owner approved publication of the first five verified articles on the Pages preview (two profession profiles, three anomaly records). Two long-form essays (mass surveillance and corporate wealth concentration) are approved for publication with credited documentary photos and a dark/red display treatment. Continue toward suggested targets of 20 professions, 15 cases, 10 briefings, and 5 analyses; each batch requires sourcing, review, and owner approval.
 - P1-007 — GitHub Pages preview. First article batch deployment and archive search verified; owner-approved resistance editorial revision deployed and visually verified. Verify the approved seven-record deployment and complete mobile and release-readiness checks.
+
+- P1-007 — Dashboard promoted to homepage per owner; old preview route removed. Verify both preview and simulated production static builds. Core Web Vitals field data is unavailable until indexed production has real traffic.

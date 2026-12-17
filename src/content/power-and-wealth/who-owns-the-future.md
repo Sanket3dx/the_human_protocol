@@ -33,6 +33,25 @@ tags:
   - labor
   - inequality
 limitations: "S&P 500 weights reflect market valuations of included US-listed large companies, not the fraction of world wealth they own. UK competition findings concern a defined cloud-services market and period, and the FTC study describes selected AI partnerships as researched in 2024–2025, not every agreement today. The Federal Reserve estimates refer to US households and a particular financial asset category; they are subject to revision and do not measure all ownership or wealth globally. Reduced dependence on labor is a hypothetical future scenario, not an inevitable outcome or demonstrated effect of AI."
+seo:
+  title: "AI and wealth inequality: who owns the future?"
+  description: "Explore how concentrated corporate wealth, cloud infrastructure and AI ownership could affect workers, competition and the distribution of economic gains."
+  primaryKeyword: "AI and wealth inequality"
+  relatedKeywords:
+    - "corporate wealth concentration"
+    - "AI infrastructure ownership"
+    - "big tech market concentration"
+    - "AI and income inequality"
+    - "who benefits from automation"
+  questions:
+    - question: "How could AI increase wealth inequality?"
+      answer: "If automation raises productivity but ownership remains concentrated, the gains could flow disproportionately to owners of capital. New jobs, lower costs and policies that share gains could also change the outcome; greater inequality is a risk, not a certainty."
+    - question: "How concentrated is corporate wealth?"
+      answer: "S&P Dow Jones Indices reported that the ten largest companies accounted for nearly 40% of the S&P 500's weight in mid-2025. That measures the relative market value of included companies, not their share of global wealth."
+    - question: "Who controls the infrastructure behind AI?"
+      answer: "AI depends on cloud providers, computing hardware and other resources. The cited UK competition investigation and US FTC AI partnership report describe concerns about access to important infrastructure and competition in particular markets."
+    - question: "Who benefits when AI replaces some human labor?"
+      answer: "That depends on ownership, labor bargaining power, competition and policy. More production could reduce working time and the cost of services, or concentrate returns among capital owners. Those are possible outcomes, not a prediction that all jobs will disappear."
 ---
 
 Imagine technology gets so good that we need to work only a few hours a week. Machines produce more food, build more homes, write more software and take over the monotonous work that consumes so much of our lives.

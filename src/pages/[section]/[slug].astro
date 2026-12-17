@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RecordCard from '../../components/RecordCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { sitePath } from '../../lib/paths';
 import ArticlePhoto from '../../components/ArticlePhoto.astro';
 import { getPublished, getSources, relatedRecords, sectionUrl, type RecordEntry } from '../../lib/catalog';
 import { sections } from '../../lib/sections';
@@ -13,16 +15,18 @@ const d = entry.data;
 const paragraphs = (value: string) => value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
 const info = sections[entry.collection];
 const sources = getSources(entry);
+const seo = d.seo!;
+const breadcrumbs = [{name:'Home', path:'/'},{name:info.label,path:sectionUrl(entry.collection)}, {name:seo.title,path:Astro.url.pathname}];
 const related = relatedRecords(entry, await getPublished());
 const Content = (entry.collection === 'transmissions' || entry.collection === 'power-and-wealth') ? (await render(entry)).Content : undefined;
 ---
-<BaseLayout title={d.title+' — The Human Protocol'} description={d.summary} type="article" image={d.photo?.path ?? info.image} imageAlt={d.photo?.alt} publishedAt={d.publishedAt} updatedAt={d.updatedAt}>
+<BaseLayout title={seo.title} description={seo.description} type="article" headline={d.title} articleSection={info.label} image={d.photo?.path ?? info.image} imageAlt={d.photo?.alt} imageWidth={d.photo?.width} imageHeight={d.photo?.height} publishedAt={d.publishedAt} updatedAt={d.updatedAt} citations={sources.map(source=>source.url)} breadcrumbs={breadcrumbs}>
   <main class="shell">
     <article class="prose">
-      <a class="back" href={sectionUrl(entry.collection)}>← {info.label}</a>
+      <Breadcrumbs items={breadcrumbs}/>
       <p class="eyebrow">{d.recordId} / {info.label}</p>
       <h1>{d.title}</h1><p class="article-deck">{d.summary}</p>
-      <p class="muted">Published {d.publishedAt} · Reviewed {d.reviewedAt}{d.updatedAt ? ' · Updated '+d.updatedAt : ''}</p>
+      <p class="muted byline">By <a rel="author" href={sitePath('/methodology/')}>The Human Protocol</a> · Published <time datetime={d.publishedAt}>{d.publishedAt}</time> · Reviewed <time datetime={d.reviewedAt}>{d.reviewedAt}</time>{d.updatedAt && <> · Updated <time datetime={d.updatedAt}>{d.updatedAt}</time></>}</p>
       {d.photo && <ArticlePhoto photo={d.photo}/>}
       {d.humanStakes && <aside class="human-stakes"><h2>What is at stake</h2>{paragraphs(d.humanStakes).map(p => <p>{p}</p>)}</aside>}
       {entry.collection === 'anomalies' && <>
@@ -40,6 +44,10 @@ const Content = (entry.collection === 'transmissions' || entry.collection === 'p
         {entry.data.adaptation.length > 0 && <><h2>Protect your agency</h2><ul>{entry.data.adaptation.map(task => <li>{task}</li>)}</ul></>}
       </>}
       {Content && <Content/>}
+      <section class="reader-questions" aria-labelledby="reader-questions-heading">
+        <h2 id="reader-questions-heading">Questions and answers</h2>
+        {seo.questions.map(({question,answer}, i) => <div><h3 id={'question-'+(i+1)}>{question}</h3><p>{answer}</p></div>)}
+      </section>
       <h2>Limitations</h2>{paragraphs(d.limitations).map(p => <p>{p}</p>)}
       <h2>Sources</h2><ol class="source-list">{sources.map(source => <li><a href={source.url}>{source.title}</a><br/><span class="muted">{source.publisher} · Accessed {source.accessedAt}{source.publishedAt ? ' · Published '+source.publishedAt:''}</span></li>)}</ol>
       {related.length > 0 && <section class="section"><h2>Follow the evidence</h2><div class="record-list">{related.map(record => <RecordCard entry={record}/>)}</div></section>}

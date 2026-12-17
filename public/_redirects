@@ -2,3 +2,4 @@
 /occupations/* /professions/:splat 301
 /intelligence /transmissions/ 301
 /intelligence/* /transmissions/:splat 301
+/dashboard-preview/ / 301

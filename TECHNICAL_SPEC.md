@@ -4,7 +4,7 @@ The owner approved a separate `phase1` branch and a much smaller first release o
 
 ## Architecture
 
-A single pinned Astro 5 application, TypeScript, CSS, local WebP assets. Static HTML with minimal browser JavaScript for search. Build-time content collections generate all public entity detail pages. GitHub Pages is the chosen first host; the deployment workflow reads the origin and base path from configure-pages and sets PUBLIC_PREVIEW=true for noindex metadata. Domain-root builds remain supported. The site needs only a static web host. No external database, API calls, React runtime, paid services, or backend process. Git is the canonical content store and review/correction history.
+A single pinned Astro 5 application, TypeScript, CSS, local WebP assets. Static HTML with minimal browser JavaScript for search. Build-time content collections generate all public entity detail pages. GitHub Pages is the development preview host; Cloudflare Pages on the owner-purchased domain is planned for the eventual public launch; the deployment workflow reads the origin and base path from configure-pages and sets PUBLIC_PREVIEW=true for noindex metadata. Domain-root builds remain supported; all builds default to noindex until explicitly configured with PUBLIC_PREVIEW=false for an approved production release. The site needs only a static web host. No external database, API calls, React runtime, paid services, or backend process. Git is the canonical content store and review/correction history.
 
 ## URLs
 
@@ -22,7 +22,7 @@ Trailing slashes are canonical for pages; sitemap and links use the same convent
 
 ## Data model and author workflow
 
-Every record has a globally unique permanent `recordId` (ANM/PRO/TRN/PWR prefixes), section-local stable lowercase `slug`, title, summary, status, optional ISO dates, tags, limits/uncertainties, source IDs, related record IDs. JSON records have type-specific fields. Markdown articles carry these fields in frontmatter and the narrative in the body. Read the schemas and draft templates for examples.
+Every record has a globally unique permanent `recordId` (ANM/PRO/TRN/PWR prefixes), section-local stable lowercase `slug`, title, summary, status, optional ISO dates, tags, limits/uncertainties, source IDs, related record IDs. Published records also require SEO title/description, a distinct primary keyword, related phrases, and source-backed reader questions. Questions are rendered in ordinary visible HTML, not unsupported rich-result promises. JSON records have type-specific fields. Markdown articles carry these fields in frontmatter and the narrative in the body. Read the schemas and draft templates for examples.
 
 Source registry entries:
 

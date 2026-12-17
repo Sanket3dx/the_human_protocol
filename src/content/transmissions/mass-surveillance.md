@@ -33,6 +33,25 @@ tags:
   - freedom
   - artificial intelligence
 limitations: "The examples describe particular companies, regulatory findings and historical government programs. They do not establish that every individual is being tracked everywhere, that all available data is joined into one database, or that all surveillance involves AI. Practices, safeguards and laws differ by jurisdiction and change over time. The implications for future automated profiling are editorial analysis, not predictions of specific surveillance of any reader."
+seo:
+  title: "Mass surveillance and AI: how digital tracking threatens privacy"
+  description: "How do companies and governments track people? Learn about mass surveillance, data brokers, location tracking, and the risks AI poses to digital privacy."
+  primaryKeyword: "mass surveillance and AI"
+  relatedKeywords:
+    - "digital privacy"
+    - "corporate surveillance"
+    - "government surveillance"
+    - "location data brokers"
+    - "AI surveillance risks"
+  questions:
+    - question: "What is mass surveillance?"
+      answer: "Mass surveillance refers to monitoring or collecting information about people on a broad scale rather than focusing only on specific individuals. Digital services, public monitoring systems and communications collection can all raise questions about privacy and oversight."
+    - question: "How do companies track people online?"
+      answer: "The FTC's 2024 investigation described extensive data collection by major social media and video services, including information about non-users. Advertising incentives can encourage companies to collect and retain more information than a service needs."
+    - question: "Can data brokers track your location?"
+      answer: "The FTC's 2024 X-Mode/Outlogic order addressed allegations concerning precise location data and its sale. Such data can reveal sensitive visits, but that case does not prove that every app shares location information."
+    - question: "How could AI make mass surveillance more powerful?"
+      answer: "AI may help analyze large collections of information, classify patterns and infer details about individuals. Incorrect inferences or poorly governed profiling can threaten autonomy. This is a risk of such use, not proof that everyone is already being monitored by a single AI system."
 ---
 
 Think about yesterday. Where did you go? Who did you meet? What did you look up when nobody was watching?

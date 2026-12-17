@@ -41,5 +41,35 @@
     "Use AI selectively and compare it against your own baseline on representative tasks."
   ],
   "humanStakes": "Imagine a world where a company can build and maintain more software with fewer people. If that becomes possible, the fear is not simply having to learn a new tool. It is that the economic leverage of knowing how to build software may change.\n\nThe critical question is who benefits from the saved time. It could mean better products, shorter working hours and more opportunities. It could also put pressure on hiring, wages and career pathways. Neither outcome is inevitable. The studies below establish task-level effects, not a predetermined end to software engineering.",
-  "updatedAt": "2026-12-17"
+  "updatedAt": "2026-12-17",
+  "seo": {
+    "title": "Will AI replace software engineers? Jobs and evidence",
+    "description": "Will AI replace software engineers? Compare AI coding productivity studies, US software developer job projections and the tasks most exposed to automation.",
+    "primaryKeyword": "Will AI replace software engineers",
+    "relatedKeywords": [
+      "AI impact on software engineering jobs",
+      "AI coding assistants",
+      "software developer job outlook",
+      "GitHub Copilot productivity",
+      "METR developer productivity study"
+    ],
+    "questions": [
+      {
+        "question": "Will AI replace software engineers?",
+        "answer": "There is no evidence that software engineering as a whole will disappear. AI tools can automate parts of coding, but architecture, verification, security and understanding business requirements remain important. The effect on employment depends on how organizations use those gains."
+      },
+      {
+        "question": "Are AI coding assistants making developers more productive?",
+        "answer": "Results differ. A 2023 GitHub Copilot experiment found a speed benefit on a bounded coding task, whereas METR's 2025 study found experienced open-source developers took longer on their own repositories. Different tools and tasks cannot be reduced to one universal productivity figure."
+      },
+      {
+        "question": "Are software engineering jobs declining because of AI?",
+        "answer": "US projections distinguish software developers, whose employment is projected to grow, from computer programmers, whose employment is projected to decline. Those forecasts reflect multiple influences and do not measure jobs already lost to AI."
+      },
+      {
+        "question": "Which software engineering skills are less exposed to automation?",
+        "answer": "Skills that require deep context and accountability, such as system design, security, debugging production systems and defining requirements, are useful ways to retain judgment. No skill is guaranteed to be immune to automation."
+      }
+    ]
+  }
 }

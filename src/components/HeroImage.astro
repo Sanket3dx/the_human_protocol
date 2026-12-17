@@ -1,0 +1,9 @@
+---
+import { sitePath } from '../lib/paths';
+import { heroImages } from '../lib/images';
+interface Props { path: keyof typeof heroImages; }
+const { path } = Astro.props;
+const {width,height} = heroImages[path];
+const small = path.replace('.webp','-800.webp');
+---
+<img src={sitePath(path)} srcset={sitePath(small)+' 800w, '+sitePath(path)+' '+width+'w'} sizes="(max-width: 850px) 100vw, 1600px" width={width} height={height} alt="" fetchpriority="high" decoding="async"/>

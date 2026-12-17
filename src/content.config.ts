@@ -17,6 +17,13 @@ const photo = z.object({
   width: z.number().int().positive(),
   height: z.number().int().positive(),
 });
+const seo = z.object({
+  title: z.string().min(10).max(75),
+  description: z.string().min(60).max(180),
+  primaryKeyword: z.string().min(3),
+  relatedKeywords: z.array(z.string().min(2)).min(1),
+  questions: z.array(z.object({ question: z.string().min(8).endsWith('?'), answer: z.string().min(40) })).min(2).max(8),
+});
 const base = z.object({
   recordId: z.string().regex(/^[A-Z]+-\d{6}$/),
   slug,
@@ -32,6 +39,7 @@ const base = z.object({
   limitations: z.string().default(''),
   humanStakes: z.string().optional(),
   photo: photo.optional(),
+  seo: seo.optional(),
 });
 const anomaly = base.extend({
   category: z.string(),

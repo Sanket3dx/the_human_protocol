@@ -39,12 +39,24 @@ export function getPublished(): Promise<RecordEntry[]> {
     }
     const publicEntries = all.filter(e => e.data.status === 'published');
     const publicIds = new Set(publicEntries.map(e => e.data.recordId));
+    const seoTitles = new Set<string>();
+    const seoDescriptions = new Set<string>();
+    const primaryKeywords = new Set<string>();
     for (const entry of publicEntries) {
       const d = entry.data;
       if (!d.publishedAt || !d.reviewedAt || !d.sourceIds.length || !d.limitations.trim())
         throw new Error('Published record requires review date, publication date, evidence and limitations: ' + d.recordId);
       if (d.reviewedAt > d.publishedAt || (d.updatedAt && d.updatedAt < d.publishedAt))
         throw new Error('Invalid review/publication/update order: ' + d.recordId);
+      if (!d.seo) throw new Error('Published record requires search title, description, topics and reader questions: ' + d.recordId);
+      const key = d.seo.primaryKeyword.trim().toLowerCase();
+      if (primaryKeywords.has(key) || seoTitles.has(d.seo.title) || seoDescriptions.has(d.seo.description))
+        throw new Error('Duplicate SEO target, title or description: ' + d.recordId);
+      primaryKeywords.add(key);
+      seoTitles.add(d.seo.title);
+      seoDescriptions.add(d.seo.description);
+      if (new Set(d.seo.questions.map(q => q.question.trim().toLowerCase())).size !== d.seo.questions.length)
+        throw new Error('Duplicate reader questions: ' + d.recordId);
       getSources(entry);
       for (const id of d.relatedIds) if (!publicIds.has(id) || id === d.recordId) throw new Error('Invalid public related record: ' + id);
       if (entry.collection === 'anomalies' && (!entry.data.observedBehavior.trim() || !entry.data.context.trim()))
@@ -61,7 +73,7 @@ export function relatedRecords(entry: RecordEntry, published: RecordEntry[]) {
   return published.filter(other => entry.data.relatedIds.includes(other.data.recordId));
 }
 export function searchRecords(published: RecordEntry[]) {
-  return published.map(e => ({ title: e.data.title, summary: e.data.summary, tags: e.data.tags, section: sections[e.collection].label, url: recordUrl(e) }));
+  return published.map(e => ({ title: e.data.title, summary: e.data.summary, tags: [...e.data.tags, e.data.seo!.primaryKeyword, ...e.data.seo!.relatedKeywords], questions: e.data.seo!.questions.map(q => q.question), searchTitle: e.data.seo!.title, section: sections[e.collection].label, url: recordUrl(e) }));
 }
 export function metrics(published: RecordEntry[]) {
   return { transmissions: published.filter(e => e.collection === 'transmissions').length,

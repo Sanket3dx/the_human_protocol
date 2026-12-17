@@ -16,7 +16,8 @@ test('static core routes emit HTML with one canonical and no backend dependency'
     assert.match(html,/<h1[ >]/);
     assert.equal((html.match(/rel="canonical"/g) || []).length,1);
     assert.ok(html.includes('rel="canonical" href="'+root+path+'"'));
-    if (process.env.PUBLIC_PREVIEW === 'true') assert.match(html,/name="robots" content="noindex,follow"/);
+    if (process.env.PUBLIC_PREVIEW !== 'false' || path === 'search/') assert.match(html,/name="robots" content="noindex,follow"/);
+    else assert.match(html,/name="robots" content="index,follow,max-image-preview:large"/);
     assert.ok(html.includes(root+'images/'));
     assert.doesNotMatch(html,/localhost:8080|\/api\/v1\//);
   }
@@ -24,7 +25,7 @@ test('static core routes emit HTML with one canonical and no backend dependency'
 test('sitemap and RSS only advertise public content; search and 404 are excluded', () => {
   const sitemap = read('sitemap.xml');
   for (const path of paths.filter(p=>p!=='search/')) assert.ok(sitemap.includes('<loc>'+root+path+'</loc>'));
-  assert.doesNotMatch(sitemap,/\/search\/|draft-template|404/);
+  assert.doesNotMatch(sitemap,/\/search\/|dashboard-preview|draft-template|404/);
   assert.match(read('search/index.html'),/noindex,follow/);
   assert.match(read('404.html'),/noindex,follow/);
   assert.match(read('rss.xml'),/<rss version="2.0">/);
@@ -85,8 +86,12 @@ test('published JSON records generate indexed articles, sources and related link
 
 test('resistance homepage directs readers to available evidence and the manifesto', () => {
   const html = read('index.html');
-  assert.match(html, /What if they no longer need us/);
-  assert.match(html, /What do we stand to lose/);
+  assert.match(html, /WE CREATED/);
+  assert.match(html, /AT WHAT COST/);
+  assert.match(html, /Explore the evidence/);
+  assert.match(html, /Intelligence feed/);
+  assert.doesNotMatch(html, /DESIGN PREVIEW/);
+  assert.equal(existsSync(new URL('dashboard-preview/index.html',dist)),false);
   for (const route of ['professions/','anomalies/','manifesto/','search/']) {
     assert.ok(html.includes('href="'+base+'/'+route+'"'));
   }
@@ -137,5 +142,62 @@ test('published editorial essays render and appear in the archive and discovery 
       assert.ok(source);
       assert.ok(html.replaceAll(/&(?:amp|#x26|#38);/gi,'&').includes('href="'+source.url+'"'), 'Missing source: '+id);
     }
+  }
+});
+
+test('all published articles contain distinctive SEO metadata, visible reader answers, and linked structured data', () => {
+  const sitemap = read('sitemap.xml');
+  const articles = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].slice(root.length)).filter(path=>path.split('/').filter(Boolean).length===2);
+  assert.ok(articles.length >= 7);
+  const titles = new Set(), descriptions = new Set();
+  for (const route of articles) {
+    const html = read(route+'index.html');
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && title.length <= 95 && !titles.has(title),route);
+    assert.ok(description && description.length <= 200 && !descriptions.has(description),route);
+    titles.add(title); descriptions.add(description);
+    assert.match(html,/Questions and answers/);
+    assert.ok((html.match(/id="question-\d+"/g)||[]).length>=2,route);
+    assert.match(html,/rel="author"/);
+    assert.match(html,/aria-label="Breadcrumb"/);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+    const article = graph.find(n=>n['@type']==='Article'), page = graph.find(n=>n['@type']==='WebPage'), trail = graph.find(n=>n['@type']==='BreadcrumbList');
+    assert.equal(article.url,root+route);
+    assert.equal(article.mainEntityOfPage['@id'],page['@id']);
+    assert.equal(article.author.name,'The Human Protocol');
+    assert.equal(article.author.url,root+'methodology/');
+    assert.ok(article.citation.length>=1);
+    assert.ok(article.image[0].width && article.image[0].height);
+    assert.ok(existsSync(new URL(article.image[0].url.slice(root.length),dist)));
+    assert.equal(trail.itemListElement.length,3);
+    assert.equal(trail.itemListElement.at(-1).item,root+route);
+    assert.equal(trail.itemListElement[0].item,root);
+    assert.ok(!graph.some(n=>n['@type']==='FAQPage'));
+    assert.match(html, process.env.PUBLIC_PREVIEW==='false' ? /name="robots" content="index,follow,max-image-preview:large"/ : /name="robots" content="noindex,follow"/);
+  }
+  const home = read('index.html');
+  assert.match(home, /<link rel="icon"/);
+  assert.ok(existsSync(new URL('favicon.png',dist)));
+  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph'];
+  assert.ok(graph.some(n=>n['@type']==='WebSite' && n.url===root));
+  assert.ok(graph.some(n=>n['@type']==='Organization' && n.url===root));
+});
+
+test('responsive WebP candidates exist and homepage images have intrinsic dimensions', () => {
+  for (const path of files(new URL('../dist/',import.meta.url).pathname).filter(p=>p.endsWith('.html'))) {
+    const html = readFileSync(path,'utf8');
+    for (const [,candidates] of html.matchAll(/srcset="([^"]+)"/g)) {
+      for (const candidate of candidates.split(',')) {
+        const url = candidate.trim().split(/\s+/)[0];
+        assert.ok(url.startsWith(base+'/'));
+        assert.ok(existsSync(new URL(url.slice(base.length+1),dist)),url);
+      }
+    }
+  }
+  for (const [tag] of read('index.html').matchAll(/<img[^>]+>/g)) {
+    assert.match(tag,/width="\d+"/);
+    assert.match(tag,/height="\d+"/);
+    assert.match(tag,/srcset=/);
   }
 });

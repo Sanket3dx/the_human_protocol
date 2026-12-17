@@ -1,5 +1,6 @@
 ---
 import { sitePath } from '../lib/paths';
+import HeroImage from '../components/HeroImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 const principles = [
   ['We are more than our economic value.', 'A person is not a unit of productive capacity. Even if a machine can perform a task more efficiently, no human becomes less deserving of dignity, security, purpose or freedom.'],
@@ -11,9 +12,9 @@ const principles = [
   ['The future is not predetermined.', 'Technological progress can improve human lives. The choices about how it is developed, governed and shared belong to people. We refuse the idea that there is nothing left for us to decide.'],
 ];
 ---
-<BaseLayout title="The Manifesto — The Human Protocol" description="A peaceful resistance for human autonomy, independent judgment, economic dignity and accountability in the age of AI." image="/images/manifesto-hero.webp">
+<BaseLayout title="Human Autonomy in the Age of AI | Our Manifesto" description="A peaceful resistance for human autonomy, independent judgment, economic dignity and accountability in the age of AI." image="/images/manifesto-hero.webp">
   <main class="shell">
-    <section class="hero resistance-hero"><img src={sitePath('/images/manifesto-hero.webp')} alt="" fetchpriority="high"/><div class="hero-copy"><p class="eyebrow">THE MANIFESTO</p><h1>The future is<br/><em>still ours.</em></h1><p>We created machines to serve humanity. We refuse to become spectators in the decisions that will define our lives.</p><p><strong>Humanity is not a legacy system.</strong></p></div></section>
+    <section class="hero resistance-hero"><HeroImage path="/images/manifesto-hero.webp"/><div class="hero-copy"><p class="eyebrow">THE MANIFESTO</p><h1>The future is<br/><em>still ours.</em></h1><p>We created machines to serve humanity. We refuse to become spectators in the decisions that will define our lives.</p><p><strong>Humanity is not a legacy system.</strong></p></div></section>
     <article class="prose manifesto-prose">
       <p class="article-deck">What happens when the systems that govern our lives no longer rely on our labor, our judgment or our consent? We believe this is a question humanity cannot afford to ignore.</p>
       {principles.map(([title, description]) => <section><h2>{title}</h2><p>{description}</p></section>)}

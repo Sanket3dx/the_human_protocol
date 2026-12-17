@@ -1,0 +1,8 @@
+---
+import { sitePath } from '../lib/paths';
+interface Props { items: {name:string; path:string}[]; }
+const {items} = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>{items.map((item,i) => <li>{i===items.length-1 ? <span aria-current="page">{item.name}</span> : <a href={sitePath(item.path)}>{item.name}</a>}</li>)}</ol>
+</nav>

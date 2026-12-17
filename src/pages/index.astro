@@ -1,49 +1,38 @@
 ---
-import { sitePath } from '../lib/paths';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RecordCard from '../components/RecordCard.astro';
-import { getPublished, metrics, sectionUrl } from '../lib/catalog';
-import { sections, sectionKeys } from '../lib/sections';
-const published = await getPublished();
-const counts = metrics(published);
-const essays = published.filter(entry => entry.collection === 'transmissions' || entry.collection === 'power-and-wealth');
-const featured = [...essays, ...published.filter(entry => entry.collection !== 'transmissions' && entry.collection !== 'power-and-wealth')].slice(0,8);
-const questions = [
-  { label: 'Your livelihood', title: 'What happens when your skills are no longer scarce?', text: 'Investigate the work already exposed to automation, the evidence behind it, and what we can still protect.', href: sectionUrl('professions'), action: 'Find your profession' },
-  { label: 'Your judgment', title: 'What if the machine is wrong—and you trust it?', text: 'Examine real cases of unexpected machine behavior, misleading answers and failures of oversight.', href: sectionUrl('anomalies'), action: 'Open the case files' },
-  { label: 'Your freedom', title: 'Who owns the future when machines do the work?', text: 'Question the distribution of wealth, influence and the ability to make your own decisions.', href: sitePath('/manifesto/'), action: 'Read the Manifesto' },
-];
+import { sitePath } from '../lib/paths';
+import { getPublished, recordUrl, sectionUrl } from '../lib/catalog';
+import { sections } from '../lib/sections';
+import { heroImages } from '../lib/images';
+const entries = await getPublished();
+const modules = [
+ {key:'professions', title:'Human displacement', line:'What happens when machines no longer need us?', image:'/images/transmissions-hero.webp'},
+ {key:'anomalies', title:'AI anomaly files', line:'Are we losing control of what we created?', image:'/images/anomaly-archives-hero.webp'},
+ {key:'power-and-wealth', title:'Power and wealth', line:'Who owns the intelligence?', image:'/images/manifesto-hero.webp'}
+] as const;
 ---
-<BaseLayout title="The Human Protocol — The Last Human Network" description="Humanity is not a legacy system. An independent, peaceful resistance to the loss of human autonomy in the age of AI. Investigate changing work, machine behavior and power.">
-  <main class="shell command-shell">
-    <section class="hero resistance-hero">
-      <img src={sitePath('/images/command-center-hero.webp')} alt="" fetchpriority="high"/>
-      <div class="hero-copy">
-        <p class="eyebrow">THE LAST HUMAN NETWORK</p>
-        <h1>We built machines to serve us.<br/><em>What if they no longer need us?</em></h1>
-        <p>Our work. Our freedom. Our ability to decide our own future. What happens to all of it when intelligence becomes a commodity?</p>
-        <div class="actions"><a class="btn" href={sitePath('/professions/')}>Is your profession next?</a><a class="btn secondary" href={sitePath('/anomalies/')}>Investigate the anomalies</a></div>
-        <a class="manifesto-link" href={sitePath('/manifesto/')}>Read our Manifesto →</a>
-      </div>
-    </section>
-    <section class="section pressure-section" aria-labelledby="pressure-heading">
-      <div class="section-head"><h2 id="pressure-heading">What do we stand to lose?</h2></div>
-      <div class="pressure-grid">{questions.map(q => <article class="pressure-card"><p class="eyebrow">{q.label}</p><h3>{q.title}</h3><p>{q.text}</p><a href={q.href}>{q.action} →</a></article>)}</div>
-    </section>
-    <section class="section" aria-labelledby="files-heading">
-      <div class="section-head"><h2 id="files-heading">The evidence is already here.</h2><a href={sitePath('/search/')}>Search the archive →</a></div>
-      {published.length ? <div class="grid">{featured.map(entry => <RecordCard entry={entry}/>)}</div> : <div class="empty"><h3>The archive is being prepared.</h3><p>Only reviewed, source-backed reports will appear here.</p><a href={sitePath('/methodology/')}>Read our methodology →</a></div>}
-    </section>
-    <section class="section rally">
-      <div><p class="eyebrow">OUR POSITION</p><h2>Humanity is not a legacy system.</h2><p>Progress should increase human freedom, not make it optional. We stand for independent thought, economic dignity and human control of technology. Our resistance is peaceful, informed and accountable to evidence.</p></div>
-      <a class="btn" href={sitePath('/manifesto/')}>The Manifesto →</a>
-    </section>
-    <section class="section" aria-labelledby="network-heading">
-      <div class="section-head"><h2 id="network-heading">Explore the network</h2></div>
-      <div class="grid">{sectionKeys.map(key => <article class="panel"><h3><a href={sectionUrl(key)}>{sections[key].label} →</a></h3><p>{sections[key].description}</p><p class="muted archive-count">{published.filter(e=>e.collection===key).length} published</p></article>)}</div>
-      <div aria-label="Published archive counts" class="metric-grid">
-        {[[counts.transmissions,'Published briefings'],[counts.anomalies,'Documented anomalies'],[counts.professions,'Professions mapped'],[counts.sources,'Referenced sources']].map(([value,label]) => <div class="metric"><strong>{value}</strong><span>{label}</span></div>)}
-      </div>
-    </section>
-  </main>
+<BaseLayout title="The Human Protocol — AI Risks, Jobs, Privacy & Power" description="Investigate AI job displacement, mass surveillance, AI safety failures and corporate wealth concentration. An independent archive for human freedom.">
+<main class="shell dashboard">
+  <div class="status"><span class="pulse"></span> HUMAN INTELLIGENCE NETWORK</div>
+  <section class="cinema">
+    <img src={sitePath('/images/command-center-hero.webp')} srcset={sitePath('/images/command-center-hero-800.webp')+' 800w, '+sitePath('/images/command-center-hero.webp')+' 1600w'} sizes="(max-width: 850px) 100vw, 1600px" width="1600" height="900" alt="" fetchpriority="high" decoding="async"/>
+    <div class="scan"></div>
+    <div class="copy"><p class="kicker">THE AGE OF HUMAN OBSOLESCENCE?</p><h1>WE CREATED<br/>INTELLIGENCE.<br/><em>AT WHAT COST?</em></h1><p>Our livelihoods. Our privacy. Our autonomy. What happens when humanity is no longer necessary?</p><a class="btn" href="#intelligence">Explore the evidence →</a></div>
+  </section>
+  <div class="counters">{modules.map(m=><a href={sectionUrl(m.key)}><span>{m.title}</span><strong>{String(entries.filter(e=>e.collection===m.key).length).padStart(2,'0')}</strong><small>Published files</small></a>)}</div>
+  <div class="console" id="intelligence">
+    <section class="unit feed"><h2>01 // Intelligence feed</h2><p>Source-backed investigations into AI, job displacement, digital privacy and corporate power.</p>{entries.map(e=><a class="file" href={recordUrl(e)}><small>{e.data.recordId} / {sections[e.collection].label} / {e.data.publishedAt}</small><strong>{e.data.title}</strong><span aria-hidden="true">↗</span></a>)}<p class="feed-links"><a href={sitePath('/search/')}>Search the archive →</a> <a href={sitePath('/transmissions/')}>Privacy &amp; surveillance →</a></p></section>
+    <div class="side">
+      <section class="unit"><h2>02 // Human displacement</h2><h3>IS YOUR PROFESSION NEXT?</h3><p>Explore documented AI exposure and employment evidence.</p><form action={sitePath('/search/')}><label class="sr-only" for="profession-q">Search profession</label><input id="profession-q" name="q" placeholder="Search your profession…" type="search"/><button type="submit">↗</button></form></section>
+      <section class="unit"><h2>03 // Anomaly archive</h2><svg class="radar" viewBox="0 0 200 200" role="img" aria-label="Decorative radar animation, not live monitoring"><g fill="none" stroke="#653333"><circle cx="100" cy="100" r="85"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="30"/><path d="M15 100H185M100 15V185"/></g><g class="sweep"><path d="M100 100L100 15A85 85 0 0 1 160 40Z" fill="#a62d2d" opacity=".4"/><path d="M100 100L160 40" stroke="#e55454"/></g></svg><a href={sectionUrl('anomalies')}>Open documented case files →</a></section>
+      <section class="unit"><h2>04 // Ownership and control</h2><svg viewBox="0 0 240 120" role="img" aria-label="Conceptual AI network connecting labor, capital, data and compute"><g class="links" stroke="#b44747"><path d="M120 60L40 20M120 60L200 20M120 60L40 100M120 60L200 100"/></g><g fill="#261416" stroke="#a44747"><circle cx="120" cy="60" r="23"/><rect x="5" y="8" width="70" height="24"/><rect x="165" y="8" width="70" height="24"/><rect x="5" y="88" width="70" height="24"/><rect x="165" y="88" width="70" height="24"/></g><g fill="#e5bcbc" font-size="10" text-anchor="middle"><text x="120" y="64">AI</text><text x="40" y="24">LABOR</text><text x="200" y="24">CAPITAL</text><text x="40" y="104">DATA</text><text x="200" y="104">COMPUTE</text></g></svg><p>The machines are not your masters. Their owners might be.</p><small>Conceptual illustration</small></section>
+    </div>
+  </div>
+  <section class="visuals">{modules.map(m=><a class="visual" href={sectionUrl(m.key)}><img src={sitePath(m.image)} srcset={sitePath(m.image.replace('.webp','-800.webp'))+' 800w, '+sitePath(m.image)+' 1600w'} sizes="(max-width: 700px) 92vw, 30vw" width={heroImages[m.image].width} height={heroImages[m.image].height} alt="" loading="lazy" decoding="async"/><div><small>INTELLIGENCE ARCHIVE</small><h2>{m.title}</h2><p>{m.line}</p></div></a>)}</section>
+  <section class="unit"><h2>05 // Featured investigations</h2><div class="visuals">{entries.filter(e=>e.data.photo).map(e=><a class="visual" href={recordUrl(e)}><img src={sitePath(e.data.photo!.path)} srcset={e.data.photo!.width===1280 && ['/images/editorial/london-cctv.webp','/images/editorial/wall-street-buildings.webp'].includes(e.data.photo!.path) ? sitePath(e.data.photo!.path.replace('.webp','-640.webp'))+' 640w, '+sitePath(e.data.photo!.path)+' 1280w' : undefined} sizes="(max-width: 700px) 92vw, 30vw" width={e.data.photo!.width} height={e.data.photo!.height} alt={e.data.photo!.alt} loading="lazy" decoding="async"/><div><h3>{e.data.title}</h3></div></a>)}</div></section>
+  <section class="manifest"><p class="kicker">THE HUMAN MANIFESTO</p><h2>HUMANITY IS NOT A LEGACY SYSTEM.</h2><p>The future must remain human. Stay aware. Stay independent. Remain human.</p><a class="btn" href={sitePath('/manifesto/')}>Read the manifesto →</a></section>
+</main>
 </BaseLayout>
+<style>
+.dashboard{--signal:#e45353;padding-bottom:3rem}.status,.kicker,.unit h2,.file small,.visual small{font: 11px monospace;letter-spacing:.12em;color:var(--signal)}.status{padding:1rem 0}.pulse{display:inline-block;width:7px;height:7px;background:var(--signal);border-radius:50%;margin-right:8px;animation:pulse 3s infinite}.cinema{position:relative;overflow:hidden;min-height:360px;border:1px solid #503033;display:flex;align-items:center;background:#090909}.cinema>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.65);animation:zoom 22s ease-in-out infinite alternate}.cinema:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08090bee 10%,#08090b88 60%,#50101544)}.copy{position:relative;z-index:2;padding:clamp(20px,5vw,64px);max-width:720px}.copy h1{font-size:clamp(32px,5.8vw,76px);line-height:1;letter-spacing:-.04em;margin:16px 0}.copy em{font-style:normal;color:var(--signal)}.copy p{max-width:480px}.scan{position:absolute;z-index:1;width:100%;height:1px;background:#e4535355;animation:scan 8s linear infinite}.counters,.visuals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.counters a,.unit,.manifest{background:#101113;border:1px solid #3c2d30;padding:18px}.counters a{display:grid;text-decoration:none;min-width:0;overflow-wrap:anywhere}.feed-links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}.counters strong{font:36px monospace;color:var(--signal);margin:10px 0}.counters small,.counters span{font:11px monospace;color:#bcb1b1}.console{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}.side{display:grid;gap:12px}.unit h2{border-bottom:1px solid #3c2d30;padding-bottom:12px;margin:0 0 12px}.file{display:grid;gap:8px;position:relative;padding:17px 22px 17px 0;border-bottom:1px solid #30282a;text-decoration:none}.file strong{color:#e8e1e1}.file span{position:absolute;right:0;top:50%;color:var(--signal)}.file:hover strong{color:var(--signal)}.unit form{display:flex;gap:6px}.unit input{min-width:0;width:100%;background:#08090b;color:white;border:1px solid #503033;padding:10px}.unit button{background:#4c2020;color:white;border:1px solid #874040;padding:8px}.radar{display:block;max-height:180px;margin:auto}.sweep{transform-origin:100px 100px;animation:rotate 8s linear infinite}.links{stroke-dasharray:4 6;animation:flow 3s linear infinite}.visual{position:relative;min-height:190px;overflow:hidden;border:1px solid #503033;display:flex;align-items:end;text-decoration:none}.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.5) brightness(.65);transition:transform .5s}.visual:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#08090bee)}.visual div{position:relative;z-index:1;padding:16px;color:#eee}.visual:hover img{transform:scale(1.05)}.visual h2,.visual h3{margin:6px 0;font-size:1.1rem}.manifest{margin-top:12px;background:#1b1012}.manifest h2{color:var(--signal);font-size:clamp(22px,4vw,42px)}@keyframes pulse{50%{opacity:.35}}@keyframes zoom{to{transform:scale(1.06)}}@keyframes scan{from{top:0}to{top:100%}}@keyframes rotate{to{transform:rotate(360deg)}}@keyframes flow{to{stroke-dashoffset:-40}}@media(max-width:700px){.console,.visuals{grid-template-columns:1fr}.counters a{padding:10px}.counters strong{font-size:26px}.cinema{min-height:340px}}@media(prefers-reduced-motion:reduce){.dashboard *{animation:none!important;transition:none!important}}
+</style>

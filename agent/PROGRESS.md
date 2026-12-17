@@ -2,8 +2,8 @@
 
 Last updated: 2026-12-17  
 Branch: phase1  
-Milestone: Resistance editorial identity and two long-form essays  
-State: Seven approved records prepared for Pages preview; documentary photography and resistance framing included. Broader editorial and indexed release work pending  
+Milestone: Dashboard homepage and production SEO foundations  
+State: Seven records, animated dashboard homepage, search-intent metadata and reader questions. Production launch not approved.  
 Done: 4 | In progress: 2 | Pending: 2
 
 ## Verified
@@ -24,3 +24,8 @@ Done: 4 | In progress: 2 | Pending: 2
 - P1-008: Owner approval for first indexed public release.
 
 Run: `pnpm install --frozen-lockfile && pnpm dev`. Build: `pnpm check && pnpm build && pnpm test`. Output dist. Pages deployment status is tracked in GitHub Actions; no custom domain or indexed production release has been approved.
+
+## SEO and homepage
+- Owner approved replacing the old homepage with the animated dashboard and retiring the isolated dashboard preview route.
+- Seven distinct query targets, 35 related search phrases and 28 source-backed reader questions are now included in article metadata/visible HTML; search matches question text. Article, CollectionPage, WebSite, Organization and BreadcrumbList schema, author attribution, favicon, responsive WebP and OG dimensions implemented.
+- All builds default to noindex; GitHub Pages remains a public development preview. Cloudflare production indexing must be explicitly enabled at launch. No domain purchases or Search Console submissions yet.

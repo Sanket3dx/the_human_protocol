@@ -39,5 +39,35 @@
     "Practice documenting ambiguous cases and communicating clearly with customers and specialist teams."
   ],
   "humanStakes": "The danger is not that every support agent disappears tomorrow. It is a shift in who has the power: a company may decide which conversations deserve a human and which are left to automation. Workers may find that the tasks once used to learn their profession are reorganized. Customers may find themselves unable to reach someone empowered to help.\n\nA faster resolution is valuable, but a performance metric cannot replace dignity, accessible escalation, and a person who can take responsibility for an incorrect answer. The evidence below shows both the potential benefit and why human oversight matters.",
-  "updatedAt": "2026-12-17"
+  "updatedAt": "2026-12-17",
+  "seo": {
+    "title": "Will AI replace customer service jobs? Evidence",
+    "description": "Explore how AI and chatbots affect customer service jobs, what research shows about productivity, and why human support and escalation still matter.",
+    "primaryKeyword": "Will AI replace customer service jobs",
+    "relatedKeywords": [
+      "AI in customer support",
+      "call center automation",
+      "customer service job outlook",
+      "AI chatbot job replacement",
+      "customer service productivity"
+    ],
+    "questions": [
+      {
+        "question": "Will AI replace customer service jobs?",
+        "answer": "AI can handle routine questions and suggest responses, but a tool that helps employees is not the same as a fully autonomous replacement. Future staffing depends on service design, demand and the importance of escalation."
+      },
+      {
+        "question": "How does AI affect call center productivity?",
+        "answer": "The cited 2025 field study of 5,172 support agents found an average 15% increase in issues resolved per hour with an assistive AI system. It did not establish how many workers could be laid off."
+      },
+      {
+        "question": "Are customer service jobs declining?",
+        "answer": "The US Bureau of Labor Statistics projects a 5% decline in customer service representative employment from 2025 to 2035, while expecting openings as workers leave. It is a projection, not a count of jobs lost to AI."
+      },
+      {
+        "question": "Why is human customer support still important?",
+        "answer": "Exceptions, contradictory policies, sensitive situations and incorrect automated replies need escalation to an accountable person. Speed alone cannot establish whether the support experience is reliable."
+      }
+    ]
+  }
 }
