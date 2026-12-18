@@ -60,3 +60,9 @@ The site directory is self-contained. Serve it as static files. Indexing stays d
 
 - Restored “AI Doomsday Clock” and “How much time do we have left?” across the homepage and sharing surfaces. The countdown still labels the projected software benchmark. Its calculation is unchanged.
 - Verified the two-line title at 320px, 390px, 770px and desktop widths and inspected the PNG poster. All four automated tests passed.
+
+## 18 December 2026 · Interactive trail
+
+- Five fragments unlock a fictional ending to The Unseen CEO. Progress is local to the browser, syncs across open views and can be reset after completion. The footer opens the hint dialog. The clock projection and evidence are independent of the puzzle.
+- The patrol responds to the pointer. Threat panels tilt and scan. The milestone slider follows visible events and links to the selected entry. A simulated radio, timeline tunnel and mechanical iris use the existing Three.js projection and motion controls.
+- Verified a five-fragment playthrough, persistence across reload, reset, synchronized discoveries, keyboard controls, filter changes and 320px, 390px and 770px widths. The build and four tests passed.

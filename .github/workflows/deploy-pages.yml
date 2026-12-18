@@ -18,14 +18,15 @@ jobs:
         run: |
           node --check site/clock.js
           node --check site/robots.js
+          node --check site/trail.js
           node --test tests/*.test.js
-          for file in index.html style.css benchmark.js clock.js robots.js eye.svg monolith.webp BebasNeue_400Regular.ttf OFL.txt; do
+          for file in index.html style.css benchmark.js clock.js robots.js trail.js eye.svg monolith.webp BebasNeue_400Regular.ttf OFL.txt; do
             test -s "site/$file"
           done
           grep -q 'noindex' site/index.html
       - name: Version the script and stylesheet for this release
         run: |
-          for file in benchmark.js clock.js robots.js style.css; do
+          for file in benchmark.js clock.js robots.js trail.js style.css; do
             versioned="${GITHUB_SHA:0:12}-$file"
             cp "site/$file" "site/$versioned"
             sed -i "s|\"$file\"|\"$versioned\"|g" site/index.html

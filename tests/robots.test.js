@@ -5,7 +5,7 @@ const {runInNewContext} = require('node:vm');
 const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
 
-test('only visible robots animate and both honor motion settings', () => {
+test('only visible scenes animate and all honor motion settings', () => {
   const visibility = new Map(), callbacks = new Set(), frames = new Map();
   let paused = false, serial = 0, paints = 0;
   const reduced = {matches:false, addEventListener:(_,fn)=>callbacks.add(fn)};
@@ -29,23 +29,24 @@ test('only visible robots animate and both honor motion settings', () => {
     },
     MutationObserver:class { constructor(fn) { this.observe=()=>callbacks.add(fn); } }
   });
-  assert.equal(paints,2);
+  assert.equal(paints,5);
   assert.equal(frames.size,0);
   visibility.get('patrol')(true);
   const [id,update] = frames.entries().next().value;
   frames.delete(id);
   update(50);
-  assert.equal(paints,4);
+  assert.equal(paints,7);
   visibility.get('machine')(true);
-  assert.equal(frames.size,2);
+  for (const scene of ['wave','tunnel','iris']) visibility.get(scene)(true);
+  assert.equal(frames.size,5);
   paused=true; sync();
   assert.equal(frames.size,0);
   paused=false; reduced.matches=true; sync();
   assert.equal(frames.size,0);
   reduced.matches=false; sync();
-  assert.equal(frames.size,2);
+  assert.equal(frames.size,5);
   visibility.get('patrol')(false);
-  assert.equal(frames.size,1);
+  assert.equal(frames.size,4);
   document.hidden=true; sync();
   assert.equal(frames.size,0);
 });

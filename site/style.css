@@ -248,3 +248,64 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
   .race small{letter-spacing:.3px}
   #milestones li{padding-left:20px}
 }
+
+/* The eye is a recurring clue. Each mark has at least a 44px hit area. */
+.glyph{height:44px;width:44px;flex:none;place-items:center;display:grid;pointer-events:auto;position:relative}
+.glyph:before{content:"";display:block;width:24px;height:22px;background:center/contain no-repeat url(eye.svg);filter:drop-shadow(0 0 6px #ff1a0b);animation:beacon 3.6s ease-in-out infinite}
+.glyph:hover:before,.glyph:focus-visible:before,.glyph.found:before{animation:none;filter:brightness(0) invert(1) drop-shadow(0 0 8px red)}
+@keyframes beacon{0%,100%{opacity:.55}50%{opacity:1;transform:scale(1.15)}}
+.art .glyph{position:absolute;left:50%;top:31%;translate:-50% -50%}
+.art .glyph:before{width:clamp(23px,3vw,38px);height:34px;filter:brightness(1.7) drop-shadow(0 0 4px #ff2511)}
+#surveillance .glyph{margin:-10px auto 8px}
+.portrait{width:100%;position:relative;display:block;margin-bottom:18px}
+.portrait #machine{margin:0}
+.portrait.found:after{content:"";position:absolute;bottom:10px;right:12px;width:22px;height:21px;background:center/contain no-repeat url(eye.svg)}
+#fragments{font:13px var(--mono);min-height:44px;color:#ff776c;gap:10px}
+#fragments:before{content:"";width:20px;height:19px;background:center/contain no-repeat url(eye.svg)}
+#transmission{max-height:88svh;background:radial-gradient(ellipse at 50% 35%,#360707,#0c090a 65%);border:1px solid #8d2e26}
+#transmission h2{margin:10px 0;font-size:clamp(29px,6vw,40px)}
+#transmission small{color:#ff7668}
+#iris{width:100%;display:block;margin:6px 0 14px}
+#pieces{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;color:#a97870;font:17px var(--mono)}
+#pieces span{border-bottom:1px solid #6a3029}
+#pieces .read{color:white;border-color:var(--red)}
+#transmission p{font-size:16px}
+#seek,#replay{margin-top:18px;min-height:44px;justify-content:center;padding:0 16px;font-weight:bold;border-radius:4px}
+#replay{color:#bbb;border:1px solid #714039}
+#reveal{margin-top:22px}
+#reveal blockquote{margin:16px 0;padding-left:15px;border-left:2px solid var(--red);font-size:21px;line-height:1.3}
+.instrument{margin-top:22px;background:radial-gradient(ellipse at 50% 39%,#300a0a,#0d090a 70%);border:1px solid #5c2926;border-radius:5px;padding:15px 15px 5px;scroll-margin-top:112px}
+.instrument canvas{display:block;width:100%;height:auto;margin-top:10px;background:repeating-linear-gradient(#fb332111 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,#fb332111 0 1px,transparent 1px 24px)}
+.readout{display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:1px;font:12px var(--mono);color:#c6c0bc;gap:4px}
+.readout output{color:#ff786a;white-space:nowrap}
+.readout:last-child{min-height:44px}
+#jump{color:#ece6e3;text-align:left;line-height:1.4;font:600 15px/1.4 Arial,sans-serif;min-height:44px;padding-bottom:5px}
+#jump:hover{color:#ff776c}
+.instrument input{width:100%;margin:0;height:36px;cursor:ew-resize;accent-color:var(--red);display:block}
+.tuner{display:flex;align-items:center;margin:0 -8px}
+.tuner input{min-width:0}
+.tuner button{width:44px;height:44px;flex:none;justify-content:center;font:23px var(--mono);color:#ff776c}
+.tuner button:disabled{color:#806a68;cursor:default}
+.tuner button:active{background:#48211c}
+.instrument.locked{border-color:var(--red)}
+.instrument.locked #reception{color:white}
+.grid details{position:relative;overflow:hidden}
+.grid details[open]{box-shadow:inset 0 0 30px #ff301510}
+.grid summary{background:radial-gradient(circle at var(--px,50%) var(--py,50%),#df281600,transparent 75%)}
+.grid summary:is(:hover,:focus-visible){background:radial-gradient(circle at var(--px,50%) var(--py,50%),#ef291526,transparent 75%)}
+.grid summary:focus-visible{outline-offset:-3px}
+#milestones li:focus-within:before,#milestones li:hover:before{background:white;box-shadow:0 0 13px 4px #fa2119}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.paused) .grid details{transition:transform .23s ease-out,border-color .25s}
+  body:not(.paused) .grid details[open]:after{content:"";height:1px;background:linear-gradient(90deg,transparent,#ff4135,transparent);width:100%;position:absolute;top:0;left:0;animation:scan .85s ease-out both;pointer-events:none}
+  body:not(.paused) #milestones li:not([hidden]),body:not(.paused) .trail[open] ul,body:not(.paused) #reveal{animation:unfold .35s ease-out}
+  body:not(.paused) .race tr:hover td{background:#270e0b}
+  body:not(.paused) #signals article:hover h3 a{ text-decoration-color:var(--red)}
+}
+@keyframes scan{to{top:100%;opacity:.1}}
+@keyframes unfold{from{opacity:.2;transform:translateY(8px)}}
+@media(max-width:420px){
+  .instrument{padding:12px 10px 4px}
+  .readout{font-size:11px;letter-spacing:.4px}
+  #pieces{font-size:15px}
+}

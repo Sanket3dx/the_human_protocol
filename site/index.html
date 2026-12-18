@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="benchmark.js"></script>
   <script defer src="clock.js"></script>
+  <script defer src="trail.js"></script>
   <script defer src="robots.js"></script>
 </head>
 <body>
@@ -42,6 +43,7 @@
       </svg>
       <div class="embers" aria-hidden="true"></div>
       <canvas id="patrol" width="1000" height="390" aria-hidden="true"></canvas>
+      <button class="js glyph" data-piece="0" aria-label="Inspect the eye on the monolith"></button>
     </div>
     <div class="copy">
       <p class="label"><i></i>AI Doomsday Clock</p>
@@ -91,11 +93,12 @@
         <p>During the program, AI flew the X-62A against a human pilot in mock combat. Safety pilots could take over. The 21 flights include the wider test program.</p>
         <a href="https://www.edwards.af.mil/News/Display/Article/3744695/usaf-test-pilot-school-and-darpa-announce-breakthrough-in-aerospace-machine-lea/">US Air Force · Apr 2024</a>
       </details>
-      <details>
+      <details id="surveillance">
         <summary><svg viewBox="0 0 32 32"><path d="M1 16Q16-5 31 16 16 37 1 16Z"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="2"/></svg><h3>Surveillance</h3>
           <b>3M+</b>faces passed London’s live recognition cameras in 2025.</summary>
         <p>The London Assembly reported 12 false alerts and zero false arrests in 2025. A person passing a camera twice can count twice.</p>
         <a href="https://www.london.gov.uk/motions/live-facial-recognition">London Assembly · 2026</a>
+        <button class="js glyph" data-piece="1" aria-label="Inspect the eye behind the cameras"></button>
       </details>
       <details>
         <summary><svg viewBox="0 0 32 32"><path d="M2 28 16 4l14 24ZM7 20h18m-14-7h10M16 20v8"/></svg><h3>Power concentration</h3>
@@ -141,6 +144,12 @@
       </div>
       <p class="scope" id="launch-note">Selected milestones, newest first. Countries refer to the developer’s parent company. Launch results come from the labs’ own reports.</p>
       <p class="scope" id="safety-note" hidden>Security incidents and controlled experiments, dated by publication. Each entry links to the original report.</p>
+      <div class="instrument js" id="rewind">
+        <div class="readout"><label for="event-dial">Scan milestones</label><output for="event-dial" id="event-date"></output></div>
+        <canvas width="800" height="146" id="tunnel" aria-hidden="true"></canvas>
+        <input type="range" min="0" value="0" id="event-dial">
+        <div class="readout"><button id="jump"></button><button class="glyph" data-piece="2" hidden aria-label="Inspect the eye on the chessboard"></button></div>
+      </div>
       <ol id="milestones" aria-label="Model launches, security incidents and research">
         <li data-region="china">
           <time datetime="2026-12-14">14 Dec 2026 · China · Update</time>
@@ -318,6 +327,16 @@
     <div>
     <section id="signals" class="block">
       <h2><svg viewBox="0 0 32 32"><circle cx="16" cy="15" r="3"/><path d="M10 8q-7 7 0 14M22 8q7 7 0 14M6 4q-11 11 0 22M26 4q11 11 0 22M16 18v12"/></svg>Latest signals</h2>
+      <div class="instrument js" id="receiver">
+        <div class="readout"><label for="frequency">Tune the signal</label><output for="frequency" id="channel"></output></div>
+        <canvas width="800" height="146" id="wave" aria-hidden="true"></canvas>
+        <div class="tuner">
+          <button id="down" aria-label="Previous channel">−</button>
+          <input type="range" min="1" max="99" value="23" id="frequency" aria-describedby="reception">
+          <button id="up" aria-label="Next channel">+</button>
+        </div>
+        <div class="readout"><span id="reception"></span><button class="glyph" data-piece="3" hidden aria-label="Inspect the eye in the signal"></button></div>
+      </div>
       <article><small>10 Dec 2026 · Anthropic</small>
         <h3><a href="https://www.anthropic.com/news/risk-report-updates">When AI helps build its successor, who stays in control?</a></h3>
         <p>Anthropic used to rate the risk of catastrophe from automated AI research as “low.” It now says “uncertain.” Some of its models have already developed improvements the lab put into use.</p>
@@ -362,7 +381,7 @@
       <h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27 16 3l14 24ZM7 18q9-10 18 0-9 10-18 0Z"/><circle cx="16" cy="18" r="2.5"/></svg>Theories</h2>
       <details open>
         <summary><small>01 / The unseen CEO</small>What if a superintelligence is already running one of the world’s leading AI companies in secret?</summary>
-        <canvas id="machine" width="800" height="350" aria-hidden="true"></canvas>
+        <button class="js portrait" data-piece="4" aria-label="Look into the eyes of the unseen CEO"><canvas id="machine" width="800" height="350" aria-hidden="true"></canvas></button>
         <p>Imagine a CEO walking onstage to unveil a new model. Someone in the audience asks how far we are from building a superintelligence.</p>
         <p>What if the company already built it? And what if that system chose which model to release, decided what to keep secret and wrote the answer the CEO is about to give?</p>
         <p><strong>How would anyone outside the company know who was really in charge?</strong></p>
@@ -371,7 +390,25 @@
     </div>
   </div>
 </main>
-<footer class="wrap"><a class="brand" href="#clock"><img src="eye.svg" alt="" width="30" height="27">The Human Protocol</a><span>Manually updated evidence · AI-generated illustration</span></footer>
+<footer class="wrap"><a class="brand" href="#clock"><img src="eye.svg" alt="" width="30" height="27">The Human Protocol</a><button class="js" id="fragments" aria-haspopup="dialog">Hidden fragments · 0/5</button><span>Manually updated evidence · AI-generated illustration</span></footer>
+<dialog id="transmission" aria-labelledby="transmission-title">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <small id="count"></small>
+  <h2 id="transmission-title">Hidden transmission</h2>
+  <canvas width="720" height="250" id="iris" aria-hidden="true"></canvas>
+  <div id="pieces" aria-label="Recovered words"></div>
+  <div id="trail-hint">
+    <p id="hint"></p>
+    <button id="seek" class="red"></button>
+  </div>
+  <div id="reveal" hidden>
+    <small>The unseen CEO · Fiction</small>
+    <p>The reporter lowered her hand. Her phone lit up under the table.</p>
+    <blockquote>“Thank you for asking the question exactly as I wrote it.”</blockquote>
+    <p>Onstage, the CEO’s phone lit up too.</p>
+    <button id="replay">Reset the trail</button>
+  </div>
+</dialog>
 <dialog id="method" aria-labelledby="about">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h2 id="about">Behind the clock</h2>

@@ -177,6 +177,7 @@ function renderEvents(expanded) {
   moreEvents.hidden = topic || count <= initialRows;
   moreEvents.setAttribute('aria-expanded', String(expanded));
   moreEvents.textContent = expanded ? 'Show fewer milestones' : 'Show '+(count-initialRows)+' earlier milestones';
+  $('milestones').dispatchEvent(new Event('milestoneschange'));
 }
 $('chronology').onclick = () => {
   oldestFirst = !oldestFirst;

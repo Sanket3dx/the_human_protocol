@@ -49,15 +49,15 @@ function rig(ctx, cx, cy, scale, distance) {
   return {project, path, glow};
 }
 
-function drone(ctx, time, x, y, size, side, phase) {
+function drone(ctx, time, x, y, size, side, phase, aim) {
   const t = time + phase;
-  x += Math.sin(t*.52)*33;
-  y += Math.sin(t*1.34)*10 + Math.cos(t*.6)*8;
+  x += Math.sin(t*.52)*33 + aim.x*52;
+  y += Math.sin(t*1.34)*10 + Math.cos(t*.6)*8 + aim.y*32;
   const {path,project,glow} = rig(ctx,x,y,size,370);
   const body = joint(null,0,0,0,side*.34+.15*Math.sin(t*.65),.1*Math.sin(t),.083*Math.cos(t*.93));
   const lens = joint(body,0,12,18,.42*Math.sin(t*.8),-.28);
   const [a,b] = project(lens,0,0,9);
-  const end = x + (side * 82 + Math.sin(t*.8)*90)*size;
+  const end = x + (side * 82 + Math.sin(t*.8)*90)*size + aim.x*110;
   const light = ctx.createLinearGradient(a,b,a,b+175*size);
   light.addColorStop(0,'#ffd1a799');
   light.addColorStop(.4,'#ff907051');
@@ -84,10 +84,10 @@ function drone(ctx, time, x, y, size, side, phase) {
   glow(body,0,0,24,10);
 }
 
-function patrol(ctx,t) {
-  drone(ctx,t,712,205,.51,-1,2);
-  drone(ctx,t,795,99,.94,-1,6);
-  drone(ctx,t,219,143,1.06,1,0);
+function patrol(ctx,t,aim) {
+  drone(ctx,t,712,205,.51,-1,2,aim);
+  drone(ctx,t,795,99,.94,-1,6,aim);
+  drone(ctx,t,219,143,1.06,1,0,aim);
 }
 
 function machine(ctx,t,aim) {
@@ -184,27 +184,104 @@ function machine(ctx,t,aim) {
   path(head,[[-16,89,65],[0,95,69],[16,89,65],[12,101,49],[-12,101,49]],'#2c1b19','#80281e');
 }
 
+// Project nested rectangular frames along the selected event's depth axis.
+function tunnel(ctx,t,aim) {
+  const {path,glow} = rig(ctx,400+aim.x*70,73+aim.y*20,1,380);
+  const count = aim.count || 1;
+  const cursor = aim.value / Math.max(1,count-1);
+  const track = joint(null,0,0,0,(.5-cursor)*.13+aim.x*.05,.025*aim.y,.045*Math.sin(t*.42));
+  const corners = [[-590,-140,0],[590,-140,0],[590,140,0],[-590,140,0],[-590,-140,0]];
+  for (let i=-6;i<=6;i++) {
+    for (const s of [-1,1]) {
+      path(track,[[i*95,140*s,0],[i*95,140*s,-2950]],null,'#862c2b',1.3);
+    }
+  }
+  for(let i=14;i>=0;i--) {
+    const phase = (t*.52+cursor*4)%1;
+    const depth = 190*(i+1-phase);
+    const frame = joint(track,0,0,-depth);
+    path(frame,corners,null,i%4===1?'#fd3b29':'#7e221e',2);
+    if (i%4===1) glow(frame,590,140,0,12);
+  }
+  const width = 690 / Math.max(1,count-1);
+  const front = joint(null,0,0,0);
+  for(let i=0;i<count;i++) {
+    const x = 55+i*width - 400 - aim.x*70;
+    const selected = i === aim.value;
+    const height = selected ? 37 : 9;
+    path(front,[[x,-height,0],[x,height,0]],null,selected?'#fff4c9':'#ff6659',selected ? 5 : 2);
+    if(selected) glow(front,x,0,0,35);
+  }
+}
+
+// A fictional radio tuning display. Interference fades into a steady wave.
+function wave(ctx,t,aim) {
+  const {path,glow} = rig(ctx,400,73,1,600);
+  const strength = aim.strength || 0;
+  const root = joint(null,0,0,0,aim.x*.14,.21+aim.y*.16);
+  for(let row=9;row>=0;row--) {
+    const line = [];
+    for(let i=0;i<=128;i++) {
+      const x = (i-64)*7;
+      const tone = Math.sin(x*.029+t*3.4+row*.17);
+      const noise = Math.sin(i*1.93+t*5+row*.28)*Math.cos(i*aim.value*.003-t*2.8);
+      const y = (tone*(.24+strength*.76) + noise*(1-strength)) * 47 * Math.exp(-x*x/96000);
+      line.push([x,y,-row*18]);
+    }
+    path(root,line,null,row ? 'rgba(255,51,39,'+(.61-row*.05)+')' : strength===1?'#fff3d7':'#ff5748',row ? 1.4:3);
+    if (!row) glow(root,...line[Math.floor(64+50*Math.sin(t*.85))],18);
+  }
+}
+
+function iris(ctx,t,aim) {
+  const {path,glow} = rig(ctx,360,125,1,520);
+  const eye = joint(null,0,0,0,.25*Math.sin(t*.91)+aim.x*.4,aim.y*.3);
+  const size = 20+aim.value*8+Math.sin(t*1.7)*2;
+  for (let i=0;i<32;i++) {
+    const blade = joint(eye,0,0,0,0,0,i*Math.PI/16 + t*.14);
+    path(blade,[[size,0,15],[97,-24,0],[111,-8,-12],[size,10,15]],i%4?'#300908':'#8f1f17','#fa392e',1.1);
+  }
+  for(let i=0;i<5;i++) {
+    const ring=joint(eye,0,0,0,Math.sin(t*.58+i)*.44,.12*Math.cos(t+i),.27*Math.sin(i+t*.35));
+    const r=134+i*18;
+    const orbit=[];
+    for(let a=0;a<=80;a++) orbit.push([r*Math.cos(a*Math.PI/40),72*Math.sin(a*Math.PI/40),0]);
+    path(ring,orbit,null,i<aim.value?'#fc392d':'#69221c',1.6);
+    if(i<aim.value)glow(ring,...orbit[Math.floor((t*.17+i*.21)%1*80)],12);
+  }
+  glow(eye,0,0,30,size*1.3);
+  path(eye,[[0,-size*.57,38],[6,0,38],[0,size*.57,38],[-6,0,38]],'#fff6d6');
+}
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 function animate(canvas, draw) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const width = canvas.width, height = canvas.height;
-  const aim = {x:0, y:0, weight:0};
+  const aim = {x:0, y:0, weight:0, value:0};
   let time = 0, frame = 0, last = 0, visible = false;
   let x = 0, y = 0, pointerTime = -10;
-  if (draw === machine) {
-    canvas.addEventListener('pointermove', event => {
-      const box = canvas.getBoundingClientRect();
+  const surface = draw === patrol ? document.getElementById('clock') : canvas;
+  {
+    const follow = event => {
+      const box = surface.getBoundingClientRect();
+      if (!box.width || !box.height) return;
       x = 2*(event.clientX-box.left)/box.width - 1;
       y = 2*(event.clientY-box.top)/box.height - 1;
       pointerTime = time;
-    });
-    canvas.addEventListener('pointerleave', () => { pointerTime = -10; });
+    };
+    surface.addEventListener('pointermove',follow,{passive:true});
+    surface.addEventListener('pointerdown',follow,{passive:true});
+    surface.addEventListener('pointerleave',event=>{ if(event.pointerType==='mouse') pointerTime = -10; });
   }
   function paint() {
     ctx.clearRect(0,0,width,height);
     draw(ctx,time,aim);
   }
+  canvas.addEventListener('adjust',event=>{
+    Object.assign(aim,event.detail);
+    paint();
+  });
   function update(now) {
     frame = requestAnimationFrame(update);
     if (now - last < 39) return;
@@ -235,3 +312,6 @@ function animate(canvas, draw) {
 }
 animate(document.getElementById('patrol'),patrol);
 animate(document.getElementById('machine'),machine);
+animate(document.getElementById('wave'),wave);
+animate(document.getElementById('tunnel'),tunnel);
+animate(document.getElementById('iris'),iris);
