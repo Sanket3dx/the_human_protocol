@@ -80,8 +80,8 @@ export function relatedRecords(entry: RecordEntry, published: RecordEntry[]) {
 }
 export function evidenceLabel(entry: RecordEntry) {
   if (entry.collection === 'professions') return 'Employment & task evidence';
-  if (entry.collection === 'power-and-wealth' || entry.data.recordId.startsWith('PWR-') || entry.data.tags.includes('wealth concentration')) return 'Economic analysis';
   if (entry.collection === 'force-and-autonomy' || entry.data.recordId.startsWith('FOR-') || entry.data.tags.includes('autonomous weapons')) return 'Force & autonomy investigation';
+  if (entry.collection === 'power-and-wealth' || entry.data.recordId.startsWith('PWR-') || entry.data.tags.includes('wealth concentration')) return 'Economic analysis';
   if (entry.collection === 'transmissions') return 'Privacy investigation';
   if (entry.data.evidenceType === 'controlled-experiment') return 'Controlled experiment';
   if (entry.data.evidenceType === 'deployment-incident') return 'Deployment incident';
@@ -90,8 +90,8 @@ export function evidenceLabel(entry: RecordEntry) {
 }
 export function agendaAxis(entry: RecordEntry) {
   if (entry.collection === 'professions') return 'Work';
-  if (entry.collection === 'power-and-wealth' || entry.data.recordId.startsWith('PWR-') || entry.data.tags.includes('wealth concentration')) return 'Ownership';
   if (entry.collection === 'force-and-autonomy' || entry.data.recordId.startsWith('FOR-') || entry.data.tags.includes('autonomous weapons')) return 'Force';
+  if (entry.collection === 'power-and-wealth' || entry.data.recordId.startsWith('PWR-') || entry.data.tags.includes('wealth concentration')) return 'Ownership';
   if (entry.collection === 'transmissions') return 'Privacy';
   return 'Judgment';
 }
