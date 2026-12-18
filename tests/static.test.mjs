@@ -8,7 +8,7 @@ const files = dir => readdirSync(dir,{withFileTypes:true}).flatMap(e => e.isDire
 const origin = process.env.SITE_ORIGIN || 'https://humanprotocol.net';
 const base = (process.env.SITE_BASE || '').replace(/\/+$/, '');
 const root = origin.replace(/\/+$/, '') + base + '/';
-const paths = ['','transmissions/','professions/','anomalies/','power-and-wealth/','force-and-autonomy/','manifesto/','methodology/','tracker/','corrections/','search/'];
+const paths = ['','transmissions/','professions/','anomalies/','power-and-wealth/','force-and-autonomy/','signals-and-conspiracies/','manifesto/','methodology/','tracker/','corrections/','search/'];
 
 test('static core routes emit HTML with one canonical and no backend dependency', () => {
   for (const path of paths) {
@@ -87,14 +87,14 @@ test('published JSON records generate indexed articles, sources and related link
   }
 });
 
-test('resistance homepage directs readers to available evidence and the manifesto', () => {
+test('command center separates transmissions from stats dashboards and signals', () => {
   const html = read('index.html');
   assert.match(html, /WE CREATED/);
   assert.match(html, /AT WHAT COST/);
   assert.match(html, /Explore the evidence/);
-  assert.match(html, /Intelligence feed/);
-  assert.match(html, /THE FIVE PRESSURES/);
-  for (const axis of ['Your livelihood','Your private life','Your ability to decide','Your economic freedom','Your physical safety']) assert.match(html, new RegExp(axis));
+  assert.match(html, /01 \/\/ Transmissions/);
+  assert.match(html, /ONE STREAM\. FIVE DASHBOARDS\. ONE EVIDENCE BOARD/);
+  for (const axis of ['The long-form record','Your livelihood','Your ability to decide','Your economic freedom','Your physical safety','Your sense of reality']) assert.match(html, new RegExp(axis));
   assert.match(html, /THE NUMBERS BEHIND THE FEAR/);
   assert.match(html, /US employment projections/);
   assert.match(html, /Measured ownership of corporate equities/);
@@ -103,9 +103,13 @@ test('resistance homepage directs readers to available evidence and the manifest
   assert.match(html, /Keep the evidence close/);
   assert.doesNotMatch(html, /DESIGN PREVIEW/);
   assert.equal(existsSync(new URL('dashboard-preview/index.html',dist)),false);
-  for (const route of ['professions/','anomalies/','manifesto/','force-and-autonomy/','tracker/','corrections/','search/']) {
+  for (const route of ['transmissions/','professions/','anomalies/','manifesto/','force-and-autonomy/','signals-and-conspiracies/','tracker/','corrections/','search/']) {
     assert.ok(html.includes('href="'+base+'/'+route+'"'));
   }
+  assert.match(read('transmissions/index.html'), /THE ONE EDITORIAL STREAM/);
+  assert.match(read('professions/index.html'), /STATS ONLY \/ NO EDITORIAL FEED/);
+  assert.match(read('signals-and-conspiracies/index.html'), /Follow the pattern/);
+  assert.match(read('signals-and-conspiracies/index.html'), /Open question/);
   assert.match(read('manifesto/index.html'), /Our resistance is peaceful/);
   assert.match(read('tracker/index.html'), /Published signals/);
   assert.match(read('corrections/index.html'), /If we get it wrong/);
@@ -116,7 +120,8 @@ test('published editorial essays render and appear in the archive and discovery 
   const byId = new Map(registry.map(s => [s.id,s]));
   const essays = [
     ['transmissions','mass-surveillance'],
-    ['power-and-wealth','who-owns-the-future'],
+    ['transmissions','who-owns-the-future'],
+    ['transmissions','one-person-army'],
   ];
   for (const [section,slug] of essays) {
     const path = new URL('../src/content/'+section+'/'+slug+'.md',import.meta.url);

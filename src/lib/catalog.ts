@@ -1,9 +1,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { sitePath } from './paths';
-import { sectionKeys, sections, type Section } from './sections';
+import { recordSectionKeys, sections, type Section } from './sections';
 import registry from '../data/sources.json';
 
-export type RecordEntry = CollectionEntry<Section>;
+export type RecordSection = Exclude<Section, 'signals-and-conspiracies'>;
+export type RecordEntry = CollectionEntry<RecordSection>;
 type Source = { id: string; title: string; publisher: string; url: string; accessedAt: string; publishedAt?: string };
 const sources = registry as Source[];
 const sourceMap = new Map<string, Source>();
@@ -33,7 +34,7 @@ export function sourceById(id: string) {
 let cache: Promise<RecordEntry[]> | undefined;
 export function getPublished(): Promise<RecordEntry[]> {
   return cache ??= (async () => {
-    const all = (await Promise.all(sectionKeys.map(k => getCollection(k)))).flat();
+    const all = (await Promise.all(recordSectionKeys.map(k => getCollection(k)))).flat();
     const ids = new Set<string>();
     const urls = new Set<string>();
     for (const entry of all) {

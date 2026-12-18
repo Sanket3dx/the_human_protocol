@@ -1,0 +1,35 @@
+---
+import { recordUrl, type RecordEntry } from '../lib/catalog';
+import { signalEvidence, signals } from '../lib/signals';
+const { records } = Astro.props as { records: RecordEntry[] };
+---
+<section class="signals-board" aria-labelledby="signals-board-heading">
+  <div class="signal-intro">
+    <div>
+      <p class="eyebrow">EVIDENCE-GRADED PATTERNS</p>
+      <h2 id="signals-board-heading">Follow the pattern. Stop before the leap.</h2>
+      <p>Signals are connections worth examining, not permission to turn uncertainty into a fact. Every card names its evidence level and links back to the published records behind it.</p>
+    </div>
+    <div class="signal-legend" aria-label="Evidence grades">
+      <span class="signal-key documented">Documented</span>
+      <span class="signal-key interpretation">Interpretation</span>
+      <span class="signal-key open">Open question</span>
+    </div>
+  </div>
+  <div class="signal-grid">
+    {signals.map(signal => {
+      const evidence = signalEvidence(signal, records);
+      return <article class:list={['signal-card', signal.gradeTone]}>
+        <div class="signal-card-top"><span class="signal-id">{signal.id}</span><span class="signal-grade">{signal.grade}</span></div>
+        <h3>{signal.title}</h3>
+        <p>{signal.claim}</p>
+        <p class="signal-question">{signal.question}</p>
+        <div class="signal-evidence"><small>FOLLOW THE EVIDENCE</small>{evidence.map(record => <a href={recordUrl(record)}>{record.data.recordId} · {record.data.title}</a>)}</div>
+      </article>;
+    })}
+  </div>
+  <p class="signal-note"><strong>Editorial rule:</strong> an unresolved connection stays labeled unresolved. We do not use this section to publish unsupported allegations, hidden actors or invented certainty.</p>
+</section>
+<style>
+.signals-board{margin-top:2.7rem}.signal-intro{display:flex;justify-content:space-between;gap:2rem;align-items:end;padding:1.4rem 0}.signal-intro>div:first-child{max-width:760px}.signal-intro h2{margin:.2rem 0 .6rem}.signal-legend{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end}.signal-key,.signal-grade{font:.68rem var(--mono);letter-spacing:.06em;text-transform:uppercase}.signal-key{padding:.35rem .5rem;border:1px solid var(--line)}.signal-key.documented{color:#e8a4a4;border-color:#704047}.signal-key.interpretation{color:#e3c67d;border-color:#6c5930}.signal-key.open{color:#9dbbce;border-color:#3d5b6b}.signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.signal-card{padding:1.3rem;background:var(--surface);border:1px solid var(--line);border-top:2px solid #704047}.signal-card.interpretation{border-top-color:#8a6b31}.signal-card.open{border-top-color:#486a7c}.signal-card-top{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}.signal-id{font:.7rem var(--mono);color:var(--muted)}.signal-grade{color:#e8a4a4}.signal-card.interpretation .signal-grade{color:#e3c67d}.signal-card.open .signal-grade{color:#9dbbce}.signal-card h3{margin:.75rem 0 .55rem}.signal-card p{margin-bottom:.8rem}.signal-question{color:var(--text)!important;font-weight:650}.signal-evidence{display:grid;gap:.35rem;border-top:1px solid var(--line);margin-top:1rem;padding-top:.9rem}.signal-evidence small{color:var(--muted);font:.65rem var(--mono);letter-spacing:.1em}.signal-evidence a{font-size:.86rem}.signal-note{margin:1rem 0 0;padding:1rem;border:1px dashed #5b3c43;background:#161012;font-size:.88rem}.signal-note strong{color:var(--accent)}@media(max-width:700px){.signal-intro{display:grid;align-items:start}.signal-legend{justify-content:flex-start}.signal-grid{grid-template-columns:1fr}}
+</style>

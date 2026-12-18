@@ -7,28 +7,34 @@ import DataBarChart from '../components/DataBarChart.astro';
 import DataMetric from '../components/DataMetric.astro';
 import StayInformed from '../components/StayInformed.astro';
 const entries = await getPublished();
+const editorialCollections = new Set(['transmissions','power-and-wealth','force-and-autonomy']);
+const editorialEntries = entries.filter(entry => editorialCollections.has(entry.collection));
+const countFor = (key: string) => key === 'transmissions' ? editorialEntries.length : entries.filter(entry => entry.collection === key).length;
 const modules = [
- {key:'professions', title:'Human displacement', line:'What happens when machines no longer need us?', image:'/images/transmissions-hero.webp'},
- {key:'anomalies', title:'AI anomaly files', line:'Are we losing control of what we created?', image:'/images/anomaly-archives-hero.webp'},
- {key:'power-and-wealth', title:'Power and wealth', line:'Who owns the intelligence?', image:'/images/manifesto-hero.webp'},
- {key:'force-and-autonomy', title:'Private force', line:'Who controls machines that can use force?', image:'/images/anomaly-archives-hero.webp'}
+ {key:'transmissions', title:'Transmissions', line:'The long-form record of what is changing.', image:'/images/transmissions-hero.webp'},
+ {key:'professions', title:'Obsolescence Index', line:'Where are tasks and livelihoods under pressure?', image:'/images/command-center-hero.webp'},
+ {key:'anomalies', title:'Anomaly Archives', line:'What did automated systems actually do?', image:'/images/anomaly-archives-hero.webp'},
+ {key:'power-and-wealth', title:'Power & Wealth', line:'Who owns the intelligence and infrastructure?', image:'/images/manifesto-hero.webp'},
+ {key:'force-and-autonomy', title:'Force & Autonomy', line:'Who controls machines that can apply force?', image:'/images/anomaly-archives-hero.webp'},
+ {key:'signals-and-conspiracies', title:'Signals & Conspiracies', line:'Which patterns deserve a closer look?', image:'/images/command-center-hero.webp'}
 ] as const;
 const axes = [
- {key:'professions', label:'WORK', title:'Your livelihood', line:'If machines make your skills cheaper, who keeps the gains?', href:sectionUrl('professions')},
- {key:'transmissions', label:'PRIVACY', title:'Your private life', line:'What remains yours when every ordinary act leaves a trail?', href:sectionUrl('transmissions')},
- {key:'anomalies', label:'JUDGMENT', title:'Your ability to decide', line:'What happens when an automated answer is wrong and nobody is accountable?', href:sectionUrl('anomalies')},
- {key:'power-and-wealth', label:'OWNERSHIP', title:'Your economic freedom', line:'Who owns the intelligence that determines your choices?', href:sectionUrl('power-and-wealth')},
- {key:'force-and-autonomy', label:'FORCE', title:'Your physical safety', line:'What happens when private wealth can command autonomous force?', href:sectionUrl('force-and-autonomy')},
+ {key:'transmissions', label:'EDITORIAL', title:'The long-form record', line:'Read the investigations in one consistent stream.', href:sectionUrl('transmissions')},
+ {key:'professions', label:'WORK DATA', title:'Your livelihood', line:'If machines make your skills cheaper, who keeps the gains?', href:sectionUrl('professions')},
+ {key:'anomalies', label:'JUDGMENT DATA', title:'Your ability to decide', line:'What happens when an automated answer is wrong and nobody is accountable?', href:sectionUrl('anomalies')},
+ {key:'power-and-wealth', label:'OWNERSHIP DATA', title:'Your economic freedom', line:'Who owns the intelligence that determines your choices?', href:sectionUrl('power-and-wealth')},
+ {key:'force-and-autonomy', label:'FORCE DATA', title:'Your physical safety', line:'What happens when private wealth can command autonomous force?', href:sectionUrl('force-and-autonomy')},
+ {key:'signals-and-conspiracies', label:'SIGNALS', title:'Your sense of reality', line:'What deserves attention—and what remains unproven?', href:sectionUrl('signals-and-conspiracies')},
 ] as const;
 const questions = [
  {question:'Will AI replace software engineers?', href:sitePath('/professions/software-engineer/')},
  {question:'Will AI replace customer service jobs?', href:sitePath('/professions/customer-support-representative/')},
  {question:'What is alignment faking in AI?', href:sitePath('/anomalies/claude-alignment-faking/')},
  {question:'How does mass surveillance threaten privacy?', href:sitePath('/transmissions/mass-surveillance/')},
- {question:'Who owns the infrastructure behind AI?', href:sitePath('/power-and-wealth/who-owns-the-future/')},
+ {question:'Who owns the infrastructure behind AI?', href:sitePath('/transmissions/who-owns-the-future/')},
 ] as const;
 ---
-<BaseLayout title="The Human Protocol — AI, Jobs, Privacy, Power & Force" description="Investigate AI job displacement, mass surveillance, AI safety failures, corporate wealth concentration and autonomous force. An independent archive for human freedom.">
+<BaseLayout title="The Human Protocol — Transmissions, dashboards & signals" description="Read source-backed transmissions and explore dashboards on AI work, privacy, anomalies, concentrated wealth, autonomous force and unresolved signals.">
 <main class="shell dashboard">
   <div class="status"><span class="pulse"></span> HUMAN INTELLIGENCE NETWORK</div>
   <section class="cinema">
@@ -36,7 +42,7 @@ const questions = [
     <div class="scan"></div>
     <div class="copy"><p class="kicker">THE AGE OF HUMAN OBSOLESCENCE?</p><h1>WE CREATED<br/>INTELLIGENCE.<br/><em>AT WHAT COST?</em></h1><p>Our livelihoods. Our privacy. Our autonomy. What happens when humanity is no longer necessary?</p><a class="btn" href="#intelligence">Explore the evidence →</a></div>
   </section>
-  <div class="counters">{modules.map(m=><a href={sectionUrl(m.key)}><span>{m.title}</span><strong>{String(entries.filter(e=>e.collection===m.key).length).padStart(2,'0')}</strong><small>Published files</small></a>)}</div>
+  <div class="counters">{modules.map(m=><a href={sectionUrl(m.key)}><span>{m.title}</span><strong>{String(countFor(m.key)).padStart(2,'0')}</strong><small>{m.key === 'signals-and-conspiracies' ? 'Evidence patterns' : m.key === 'transmissions' ? 'Editorial files' : 'Archive records'}</small></a>)}</div>
   <section class="visualization-section" aria-labelledby="signals-heading">
     <div class="unit-heading"><h2 id="signals-heading">THE NUMBERS BEHIND THE FEAR</h2><p>These are measured outcomes and market facts—not predictions of an inevitable future.</p></div>
     <div class="data-grid">
@@ -46,9 +52,9 @@ const questions = [
       <DataMetric label="Cloud infrastructure concentration" value="30–40%" detail="Approximate share held by each of AWS and Microsoft in the investigated UK cloud market." sourceId="cma-cloud-market-2025" note="The market definition and geography matter; this is not global cloud ownership."/>
     </div>
   </section>
-  <section class="axes" aria-labelledby="axes-heading"><div class="unit-heading"><h2 id="axes-heading">THE FIVE PRESSURES</h2><p>Every file in the archive asks what AI could take from ordinary people—and who gains control.</p></div><div class="axis-grid">{axes.map(axis=><a class="axis" href={axis.href}><small>{axis.label}</small><strong>{axis.title}</strong><span>{axis.line}</span><em>Investigate →</em></a>)}</div></section>
+  <section class="axes" aria-labelledby="axes-heading"><div class="unit-heading"><h2 id="axes-heading">ONE STREAM. FIVE DASHBOARDS. ONE EVIDENCE BOARD.</h2><p>Transmissions carries the articles. The other sections reduce the same questions to visible data, archive state and evidence grades.</p></div><div class="axis-grid">{axes.map(axis=><a class="axis" href={axis.href}><small>{axis.label}</small><strong>{axis.title}</strong><span>{axis.line}</span><em>{axis.key === 'transmissions' ? 'Read the stream →' : 'Open the dashboard →'}</em></a>)}</div></section>
   <div class="console" id="intelligence">
-    <section class="unit feed"><h2>01 // Intelligence feed</h2><p>Source-backed investigations into AI, job displacement, digital privacy and corporate power.</p>{entries.map(e=><a class="file" href={recordUrl(e)}><small>{e.data.recordId} / {agendaAxis(e)} / {evidenceLabel(e)} / {e.data.publishedAt}</small><strong>{e.data.title}</strong><span aria-hidden="true">↗</span></a>)}<p class="feed-links"><a href={sitePath('/search/')}>Search the archive →</a> <a href={sitePath('/tracker/')}>Incident tracker →</a> <a href={sitePath('/transmissions/')}>Privacy &amp; surveillance →</a></p></section>
+    <section class="unit feed"><h2>01 // Transmissions</h2><p>The one long-form editorial stream. Dashboards elsewhere show the measurements and evidence behind these investigations.</p>{editorialEntries.map(e=><a class="file" href={recordUrl(e)}><small>{e.data.recordId} / {agendaAxis(e)} / {evidenceLabel(e)} / {e.data.publishedAt}</small><strong>{e.data.title}</strong><span aria-hidden="true">↗</span></a>)}<p class="feed-links"><a href={sitePath('/search/')}>Search the archive →</a> <a href={sitePath('/tracker/')}>Incident tracker →</a> <a href={sitePath('/transmissions/')}>Open all transmissions →</a></p></section>
     <div class="side">
       <section class="unit"><h2>02 // Human displacement</h2><h3>IS YOUR PROFESSION NEXT?</h3><p>Explore documented AI exposure and employment evidence.</p><form action={sitePath('/search/')}><label class="sr-only" for="profession-q">Search profession</label><input id="profession-q" name="q" placeholder="Search your profession…" type="search"/><button type="submit">↗</button></form></section>
       <section class="unit"><h2>03 // Anomaly archive</h2><svg class="radar" viewBox="0 0 200 200" role="img" aria-label="Decorative radar animation, not live monitoring"><g fill="none" stroke="#653333"><circle cx="100" cy="100" r="85"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="30"/><path d="M15 100H185M100 15V185"/></g><g class="sweep"><path d="M100 100L100 15A85 85 0 0 1 160 40Z" fill="#a62d2d" opacity=".4"/><path d="M100 100L160 40" stroke="#e55454"/></g></svg><a href={sectionUrl('anomalies')}>Open documented case files →</a></section>
@@ -56,7 +62,7 @@ const questions = [
     </div>
   </div>
   <section class="unit question-bank" aria-labelledby="question-bank-heading"><div class="unit-heading"><h2 id="question-bank-heading">QUESTIONS PEOPLE ARE ASKING</h2><p>Start with a question. Follow it to the evidence.</p></div><div class="question-links">{questions.map(item => <a href={item.href}>{item.question}<span aria-hidden="true">↗</span></a>)}</div></section>
-  <section class="visuals">{modules.map(m=><a class="visual" href={sectionUrl(m.key)}><img src={sitePath(m.image)} srcset={sitePath(m.image.replace('.webp','-800.webp'))+' 800w, '+sitePath(m.image)+' 1600w'} sizes="(max-width: 700px) 92vw, 30vw" width={heroImages[m.image].width} height={heroImages[m.image].height} alt="" loading="lazy" decoding="async"/><div><small>INTELLIGENCE ARCHIVE</small><h2>{m.title}</h2><p>{m.line}</p></div></a>)}</section>
+  <section class="visuals">{modules.map(m=><a class="visual" href={sectionUrl(m.key)}><img src={sitePath(m.image)} srcset={sitePath(m.image.replace('.webp','-800.webp'))+' 800w, '+sitePath(m.image)+' 1600w'} sizes="(max-width: 700px) 92vw, 30vw" width={heroImages[m.image].width} height={heroImages[m.image].height} alt="" loading="lazy" decoding="async"/><div><small>{m.key === 'transmissions' ? 'EDITORIAL STREAM' : m.key === 'signals-and-conspiracies' ? 'EVIDENCE BOARD' : 'LIVE DATA DASHBOARD'}</small><h2>{m.title}</h2><p>{m.line}</p></div></a>)}</section>
   <section class="unit"><h2>05 // Featured investigations</h2><div class="visuals">{entries.filter(e=>e.data.photo).map(e=><a class="visual" href={recordUrl(e)}><img src={sitePath(e.data.photo!.path)} srcset={e.data.photo!.width===1280 && ['/images/editorial/london-cctv.webp','/images/editorial/wall-street-buildings.webp'].includes(e.data.photo!.path) ? sitePath(e.data.photo!.path.replace('.webp','-640.webp'))+' 640w, '+sitePath(e.data.photo!.path)+' 1280w' : undefined} sizes="(max-width: 700px) 92vw, 30vw" width={e.data.photo!.width} height={e.data.photo!.height} alt={e.data.photo!.alt} loading="lazy" decoding="async"/><div><h3>{e.data.title}</h3></div></a>)}</div></section>
   <section class="manifest"><p class="kicker">THE HUMAN MANIFESTO</p><h2>HUMANITY IS NOT A LEGACY SYSTEM.</h2><p>The future must remain human. Stay aware. Stay independent. Remain human.</p><a class="btn" href={sitePath('/manifesto/')}>Read the manifesto →</a></section>
   <StayInformed/>

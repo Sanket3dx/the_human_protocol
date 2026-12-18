@@ -3,22 +3,71 @@ import { sitePath } from '../../lib/paths';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import HeroImage from '../../components/HeroImage.astro';
+import DataBarChart from '../../components/DataBarChart.astro';
+import DataMetric from '../../components/DataMetric.astro';
 import RecordCard from '../../components/RecordCard.astro';
-import { getPublished, sectionUrl } from '../../lib/catalog';
+import SignalsBoard from '../../components/SignalsBoard.astro';
+import { getPublished, recordUrl, sectionUrl } from '../../lib/catalog';
 import { sections, sectionKeys, type Section } from '../../lib/sections';
 export function getStaticPaths() { return sectionKeys.map(section => ({ params: { section } })); }
 const section = Astro.params.section as Section;
 const info = sections[section];
-const breadcrumbs = [{name:"Home",path:"/"},{name:info.label,path:sectionUrl(section)}];
-const records = (await getPublished()).filter(e => e.collection === section);
+const breadcrumbs = [{name:'Home',path:'/'},{name:info.label,path:sectionUrl(section)}];
+const published = await getPublished();
+const editorialCollections = new Set(['transmissions','power-and-wealth','force-and-autonomy']);
+const editorial = published.filter(entry => editorialCollections.has(entry.collection));
+const records = section === 'transmissions' ? editorial : published.filter(entry => entry.collection === section);
+const dashboardSourceIds: Partial<Record<Section, string[]>> = {
+  'power-and-wealth': ['sp-dji-shadows-giants-2026','cma-cloud-market-2025','ftc-ai-partnerships-2025','fred-dfa-equities-2026q2'],
+  'force-and-autonomy': ['un-autonomous-weapons-faq-2026','icrc-autonomous-weapons-faq-2026','unoda-lethal-autonomous-weapons','icrc-autonomous-weapons-ihl-2026'],
+};
+const sourceCount = new Set([...records.flatMap(entry => entry.data.sourceIds), ...(dashboardSourceIds[section] ?? [])]).size;
+const latestDate = records.map(entry => entry.data.updatedAt ?? entry.data.publishedAt ?? '').sort().at(-1) ?? '—';
+const evidenceCount = (label: string) => records.filter(entry => entry.collection === 'anomalies' && entry.data.evidenceType === label).length;
+const taskCount = records.filter(entry => entry.collection === 'professions').reduce((total, entry) => total + entry.data.affectedTasks.length, 0);
+const geographyCount = new Set(records.filter(entry => entry.collection === 'professions').map(entry => entry.data.geography)).size;
+const dashboardTitle: Record<Exclude<Section, 'transmissions'>, string> = {
+  professions: 'Occupation exposure at a glance',
+  anomalies: 'Documented system behavior at a glance',
+  'power-and-wealth': 'Ownership concentration at a glance',
+  'force-and-autonomy': 'Force and control at a glance',
+  'signals-and-conspiracies': 'The evidence board',
+};
+const dashboardIntro: Record<Exclude<Section, 'transmissions'>, string> = {
+  professions: 'A build-time snapshot of the published occupation files. The counts describe the archive; they are not a universal automation score.',
+  anomalies: 'A build-time snapshot of documented experiments and deployment cases. The archive does not rank danger or imply that every system behaves the same way.',
+  'power-and-wealth': 'A source-backed snapshot of ownership, infrastructure and market concentration. Each figure is limited to the market and date named by its source.',
+  'force-and-autonomy': 'A source-backed snapshot of what is documented, what is hypothetical and where human control remains the central question.',
+  'signals-and-conspiracies': 'A compact evidence board for patterns and unresolved connections. It is designed to show uncertainty, not hide it.',
+};
 ---
 <BaseLayout title={info.seoTitle+' | The Human Protocol'} description={info.seoDescription} image={info.image} breadcrumbs={breadcrumbs} pageType="CollectionPage">
-  <main class="shell">
+  <main class="shell archive-shell">
     <Breadcrumbs items={breadcrumbs}/>
-    <section class="hero"><HeroImage path={info.image}/><div class="hero-copy"><h1>{info.label}</h1><p>{info.seoDescription}</p></div></section>
-    <section class="section">
-      <div class="section-head"><h2>Published records</h2><span class="muted">{records.length} records</span></div>
-      {records.length ? <div class="record-list">{records.map(entry => <RecordCard entry={entry}/>)}</div> : <div class="empty"><p>{info.empty}</p><a href={sitePath('/methodology/')}>How we review evidence →</a></div>}
-    </section>
+    <section class="hero"><HeroImage path={info.image}/><div class="hero-copy"><p class="eyebrow">{section === 'transmissions' ? 'EDITORIAL STREAM / LONG-FORM BRIEFINGS' : section === 'signals-and-conspiracies' ? 'EVIDENCE BOARD / UNCERTAINTY MARKED' : 'LIVE ARCHIVE SNAPSHOT / SOURCE-BACKED'}</p><h1>{info.label}</h1><p>{info.description}</p>{section !== 'transmissions' && section !== 'signals-and-conspiracies' && <p class="muted dashboard-update">Updated from published files · {latestDate}</p>}</div></section>
+
+    {section === 'transmissions' ? <>
+      <section class="section stream-intro"><div class="section-head"><div><p class="eyebrow">THE ONE EDITORIAL STREAM</p><h2>Long-form investigations</h2></div><span class="muted">{records.length} published transmissions</span></div><p>Articles live here. The dashboards elsewhere reduce their subjects to source-backed signals, counts and snapshots.</p></section>
+      <section class="section"><div class="record-list">{records.map(entry => <RecordCard entry={entry}/>)}</div></section>
+    </> : section === 'signals-and-conspiracies' ? <SignalsBoard records={published}/>
+    : <>
+      <section class="section dashboard-intro"><div class="section-head"><div><p class="eyebrow">STATS ONLY / NO EDITORIAL FEED</p><h2>{dashboardTitle[section]}</h2></div><span class="muted">{records.length} records · {sourceCount} sources</span></div><p>{dashboardIntro[section]}</p></section>
+      <section class="metric-grid dashboard-metrics" aria-label={info.label+' archive metrics'}>
+        <div class="metric"><strong>{String(records.length).padStart(2,'0')}</strong><span>Published records</span></div>
+        <div class="metric"><strong>{String(sourceCount).padStart(2,'0')}</strong><span>Distinct source links</span></div>
+        <div class="metric"><strong>{latestDate}</strong><span>Latest reviewed date</span></div>
+        <div class="metric"><strong>{records.reduce((total, entry) => total + entry.data.relatedIds.length, 0)}</strong><span>Evidence connections</span></div>
+      </section>
+      {section === 'professions' && <section class="section data-grid"><DataMetric label="Tasks tracked" value={String(taskCount)} detail="Published task-level fields across the occupation files." sourceId="bls-computer-projections" note={`${geographyCount} geography or evidence scopes are represented. This is archive coverage, not a risk score.`}/><DataMetric label="Employment evidence" value={String(records.filter(entry => entry.collection === 'professions').filter(entry => entry.data.employmentEvidence.trim()).length)} detail="Occupation files with a written employment-evidence field." sourceId="bls-computer-projections" note="Employment forecasts and task exposure are kept separate in the record model."/></section>}
+      {section === 'anomalies' && <section class="section data-grid"><DataMetric label="Deployment incidents" value={String(evidenceCount('deployment-incident'))} detail="Published records classified as deployed-system incidents." sourceId="moffatt-air-canada-2024" note="A classification describes the record type; it does not establish a common technical cause."/><DataMetric label="Controlled experiments" value={String(evidenceCount('controlled-experiment'))} detail="Published records classified as controlled experiments." sourceId="anthropic-alignment-faking" note="Experiments are not evidence that the same behavior occurs in every deployment."/></section>}
+      {section === 'power-and-wealth' && <section class="section data-grid"><DataBarChart title="Measured ownership of corporate equities" subtitle="Share of US corporate equities and mutual fund shares" valueLabel="Share" sourceId="fred-dfa-equities-2026q2" note="This is one Federal Reserve asset category, not all wealth or global ownership." items={[{label:'Wealthiest 10%',value:88,display:'≈88%'},{label:'Bottom 50%',value:0.9,display:'<1%'}]}/><DataBarChart title="Cloud infrastructure concentration" subtitle="Approximate share in the investigated UK IaaS market" valueLabel="Share" sourceId="cma-cloud-market-2025" note="The market definition and geography matter; this is not global cloud ownership." items={[{label:'AWS',value:35,display:'30–40%'},{label:'Microsoft',value:35,display:'30–40%'}]}/></section>}
+      {section === 'force-and-autonomy' && <section class="section data-grid"><DataMetric label="Official source links" value={String(sourceCount)} detail="UN, UNODA and ICRC references attached to the published force dossier." sourceId="un-autonomous-weapons-faq-2026" note="The sources discuss definitions, human control and legal or humanitarian concerns; they do not prove the hypothetical private army exists."/><DataMetric label="Operational guidance" value="0" detail="No build, arming or deployment instructions are published." sourceId="icrc-autonomous-weapons-faq-2026" note="The archive is about governance and accountability, not weapon construction."/></section>}
+      <section class="section dashboard-records"><div class="section-head"><h2>Underlying evidence files</h2><span class="muted">Open a record for sources and limitations</span></div><div class="dashboard-record-list">{records.map(entry => <a class="dashboard-record" href={recordUrl(entry)}><span>{entry.data.recordId}</span><strong>{entry.data.title}</strong><small>{entry.data.publishedAt}</small></a>)}</div></section>
+    </>}
+    <section class="section archive-footer-note"><p><strong>How to read this page:</strong> the numbers update when reviewed records change. They do not represent a live threat meter, a universal prediction or a hidden monitoring system.</p><a href={sitePath('/methodology/')}>Read the review method →</a></section>
   </main>
 </BaseLayout>
+<style>
+.archive-shell .hero-copy{max-width:850px}.dashboard-update{font:.72rem var(--mono)!important;letter-spacing:.04em}.stream-intro,.dashboard-intro{max-width:980px}.dashboard-intro h2{margin:.2rem 0 .6rem}.dashboard-metrics{margin-top:1.2rem}.dashboard-records{margin-top:2.7rem}.archive-footer-note{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1rem 1.2rem;border:1px dashed #5b3c43;background:#161012}.archive-footer-note p{margin:0;max-width:75ch;font-size:.88rem}.archive-footer-note strong{color:var(--accent)}@media(max-width:700px){.archive-footer-note{display:grid}}
+.dashboard-record-list{display:grid;border:1px solid var(--line)}.dashboard-record{display:grid;grid-template-columns:7rem 1fr auto;gap:1rem;align-items:baseline;padding:.85rem 1rem;background:var(--surface);border-bottom:1px solid var(--line)}.dashboard-record:last-child{border-bottom:0}.dashboard-record span,.dashboard-record small{font:.7rem var(--mono);color:var(--muted)}.dashboard-record strong{color:var(--text);font-size:.95rem}.dashboard-record:hover strong{color:var(--accent)}@media(max-width:620px){.dashboard-record{grid-template-columns:1fr;gap:.2rem}}
+</style>

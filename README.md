@@ -1,6 +1,6 @@
 # The Human Protocol — Phase 1
 
-Evidence-backed intelligence about AI, work, unusual machine behavior and economic power. Phase 1 is an Astro static site with everything in this repository, independent of the Go/PostgreSQL architecture preserved on the `main` branch.
+Evidence-backed intelligence about AI, work, unusual machine behavior and economic power. Phase 1 is an Astro static site with everything in this repository, independent of the Go/PostgreSQL architecture preserved on the `main` branch. Long-form articles live in one Transmissions stream; the other sections are data-first dashboards and evidence boards.
 
 ## Run locally
 
@@ -22,9 +22,10 @@ Output: `dist/`. No database, API, Docker, authentication, secrets, or runtime e
 
 - `src/content/anomalies/*.json`: incident and experiment records.
 - `src/content/professions/*.json`: occupational profiles.
-- `src/content/transmissions/*.md`: editorial briefings.
-- `src/content/power-and-wealth/*.md`: economic analysis.
-- `src/content/force-and-autonomy/*.md`: autonomous weapons, private force and human-control dossiers.
+- `src/content/transmissions/*.md`: the single long-form editorial stream, including cross-topic essays.
+- `src/content/power-and-wealth/*.md`: dashboard draft placeholders.
+- `src/content/force-and-autonomy/*.md`: dashboard draft placeholders.
+- `src/data/signals.json`: evidence-graded signals linked to published records.
 - `src/data/sources.json`: canonical source metadata (one record per source).
 - `src/content.config.ts`: collection schemas.
 - `src/lib/catalog.ts`: published projection, referential validation, metrics and search.

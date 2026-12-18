@@ -1,5 +1,12 @@
 # Changelog
 
+## Archive consistency restructure
+
+- Consolidated the published Markdown essays into the Transmissions stream so article-style reading has one home.
+- Changed the Obsolescence Index, Anomaly Archives, Power & Wealth and Force & Autonomy landing pages to stats-first views with source links, update dates and explicit limitations.
+- Added the Signals & Conspiracies evidence board with four linked signals and three evidence grades: documented pattern, interpretation grounded in evidence and open question.
+- Added redirects for the former Power & Wealth and Force & Autonomy essay URLs.
+
 ## 2026-12-17 — Phase 1
 - Owner-approved branch and static-only architecture; main retains prior work.
 - Standalone Astro project, JSON/Markdown data, source and related-ID validation, public-only content projection and four detail/list templates.

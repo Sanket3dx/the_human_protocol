@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SIG-000001",
+    "title": "Convenience can become a dossier",
+    "claim": "Systems built to make everyday life easier can also collect enough information to expose sensitive movements, interests and relationships.",
+    "grade": "Documented pattern",
+    "gradeTone": "documented",
+    "question": "When does a helpful service become a system of observation?",
+    "recordIds": ["TRN-000002", "ANM-000003", "ANM-000004"]
+  },
+  {
+    "id": "SIG-000002",
+    "title": "Automation does not erase responsibility",
+    "claim": "When an automated system gives an authoritative answer, the institution behind it still has to answer for the consequences.",
+    "grade": "Documented pattern",
+    "gradeTone": "documented",
+    "question": "Who carries the cost when the interface is wrong?",
+    "recordIds": ["ANM-000002", "ANM-000004"]
+  },
+  {
+    "id": "SIG-000003",
+    "title": "Productivity can widen the ownership gap",
+    "claim": "If automation increases output while ownership of infrastructure and capital remains concentrated, the gains may not translate into greater autonomy for workers.",
+    "grade": "Interpretation grounded in evidence",
+    "gradeTone": "interpretation",
+    "question": "Who gets the time and wealth created by machine productivity?",
+    "recordIds": ["PWR-000002", "PRO-000002", "PRO-000003"]
+  },
+  {
+    "id": "SIG-000004",
+    "title": "Private force is an open question, not a present fact",
+    "claim": "A wealthy private actor controlling autonomous force would create a severe accountability problem, but the 5,000-machine scenario is hypothetical and should not be reported as an existing capability.",
+    "grade": "Open question",
+    "gradeTone": "open",
+    "question": "What safeguards would remain if private wealth controlled autonomous force?",
+    "recordIds": ["FOR-000001"]
+  }
+]

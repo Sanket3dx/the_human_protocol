@@ -2,4 +2,6 @@
 /occupations/* /professions/:splat 301
 /intelligence /transmissions/ 301
 /intelligence/* /transmissions/:splat 301
+/power-and-wealth/who-owns-the-future/ /transmissions/who-owns-the-future/ 301
+/force-and-autonomy/one-person-army/ /transmissions/one-person-army/ 301
 /dashboard-preview/ / 301

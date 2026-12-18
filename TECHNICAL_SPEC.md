@@ -9,11 +9,12 @@ A single pinned Astro 5 application, TypeScript, CSS, local WebP assets. Static 
 ## URLs
 
 - `/` — command center
-- `/transmissions/`, `/transmissions/{slug}/` — briefings
-- `/professions/`, `/professions/{slug}/` — occupation profiles
-- `/anomalies/`, `/anomalies/{slug}/` — case files
-- `/power-and-wealth/`, `/power-and-wealth/{slug}/` — economic analysis
-- `/force-and-autonomy/`, `/force-and-autonomy/{slug}/` — autonomous weapons, private force and human-control analysis
+- `/transmissions/`, `/transmissions/{slug}/` — the single long-form editorial stream; cross-topic essays live here
+- `/professions/`, `/professions/{slug}/` — occupation statistics and source records
+- `/anomalies/`, `/anomalies/{slug}/` — documented anomaly statistics and source records
+- `/power-and-wealth/` — ownership and infrastructure statistics; legacy essay URLs redirect to Transmissions
+- `/force-and-autonomy/` — force and human-control statistics; legacy essay URLs redirect to Transmissions
+- `/signals-and-conspiracies/` — evidence-graded signal board; documented patterns, interpretations and open questions
 - `/manifesto/`, `/methodology/` — editorial foundations
 - `/search/` — static page with client-side filtering (noindex)
 - `/sitemap.xml`, `/robots.txt`, `/rss.xml` — discovery
@@ -23,7 +24,7 @@ Trailing slashes are canonical for pages; sitemap and links use the same convent
 
 ## Data model and author workflow
 
-Every record has a globally unique permanent `recordId` (ANM/PRO/TRN/PWR/FOR prefixes), section-local stable lowercase `slug`, title, summary, status, optional ISO dates, tags, limits/uncertainties, source IDs, related record IDs. Published records also require SEO title/description, a distinct primary keyword, related phrases, and source-backed reader questions. Questions are rendered in ordinary visible HTML, not unsupported rich-result promises. JSON records have type-specific fields. Markdown articles carry these fields in frontmatter and the narrative in the body. Read the schemas and draft templates for examples.
+Every record has a globally unique permanent `recordId` (ANM/PRO/TRN/PWR/FOR prefixes), section-local stable lowercase `slug`, title, summary, status, optional ISO dates, tags, limits/uncertainties, source IDs, related record IDs. Published records also require SEO title/description, a distinct primary keyword, related phrases, and source-backed reader questions. Questions are rendered in ordinary visible HTML, not unsupported rich-result promises. JSON records have type-specific fields. Markdown articles carry these fields in frontmatter and the narrative in the body. Markdown narratives are surfaced through Transmissions; dashboard sections expose compact statistics and source links instead of an editorial feed. Signals are a separate validated data file that links back to published records and must declare their evidence grade. Read the schemas and draft templates for examples.
 
 Source registry entries:
 
