@@ -133,3 +133,33 @@ document.querySelectorAll('[data-open]').forEach(button => button.onclick = () =
   });
 });
 document.documentElement.classList.add('ready');
+
+// The full timeline stays readable when scripts are disabled.
+const releases = [...$('milestones').children];
+const regionFilters = [...document.querySelectorAll('input[name=region]')];
+const moreEvents = $('more-events');
+const initialRows = 4;
+function renderEvents(expanded) {
+  const region = regionFilters.find(field => field.checked).value;
+  let count = 0;
+  for (const event of releases) {
+    const matches = region === 'all' || event.dataset.region === region;
+    if (matches) count++;
+    event.hidden = !matches || (!expanded && count > initialRows);
+  }
+  moreEvents.hidden = count <= initialRows;
+  moreEvents.setAttribute('aria-expanded', String(expanded));
+  moreEvents.textContent = expanded ? 'Show fewer milestones' : 'Show '+(count-initialRows)+' earlier milestones';
+}
+regionFilters.forEach(field => field.onchange = () => renderEvents(false));
+moreEvents.onclick = () => {
+  const expand = moreEvents.getAttribute('aria-expanded') !== 'true';
+  renderEvents(expand);
+  if (!expand) {
+    document.querySelector('.filters').scrollIntoView({block:'start'});
+  } else {
+    // Move keyboard focus to the first newly revealed model.
+    releases.filter(el => !el.hidden)[initialRows].querySelector('a').focus({preventScroll:true});
+  }
+};
+renderEvents(false);

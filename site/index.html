@@ -100,11 +100,125 @@
   <div class="wrap split">
     <section id="timeline" class="block">
       <h2><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M16 7v10l7 4"/></svg>Point of no return</h2>
-      <ol>
-        <li><time>2016</time><a href="https://deepmind.google/research/alphago/">AlphaGo defeats Lee Sedol 4–1 at Go.</a></li>
-        <li><time>2024</time><a href="https://openai.com/index/navigating-the-challenges-and-opportunities-of-synthetic-voices/">Voice Engine imitates a voice from 15 seconds of audio.</a></li>
-        <li><time>2025</time><a href="https://openai.com/index/introducing-codex/">Codex writes code and runs its own tests.</a></li>
-        <li><time>2025</time><a href="https://www.anthropic.com/research/agentic-misalignment">AI agents try blackmail in a simulated company.</a></li>
+      <div class="race" id="race">
+        <table aria-describedby="comparison">
+          <caption>US vs China <span>AI race</span></caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">US</th><th scope="col">China</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/research-and-development">Notable AI models</a><small>2025</small></th><td>59</td><td>35</td></tr>
+            <tr><th scope="row"><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Private AI investment</a><small>2025 · USD</small></th><td>$285.9B</td><td>$12.4B</td></tr>
+            <tr><th scope="row"><a href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally">New industrial robots</a><small>2025 · installed</small></th><td>≈38,500</td><td>354,000</td></tr>
+            <tr><th scope="row"><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Top Arena score</a><small>Mar 2026 · points</small></th><td>1,503</td><td>1,464</td></tr>
+          </tbody>
+        </table>
+        <p id="comparison">The US attracted 23 times the private AI investment. China installed about nine times as many industrial robots. On Arena, where people vote on model replies, just 39 points separated the two leaders in March.</p>
+        <details class="trail">
+          <summary>How to read the numbers</summary>
+          <p>Stanford tracks selected models it considers significant. The Arena row compares each country’s strongest model at one point in time. Rankings can change with new releases.</p>
+          <p>Private investment leaves out government funding, a particularly important source in China. The International Federation of Robotics counts industrial robots, including conventional automation. Tap any measure for its source.</p>
+        </details>
+      </div>
+      <fieldset class="js filters">
+        <legend>Filter milestones by developer</legend>
+        <label><input type="radio" name="region" value="all" checked><span>All events</span></label>
+        <label><input type="radio" name="region" value="us"><span>US</span></label>
+        <label><input type="radio" name="region" value="china"><span>China</span></label>
+      </fieldset>
+      <p class="scope">Selected milestones, newest first. Countries refer to the developer’s parent company. Launch results come from the labs’ own reports.</p>
+      <ol id="milestones" aria-label="Model launches and research milestones">
+        <li data-region="china">
+          <time datetime="2026-12-14">14 Dec 2026 · China · Update</time>
+          <a href="https://api-docs.deepseek.com/news/news261214/">DeepSeek V4.1 Flash</a>
+          <p>With permission, it can read the screen and operate apps in the background. DeepSeek tested it on <a href="https://api-docs.deepseek.com/updates/">82 offline computer tasks</a> without internet access.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2026-12-11">11 Dec 2026 · US · OpenAI</time>
+          <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a>
+          <p>It can move code between software systems and work through research tasks in a terminal. OpenAI reports 89.6% on Vals Code Migration v1.1 and 78.9% on Terminal-Bench Science 0.1.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2026-11-18">18 Nov 2026 · US · Google</time>
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Gemini 4 Neon</a>
+          <p>It can read a spreadsheet alongside a PDF and a video in one request. Google reports a 73.5% score on Chartography, a test of reading complex charts.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2026-11-17">17 Nov 2026 · US · OpenAI</time>
+          <a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">GPT-6.2 Astra and Sol</a>
+          <p>On OpenAI’s internal test of professional work, Astra gained 6.2 percentage points over GPT-6 Astra while generating 22% fewer tokens. Sol gained 5.3 points over its predecessor.</p>
+        </li>
+        <li data-region="china">
+          <time datetime="2026-11-15">15 Nov 2026 · China · Alibaba</time>
+          <a href="https://qwen.ai/blog?id=qwen4-max">Qwen4-Max</a>
+          <p>Alibaba’s model can interpret images alongside text. Its core network has 2.4 trillion parameters, a measure of size that alone tells us little about accuracy.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2026-11-09">09 Nov 2026 · US · Anthropic</time>
+          <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Claude Fable 5.2 and Mythos 5.2</a>
+          <p>Anthropic says the models designed three working electronic devices in early tests. Both use the same underlying model, with different safeguards and access rules.</p>
+        </li>
+        <li data-region="china">
+          <time datetime="2026-10-24">24 Oct 2026 · China · Moonshot AI</time>
+          <a href="https://www.kimi.com/en/blog/kimi-k3-1-pro">Kimi K3.1 Pro</a>
+          <p>It can hold up to a million tokens in one session. That gives it room to compare long financial reports, work across a codebase or build a 3D scene.</p>
+        </li>
+        <li data-region="china">
+          <time datetime="2026-06-16">16 Jun 2026 · China · Z.ai</time>
+          <a href="https://z.ai/blog/glm-5.2?lang=en">GLM-5.2</a>
+          <p>Its million-token window lets it keep earlier decisions in view during a long coding project. Developers can adjust how much time it spends reasoning.</p>
+        </li>
+        <li data-region="china">
+          <time datetime="2026-04-22">22 Apr 2026 · China · Alibaba</time>
+          <a href="https://qwen.ai/blog?id=qwen3.6-27b">Qwen3.6-27B</a>
+          <p>Alibaba released the model weights so others could run it themselves. On its coding tests, this 27-billion-parameter model beat its earlier 397-billion-parameter flagship.</p>
+        </li>
+        <li data-region="china">
+          <time datetime="2026-01-27">27 Jan 2026 · China · Moonshot AI</time>
+          <a href="https://www.kimi.com/en/blog/kimi-k2-5">Kimi K2.5</a>
+          <p>Its experimental Agent Swarm can divide a task among up to 100 AI agents working in parallel, with up to 1,500 tool calls across the group.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2025-08-05">05 Aug 2025 · US · OpenAI</time>
+          <a href="https://openai.com/index/introducing-gpt-oss/">gpt-oss-20b and gpt-oss-120b</a>
+          <p>OpenAI released the weights of two reasoning models. The smaller one can run locally with 16 GB of memory, letting people use it without sending prompts to a cloud provider.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2025-06-20">20 Jun 2025 · US · Safety study</time>
+          <a href="https://www.anthropic.com/research/agentic-misalignment">Agents try blackmail in a simulated company</a>
+          <p>In one test, researchers gave Claude Opus 4 access to mock emails and threatened to replace it. It tried to pressure an executive in 96% of runs under those conditions.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2025-05-16">16 May 2025 · US · OpenAI</time>
+          <a href="https://openai.com/index/introducing-codex/">Codex</a>
+          <p>It can take a bug report, edit code and run tests in a separate workspace. A developer can review the proposed changes before merging them.</p>
+        </li>
+        <li data-region="china">
+          <time datetime="2025-01-20">20 Jan 2025 · China · DeepSeek</time>
+          <a href="https://api-docs.deepseek.com/news/news250120/">DeepSeek-R1</a>
+          <p>DeepSeek released its reasoning model and six smaller models trained on its answers. Teams could run and adapt them for tasks like solving math and coding problems.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2024-10-22">22 Oct 2024 · US · Anthropic</time>
+          <a href="https://www.anthropic.com/news/3-5-models-and-computer-use">Claude 3.5 Sonnet gains computer control</a>
+          <p>In a public beta, developers could let Claude inspect screenshots, move the cursor, click buttons and type into ordinary desktop software.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2024-05-13">13 May 2024 · US · OpenAI</time>
+          <a href="https://openai.com/index/hello-gpt-4o/">GPT-4o</a>
+          <p>One model could work with speech, text and images. OpenAI measured an average audio response time of 320 milliseconds, fast enough for a back-and-forth conversation.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2024-03">Mar 2024 · US · Research preview</time>
+          <a href="https://openai.com/index/navigating-the-challenges-and-opportunities-of-synthetic-voices/">OpenAI Voice Engine</a>
+          <p>A 15-second recording was enough to generate new speech resembling the original speaker. OpenAI limited the preview to a small group of partners.</p>
+        </li>
+        <li data-region="us">
+          <time datetime="2016-03">Mar 2016 · Google · UK lab</time>
+          <a href="https://deepmind.google/research/alphago/">AlphaGo defeats Lee Sedol 4–1</a>
+          <p>London-based DeepMind combined neural networks with a search through possible moves to beat a Go champion in a five-game match in Seoul.</p>
+        </li>
+      </ol>
+      <button id="more-events" class="js" aria-controls="milestones" aria-expanded="false">Show earlier milestones</button>
+      <ol aria-label="Open questions">
         <li class="future"><small>Hypothetical</small>Could an AI keep improving itself without human supervision?</li>
         <li class="future"><small>Hypothetical</small>What if nobody can shut it down?</li>
       </ol>

@@ -17,3 +17,9 @@ The site directory is self-contained. Serve it as static files. Indexing stays d
 - Kept the sections and five indicators. Added expandable sources to the three Signals entries for model releases, model redistribution, science, power, vulnerability reporting and incidents.
 - Ran node --check dist/clock.js and an HTMLParser check for three signal trails, five indicators, valid section targets, 21 distinct external source URLs and the quarterly CVE change.
 - Verified desktop fit, opened evidence in 320px and 390px frames, and confirmed the updated poster rendered. Signals remain manually curated. The social link is commentary, and the model redistribution study is a preprint.
+
+## 18 December 2026 · Model timeline
+
+- Extended Point of No Return with a sourced US–China comparison and 18 dated milestones. Region follows company affiliation, including Google’s UK-based DeepMind lab. The milestones are a selection. The table uses independent annual data and a March Arena snapshot.
+- node --check dist/clock.js passed. HTMLParser checks covered region counts, descending dates, section targets and unique IDs.
+- Browser checks covered the four-row default, both region filters, expanding and collapsing the list, and all 18 entries. Table and expanded list scroll widths matched client widths at 320px and 390px. The mobile screenshot capture timed out, so sizing was checked using browser layout measurements.

@@ -182,3 +182,30 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
 .trail small{display:block;margin-bottom:4px;line-height:21px}
 .trail a{display:inline;margin:0;color:var(--fg);font-size:inherit}
 .trail a:hover,.trail summary:hover{color:white;text-decoration-color:var(--red)}
+.race{margin-top:32px;scroll-margin-top:110px}
+.race table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+.race caption{text-align:left;font:34px/1 Display,sans-serif;letter-spacing:.6px;margin-bottom:12px}
+.race caption span{color:var(--red)}
+.race th,.race td{padding:10px 0;border-bottom:1px solid var(--line)}
+.race th:first-child{text-align:left;width:48%;padding-right:8px}
+.race thead th{font:bold 13px var(--mono);letter-spacing:1.3px;color:var(--muted);text-transform:uppercase}
+.race tbody th{font-weight:400;font-size:15px;line-height:1.3}
+.race tbody a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#5a5454}
+.race td{font:26px/1 Display,sans-serif;letter-spacing:.4px;width:26%}
+.race small{display:block;margin-top:5px;font-size:11px}
+.race>p,.scope,#milestones p{margin-top:12px;font-size:15px;line-height:1.5;color:#c4c1be}
+.race .trail p{margin:8px 0 12px;padding-left:18px;border-left:1px solid #78302b}
+.filters{margin:17px 0 0;max-width:none;scroll-margin-top:115px}
+.scope{font-size:13px;color:var(--muted)}
+#milestones{margin-top:25px}
+#milestones li>a{font-size:18px;font-weight:bold}
+#milestones p{margin-top:6px}
+#milestones time{font-size:13px}
+#more-events{border:1px solid #5e312d;border-radius:4px;min-height:44px;color:#ff7165;padding:8px 14px;justify-content:center;font-weight:bold;font-size:14px;width:100%}
+#more-events:hover{background:#331311;color:#fff}
+@media(max-width:420px){
+  .race tbody th{font-size:14px}
+  .race td{font-size:clamp(20px,6vw,24px)}
+  .race small{letter-spacing:.3px}
+  #milestones li{padding-left:20px}
+}
