@@ -31,6 +31,18 @@ test('sitemap and RSS only advertise public content; search and 404 are excluded
   assert.match(read('rss.xml'),/<rss version="2.0">/);
   assert.ok(read('robots.txt').includes(root+'sitemap.xml'));
 });
+test('legacy essay paths remain safe redirects on static hosting', () => {
+  const moved = [
+    ['power-and-wealth/who-owns-the-future/','transmissions/who-owns-the-future/'],
+    ['force-and-autonomy/one-person-army/','transmissions/one-person-army/'],
+  ];
+  for (const [legacy, target] of moved) {
+    const html = read(legacy+'index.html');
+    assert.match(html,/name="robots" content="noindex,follow"/);
+    assert.ok(html.includes('http-equiv="refresh"'));
+    assert.ok(html.includes('href="'+base+'/'+target+'"'));
+  }
+});
 test('draft templates are never emitted in pages or discovery feeds', () => {
   for (const path of files(new URL('../dist/',import.meta.url).pathname).filter(p=>/\.(html|xml)$/.test(p))) {
     const html = readFileSync(path,'utf8');
