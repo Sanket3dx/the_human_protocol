@@ -91,6 +91,8 @@ async function makePoster() {
   ctx.fillStyle = '#070707';
   ctx.fillRect(0,0,1080,1920);
   ctx.drawImage(image,0,70,1080,1080);
+  const patrol = $('patrol');
+  if (patrol) ctx.drawImage(patrol,0,70+1080*.47,1080,1080*.39);
   ctx.textAlign = 'center';
   function line(text,y,size,red=false,face='Display') {
     ctx.fillStyle = red ? '#ff4135' : '#f5f2eb';

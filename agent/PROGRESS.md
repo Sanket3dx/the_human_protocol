@@ -49,3 +49,9 @@ The site directory is self-contained. Serve it as static files. Indexing stays d
 ## 18 December 2026 · Theories
 
 - Removed the four original entries. Only add theories supplied by the owner. The first asks whether a superintelligence could secretly run a leading AI company. It opens by default.
+
+## 18 December 2026 · Robot animation
+
+- Added three patrol drones over the monolith and a moving robot portrait inside The Unseen CEO. The poster captures the drone layer. The robot reacts to pointer movement locally. No camera or network access is involved.
+- Three.js math drives the perspective and articulated parts. Canvas draws the panels. To regenerate the checked-in site/robots.js, run npm ci and npm run build from graphics. Pages serves the local bundle with a versioned filename.
+- Reviewed both canvases in desktop and 320px and 390px Chromium layouts. The Pages checks include tests for offscreen rendering, Pause, reduced motion and tab visibility.
