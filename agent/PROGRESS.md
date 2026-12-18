@@ -11,3 +11,9 @@ The site directory is self-contained. Serve it as static files. Indexing stays d
 - Checked the desktop layout and 390px and 320px phone frames in Chromium. Fixed and rechecked the narrow header.
 - Verified all three scenario choices, reloaded the 2040 URL, generated the poster and observed the PNG download event. Native phone sharing remains device-dependent.
 - The countdown dates are fictional. Signals and threat sources require manual review. When updating the leading signal, update the poster text in clock.js too.
+
+## 18 December 2026 · Evidence update
+
+- Kept the sections and five indicators. Added expandable sources to the three Signals entries for model releases, model redistribution, science, power, vulnerability reporting and incidents.
+- Ran node --check dist/clock.js and an HTMLParser check for three signal trails, five indicators, valid section targets, 21 distinct external source URLs and the quarterly CVE change.
+- Verified desktop fit, opened evidence in 320px and 390px frames, and confirmed the updated poster rendered. Signals remain manually curated. The social link is commentary, and the model redistribution study is a preprint.

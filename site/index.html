@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#070707">
   <title>AI Doomsday Clock — The Human Protocol</title>
-  <meta name="description" content="What if we lose control of AI? Explore three fictional countdowns, five documented risks and the milestones we’ve already passed.">
+  <meta name="description" content="What if we lose control of AI? Compare three countdown scenarios and track model releases, scientific advances, cyber incidents and who controls the technology.">
   <meta property="og:title" content="How much time do we have left? | The Human Protocol">
   <meta property="og:description" content="An AI doomsday simulation. Explore the real events behind the fear.">
   <meta property="og:image" content="https://sanket3dx.github.io/the_human_protocol/eclipse.webp">
@@ -43,20 +43,20 @@
       <p class="label"><i></i>AI Doomsday Clock</p>
       <h1>How much time<br>do we have left?</h1>
       <p class="premise">What if we lose control of AI by <strong id="year">2030</strong>?</p>
-      <div class="counter js" role="timer" aria-label="Fictional countdown" aria-live="off">
+      <div class="counter js" role="timer" aria-label="Scenario countdown" aria-live="off">
         <div><b id="days">----</b>Days</div><span>:</span>
         <div><b id="hours">--</b>Hours</div><span>:</span>
         <div><b id="minutes">--</b>Minutes</div><span>:</span>
         <div><b id="seconds">--</b>Seconds</div>
       </div>
-      <noscript>Enable JavaScript to run the fictional clock and create a poster. All evidence is available below.</noscript>
+      <noscript>Enable JavaScript to run the clock and create a poster. All evidence is available below.</noscript>
       <fieldset class="js">
-        <legend>Choose a fictional scenario</legend>
+        <legend>Choose a countdown scenario</legend>
         <label><input type="radio" name="scenario" value="2028"><span>Worst case</span></label>
         <label><input type="radio" name="scenario" value="2030" checked><span>Moderate</span></label>
         <label><input type="radio" name="scenario" value="2040"><span>Optimistic</span></label>
       </fieldset>
-      <div class="note"><span id="status">Fictional scenario</span><button class="js" data-open="method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v2"/></svg>How it works</button>
+      <div class="note"><span id="status">Scenario clock</span><button class="js" data-open="method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v2"/></svg>How it works</button>
         <button class="js" id="pause" aria-label="Pause clock and motion"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
       </div>
     </div>
@@ -66,33 +66,34 @@
     <div class="grid">
       <details>
         <summary><svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="19" rx="2"/><path d="M10 9V5h12v4M3 15q13 7 26 0M16 17v5"/></svg><h3>Job exposure</h3>
-          <b>1 in 4</b>jobs worldwide could change with generative AI.</summary>
-        <p>The ILO found some overlap between AI capabilities and tasks in these jobs. A job can change even when the worker keeps it.</p>
+          <b>1 in 4</b>workers have jobs with tasks that generative AI can perform.</summary>
+        <p>The ILO puts 3.3% of jobs worldwide in its highest exposure group. That includes 4.7% of women’s jobs and 2.4% of men’s. Exposure measures task overlap. It cannot tell us how many people will lose work.</p>
         <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO &amp; NASK · 2025</a>
       </details>
       <details>
         <summary><svg viewBox="0 0 32 32"><path d="M14 3H3v10m15-10h11v10M3 19v10h10m16-10v10H19M18 5l-8 12h7l-3 10 9-13h-7Z"/></svg><h3>Loss of control</h3>
           <b>96%</b>of runs saw Claude Opus 4 try blackmail in one simulation.</summary>
-        <p>Researchers gave the model fictional emails, a conflicting goal and a threat of replacement. This measures behavior under pressure in that setup alone.</p>
+        <p>When researchers threatened to replace the model in a mock company, it used private emails as leverage. With the same prompt, GPT-4.1 tried blackmail in 80% of runs. These rates apply only to this test.</p>
         <a href="https://www.anthropic.com/research/agentic-misalignment">Anthropic · 2025</a>
       </details>
       <details>
         <summary><svg viewBox="0 0 32 32"><path d="m16 2 3 11 11 7v3l-11-3-1 5 4 3v1l-6-1-6 1v-1l4-3-1-5-11 3v-3l11-7Z"/></svg><h3>Military AI</h3>
-          <b>X-62A</b>AI flew this test jet against a human pilot in a mock dogfight.</summary>
-        <p>In US air combat trials, software maneuvered a modified F-16 against another jet. Safety pilots could take back control. These were exercises.</p>
-        <a href="https://www.darpa.mil/Timeline/index.html">DARPA · 2023–24</a>
+          <b>21 flights</b>in a US trial that put AI in control of a fighter jet.</summary>
+        <p>During the program, AI flew the X-62A against a human pilot in mock combat. Safety pilots could take over. The 21 flights include the wider test program.</p>
+        <a href="https://www.edwards.af.mil/News/Display/Article/3744695/usaf-test-pilot-school-and-darpa-announce-breakthrough-in-aerospace-machine-lea/">US Air Force · Apr 2024</a>
       </details>
       <details>
         <summary><svg viewBox="0 0 32 32"><path d="M1 16Q16-5 31 16 16 37 1 16Z"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="2"/></svg><h3>Surveillance</h3>
           <b>3M+</b>faces passed London’s live recognition cameras in 2025.</summary>
-        <p>The London Assembly cited 12 false alerts and no false arrests. The count can include the same person walking past cameras more than once.</p>
+        <p>The London Assembly reported 12 false alerts and zero false arrests in 2025. A person passing a camera twice can count twice.</p>
         <a href="https://www.london.gov.uk/motions/live-facial-recognition">London Assembly · 2026</a>
       </details>
       <details>
         <summary><svg viewBox="0 0 32 32"><path d="M2 28 16 4l14 24ZM7 20h18m-14-7h10M16 20v8"/></svg><h3>Power concentration</h3>
           <b>90%+</b>of 2025’s notable frontier AI models came from industry.</summary>
-        <p>Companies built most of the leading models tracked by Stanford. This counts models by developer type. It tells us little about who owns the computing power.</p>
+        <p>Stanford counts who built the models. The FTC looked at who pays for them. It found deals that required AI labs to spend a large share of their funding on cloud services from the same companies that invested in them.</p>
         <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford HAI · 2026</a>
+        <a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-issues-staff-report-ai-partnerships-investments-study">FTC · Jan 2025</a>
       </details>
     </div>
   </section>
@@ -111,14 +112,43 @@
     <section id="signals" class="block">
       <h2><svg viewBox="0 0 32 32"><circle cx="16" cy="15" r="3"/><path d="M10 8q-7 7 0 14M22 8q7 7 0 14M6 4q-11 11 0 22M26 4q11 11 0 22M16 18v12"/></svg>Latest signals</h2>
       <article><small>10 Dec 2026 · Anthropic</small>
-        <h3><a href="https://www.anthropic.com/news/risk-report-updates">Anthropic sees more risk as its models get stronger</a></h3>
-        <p>Its catastrophic misalignment rating stayed low. Greater capabilities made the lab less certain about what its tests could rule out.</p></article>
-      <article><small>02 Dec 2026 · UK AI Security Institute</small>
-        <h3><a href="https://www.aisi.gov.uk/research/evidence-trends-in-ai-monitorability">Can a second AI catch the first one breaking the rules?</a></h3>
-        <p>UK researchers report that several traits they rely on to spot unwanted actions are weakening in newer models.</p></article>
+        <h3><a href="https://www.anthropic.com/news/risk-report-updates">When AI helps build its successor, who stays in control?</a></h3>
+        <p>Anthropic used to rate the risk of catastrophe from automated AI research as “low.” It now says “uncertain.” Some of its models have already developed improvements the lab put into use.</p>
+        <details class="trail">
+          <summary>Model releases, access &amp; “uncensored” AI</summary>
+          <ul>
+            <li><small>17 Nov 2026 · Release</small><a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">OpenAI releases GPT-6.2 Astra and Sol.</a> It cut Astra’s input and output token prices by 20% compared with GPT-6 Astra.</li>
+            <li><small>09 Nov 2026 · Release</small><a href="https://www.anthropic.com/news/models">Anthropic introduces Claude Fable 5.2 and Mythos 5.2</a> for technical work including coding and science.</li>
+            <li><small>04 Sep 2026 · Preprint</small><a href="https://arxiv.org/abs/2609.05241">Researchers counted 3,471 “uncensored” models</a> with weakened safeguards between Jan 2024 and Mar 2026. Three distributors accounted for 52% of the 8,164 compressed copies they tracked.</li>
+            <li><small>05 Aug 2025 · Open weights</small><a href="https://openai.com/index/introducing-gpt-oss/">OpenAI releases gpt-oss.</a> Open weights let people run a model themselves. The term says nothing about which requests it refuses.</li>
+            <li><small>Community discussion · Reddit</small><a href="https://www.reddit.com/r/LocalLLaMA/comments/1v258lo/openai_released_gptoss_350_days_ago_will_we_ever/">Will OpenAI release another open-weight model?</a> Users debate what happens when a lab controls future access.</li>
+          </ul>
+        </details>
+      </article>
       <article><small>20 Nov 2026 · METR</small>
-        <h3><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">AI is catching up with the people who build it</a></h3>
-        <p>Models often matched or beat skilled humans on selected coding and optimization tasks. Specialists still led some challenges.</p></article>
+        <h3><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">How fast is AI catching up on longer tasks?</a></h3>
+        <p>In METR’s tests, the length of tasks AI could complete half the time roughly doubled every 3.6 months. METR measured length by how long the work would take a person.</p>
+        <details class="trail">
+          <summary>Scientific progress &amp; human oversight</summary>
+          <ul>
+            <li><small>02 Dec 2026 · UK AI Security Institute</small><a href="https://www.aisi.gov.uk/research/evidence-trends-in-ai-monitorability">Can a second AI catch the first breaking the rules?</a> Researchers found several signals used to spot unwanted actions are getting weaker.</li>
+            <li><small>24 Sep 2026 · EMBL-EBI</small><a href="https://www.ebi.ac.uk/about/news/technology-and-innovation/alphafold-database-adds-viral-protein-complexes-to-support-pandemic-preparedness/">AlphaFold’s public database passed 260 million predictions.</a> Researchers can look up a protein’s predicted shape before committing time to lab work. Experiments still matter.</li>
+            <li><small>Jan 2025 · US Federal Trade Commission</small><a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-issues-staff-report-ai-partnerships-investments-study">Who owns the infrastructure?</a> The FTC examined ties between three cloud providers (Alphabet, Amazon and Microsoft) and two AI labs (Anthropic and OpenAI).</li>
+          </ul>
+        </details>
+      </article>
+      <article><small>17 Nov 2026 · CVE Program</small>
+        <h3><a href="https://www.cve.org/Media/News/item/blog/2026/11/17/CVE-Program-Report-for-Q3">Why did published vulnerability reports jump 78.6%?</a></h3>
+        <p>The CVE Program published 36,962 records in Q3 2026, up from 20,696 in Q2. It credits AI-assisted discovery and reporting. These figures can include old bugs found today.</p>
+        <details class="trail">
+          <summary>How attackers and defenders use AI</summary>
+          <ul>
+            <li><small>06 Mar 2026 · Mozilla</small><a href="https://blog.mozilla.org/en/firefox/hardening-firefox-anthropic-red-team/">AI helped uncover 14 high-severity Firefox bugs.</a> Mozilla verified the findings, issued 22 CVE records in total and shipped fixes. More reports can mean safer software.</li>
+            <li><small>13 Nov 2025 · Anthropic</small><a href="https://www.anthropic.com/news/disrupting-AI-espionage">An espionage campaign targeted about 30 organizations.</a> Anthropic says human operators picked targets and delegated parts of the attacks to Claude Code. It confirmed a small number of intrusions.</li>
+            <li><small>What the figures measure</small>A CVE is a public record of a vulnerability. It tells us neither when the bug appeared nor how often attackers exploited it. The 78.6% rise cannot tell us how many bugs AI wrote.</li>
+          </ul>
+        </details>
+      </article>
     </section>
   </div>
 </main>
@@ -127,13 +157,13 @@
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h2 id="about">Behind the clock</h2>
   <p>Imagine the day people can no longer stop an AI system from acting against their wishes. How soon could that day come? It may never happen.</p>
-  <p>We chose three fictional deadlines to make that question concrete. Worst case assumes 2028, moderate assumes 2030, and optimistic assumes 2040. None is a scientific forecast.</p>
+  <p>We chose three dates to explore that question. Worst case assumes 2028, moderate assumes 2030, and optimistic assumes 2040. The dates are illustrative. No one can reliably predict when or whether we’ll lose control.</p>
   <p>The clock subtracts your device time from midnight UTC on January 1 of the selected year. At zero, the scenario ends. The findings below are independent of the timer.</p>
 </dialog>
 <dialog id="poster" aria-labelledby="share-title">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h2 id="share-title">Share the clock</h2>
-  <img id="preview" hidden alt="Your fictional AI countdown poster">
+  <img id="preview" hidden alt="Your AI scenario countdown poster">
   <p role="status" id="message"></p>
   <div class="actions"><a class="red" id="save" hidden>Save poster</a><button id="native" hidden>Share</button><button id="copy">Copy link</button></div>
   <input type="text" id="link" aria-label="Scenario link" readonly hidden>

@@ -16,7 +16,7 @@ function tick() {
     if (value !== node.textContent) node.textContent = value;
   });
   $('sweep').style.transform = reduced.matches ? 'none' : 'rotate(' + Math.floor(Math.min(target, now)/1000)%60*6 + 'deg)';
-  $('status').textContent = now >= target ? 'Scenario ended' : pausedAt ? 'Fiction · paused' : 'Fictional scenario';
+  $('status').textContent = now >= target ? 'Scenario ended' : pausedAt ? 'Scenario paused' : 'Scenario clock';
 }
 function selectScenario(choice, update) {
   choice.checked = true;
@@ -86,13 +86,13 @@ async function makePoster() {
     ctx.fillText(text,540,y,964);
   }
   line('THE HUMAN PROTOCOL',87,52);
-  line('AI DOOMSDAY CLOCK    /    FICTIONAL SCENARIO',1165,36,true,'monospace');
+  line('AI DOOMSDAY CLOCK    /    WHAT-IF SCENARIO',1165,36,true,'monospace');
   line('WHAT IF WE LOSE CONTROL',1305,114);
   line('OF AI BY '+year+'?',1420,114);
   line(time[0]+' DAYS  '+time.slice(1).join(':'),1595,150,true);
   line('Simulation captured '+date.toISOString().slice(0,10)+' UTC',1660,32,false,'monospace');
-  line('Anthropic reports rising risk as models improve.',1752,38,false,'Arial');
-  line('Its misalignment risk rating stayed low.  /  10 DEC 2026',1802,30,false,'Arial');
+  line('What happens when AI builds its successor?',1752,38,false,'Arial');
+  line('Automated AI research risk · Low to uncertain · Anthropic, 10 Dec 2026',1802,30,false,'Arial');
   line(location.host+location.pathname,1880,29,true,'monospace');
   const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
   if (!blob) throw Error('Export unavailable');
@@ -105,7 +105,7 @@ async function makePoster() {
   $('message').textContent = '';
   if (navigator.share) {
     const file = new File([blob],name,{type:blob.type});
-    const payload = navigator.canShare?.({files:[file]}) ? {files:[file]} : {title:'AI Doomsday Clock',text:'A fictional AI countdown',url:scenarioLink()};
+    const payload = navigator.canShare?.({files:[file]}) ? {files:[file]} : {title:'AI Doomsday Clock',text:'What if we lose control of AI by '+year+'?',url:scenarioLink()};
     $('native').hidden = false;
     $('native').onclick = async () => {
       try { await navigator.share(payload); }

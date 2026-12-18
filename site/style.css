@@ -173,3 +173,12 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.trail,.trail:hover,.trail[open]{border:0;background:none}
+.trail summary{min-height:44px;padding:12px 0 10px 25px;color:#ff7165;font-size:15px;font-weight:bold}
+.trail summary:after{left:0;right:auto;top:11px;color:inherit}
+.trail ul{margin:6px 0 0 6px;list-style:none;padding:0}
+.trail li{padding:0 0 19px 22px;line-height:1.5}
+.trail li:last-child{padding-bottom:0}
+.trail small{display:block;margin-bottom:4px;line-height:21px}
+.trail a{display:inline;margin:0;color:var(--fg);font-size:inherit}
+.trail a:hover,.trail summary:hover{color:white;text-decoration-color:var(--red)}
