@@ -21,6 +21,14 @@ jobs:
             test -s "site/$file"
           done
           grep -q 'noindex' site/index.html
+      - name: Version the script and stylesheet for this release
+        run: |
+          for file in clock.js style.css; do
+            versioned="${GITHUB_SHA:0:12}-$file"
+            cp "site/$file" "site/$versioned"
+            sed -i "s|\"$file\"|\"$versioned\"|g" site/index.html
+            grep -Fq "\"$versioned\"" site/index.html
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
