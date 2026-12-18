@@ -55,3 +55,8 @@ The site directory is self-contained. Serve it as static files. Indexing stays d
 - Added three patrol drones over the monolith and a moving robot portrait inside The Unseen CEO. The poster captures the drone layer. The robot reacts to pointer movement locally. No camera or network access is involved.
 - Three.js math drives the perspective and articulated parts. Canvas draws the panels. To regenerate the checked-in site/robots.js, run npm ci and npm run build from graphics. Pages serves the local bundle with a versioned filename.
 - Reviewed both canvases in desktop and 320px and 390px Chromium layouts. The Pages checks include tests for offscreen rendering, Pause, reduced motion and tab visibility.
+
+## 18 December 2026 · Restore the original headline
+
+- Restored “AI Doomsday Clock” and “How much time do we have left?” across the homepage and sharing surfaces. The countdown still labels the projected software benchmark. Its calculation is unchanged.
+- Verified the two-line title at 320px, 390px, 770px and desktop widths and inspected the PNG poster. All four automated tests passed.

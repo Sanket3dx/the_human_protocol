@@ -100,13 +100,13 @@ async function makePoster() {
     ctx.fillText(text,540,y,964);
   }
   line('THE HUMAN PROTOCOL',87,52);
-  line('AI PROGRESS CLOCK    /    PROJECTION',1165,36,true,'monospace');
-  line('ONE AI AGENT.',1305,114);
-  line('FIVE WEEKS OF WORK.',1420,114);
+  line('AI DOOMSDAY CLOCK',1165,42,true,'monospace');
+  line('HOW MUCH TIME',1305,114);
+  line('DO WE HAVE LEFT?',1420,114);
   line(time[0]+' DAYS  '+time.slice(1).join(':'),1595,150,true);
-  line('Snapshot '+date.toISOString().slice(0,10)+' UTC',1660,32,false,'monospace');
-  line('50% success on 200-hour tasks · '+month,1752,38,false,'Arial');
-  line(date >= target ? 'Projection passed · Awaiting benchmark results' : 'If the trend holds · METR benchmark, Nov 2026',1802,33,false,'Arial');
+  line('Projected benchmark · '+month,1660,36,false,'monospace');
+  line('50% success on 200-hour software tasks',1730,42,false,'Arial');
+  line(date >= target ? 'Projection passed · Awaiting benchmark results' : 'METR trend · Snapshot '+date.toISOString().slice(0,10)+' UTC',1802,33,false,'Arial');
   line(location.host+location.pathname,1880,29,true,'monospace');
   const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
   if (!blob) throw Error('Export unavailable');
@@ -114,13 +114,13 @@ async function makePoster() {
   if (posterUrl) URL.revokeObjectURL(posterUrl);
   posterUrl = URL.createObjectURL(blob);
   $('preview').src = $('save').href = posterUrl;
-  $('preview').alt = 'AI progress clock. Projected 200-hour milestone in '+month+'. '+image.alt;
+  $('preview').alt = 'AI Doomsday Clock. How much time do we have left? Projected 200-hour software benchmark in '+month+'. '+image.alt;
   $('save').download = name;
   $('preview').hidden = $('save').hidden = false;
   $('message').textContent = '';
   if (navigator.share) {
     const file = new File([blob],name,{type:blob.type});
-    const payload = navigator.canShare?.({files:[file]}) ? {files:[file]} : {title:'AI Progress Clock',text:'One AI agent. Five weeks of work. How close are we?',url:clockLink};
+    const payload = navigator.canShare?.({files:[file]}) ? {files:[file]} : {title:'AI Doomsday Clock',text:'How much time do we have left? Track the projected 200-hour software benchmark.',url:clockLink};
     $('native').hidden = false;
     $('native').onclick = async () => {
       try { await navigator.share(payload); }

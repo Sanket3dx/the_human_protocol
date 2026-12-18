@@ -47,9 +47,9 @@ html:not(.ready) #machine{display:none}
 .label{color:var(--red);gap:14px;margin-bottom:22px;letter-spacing:2.6px;font-size:15px}
 .label i{width:29px;height:16px;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px);transform:skewX(-24deg);margin-left:3px}
 h1,h2,.counter b,.counter span,.grid b{font-family:Display,Impact,sans-serif;font-weight:400;line-height:.93;text-transform:uppercase}
-h1{font-size:min(6.85vw,103px);letter-spacing:-.012em}
-.premise{max-width:min(92%,49ch);font-size:clamp(17px,1.35vw,21px);color:#c9c5c2;margin:18px 0 24px}
-.premise strong{color:white}
+h1{font-size:min(7.7vw,116px);letter-spacing:-.012em}
+.premise{max-width:92%;font-size:clamp(17px,1.55vw,23px);color:#c9c5c2;margin:18px 0 24px}
+.premise strong{display:block;color:white}
 .counter{display:flex;align-items:flex-start;color:#b6b2b0;letter-spacing:1.6px;font-size:12px;text-align:center;gap:clamp(11px,1.3vw,21px);margin-left:-1px}
 .counter b,.counter span{display:block;color:var(--red);font-size:clamp(74px,7vw,105px);letter-spacing:.01em;margin-bottom:5px}
 .counter b{min-width:.84em;font-variant-numeric:tabular-nums}
@@ -66,6 +66,7 @@ input:checked+span{color:#ff665a;border-color:#89332e;background:#331311}
 .note a{border-right:1px solid #433a38;padding-right:14px;text-decoration:underline;text-underline-offset:3px}
 .estimate{font:13px/1.45 var(--mono);color:#bdb9b8;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
 .estimate strong{color:var(--fg);white-space:nowrap}
+.estimate span{display:block;font:15px/1.4 Arial,sans-serif;text-transform:none;letter-spacing:0;margin:3px 0 13px;color:#d2ceca}
 #expired{color:#ff776c;margin-top:12px}
 .pace{max-width:min(92%,490px);display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #3b2928;margin-top:20px;padding:12px 0 3px;text-align:left}
 .pace small{display:block;font-size:11px;letter-spacing:.6px;line-height:1.3}
@@ -136,7 +137,7 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
   .share span{display:none}
   nav{gap:15px}
   nav a{font-size:13px}
-  h1{font-size:6.7vw}
+  h1{font-size:8vw}
   .hero{min-height:540px}
   .counter b{font-size:7.8vw}
   .counter span{font-size:5.2vw}
@@ -160,9 +161,10 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
   .copy{width:100%;text-align:center}
   .label{justify-content:center;font-size:13px;margin-bottom:14px}
   .label i{height:14px}
-  h1{font-size:min(12.6vw,84px)}
+  h1{font-size:min(14.5vw,84px)}
   .premise{margin:12px auto 16px;font-size:clamp(14px,4.2vw,18px);max-width:41ch}
   .estimate{font-size:clamp(11px,3vw,13px);letter-spacing:.6px}
+  .estimate span{font-size:clamp(13px,3.6vw,15px);margin-bottom:10px}
   .pace{max-width:400px;margin:16px auto 0;padding-top:9px}
   .pace small{font-size:10px}
   .pace b{font-size:26px}
