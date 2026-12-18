@@ -1,0 +1,54 @@
+# Changelog
+
+## 2026-12-13
+
+- Initialized project guidance and persistent agent workspace.
+- Added first Astro landing shell, Go health API, PostgreSQL Compose service, environment example, Makefile, and OpenAPI starter.
+- Generated Go dependency lock data; verified Go tests/build; disabled Gin's unsafe default trusted-proxy configuration.
+- Added the first evidence/content migration and sqlc configuration for the editorial vertical slice.
+- Started PostgreSQL locally, applied the initial migration, and verified 8 public tables.
+- Refactored API foundation into config, database, HTTP utility, and intelligence packages; kept `cmd/server/main.go` as composition only.
+- Completed HP-005 with handler tests, generated sqlc query code, live PostgreSQL readiness, and endpoint smoke verification.
+- Added the responsive Command Center UI shell with honest empty-state metrics, transmissions, field-intelligence cards, and community readiness messaging; Astro check/build pass.
+- Extracted homepage into reusable Astro components and centralized homepage data under `apps/web/src/data/home.ts`.
+- Adjusted the Command Center toward the supplied dashboard reference: dense panels, right-side observatory rail, transmission list, profession search, and non-fabricated empty states.
+- Added original generated hero artwork at `apps/web/public/images/command-center-hero.png` and integrated it into the Command Center hero.
+- Added the initial `/manifesto` page with human autonomy, evidence, peaceful civic action, uncertainty, economic dignity, and independence principles.
+- Expanded the Manifesto with an explicit wealth-concentration risk principle covering AI, robotics, reduced dependence on human labor, and the resulting financial and political gap.
+- Started HP-007: added anomaly schema migration, generated sqlc queries, public API list/detail routes, and the `/anomalies` public empty state.
+- Started HP-006: added development-only transactional draft creation, evidence review transition, publish guard, and public anomaly API contract entries.
+- Added SEO-first `BaseLayout`, canonical/social/structured metadata, `robots.txt`, and `sitemap.xml` for public routes.
+- Added dedicated original artwork for Manifesto and Anomaly Archives pages and integrated each image into page content and social metadata.
+- Refined the Command Center homepage hierarchy with top-bar status context, intentional metric empty states, and a Power & Wealth concentration panel.
+- Added responsive behavior for desktop, tablet, and mobile homepage layouts, including small-screen hero, navigation, metrics, transmission, search, and panel adjustments.
+- Restored normal vertical scrolling on desktop while retaining horizontal-overflow protection.
+- Added sticky branded top header with logo, live status, join action, and responsive network search route.
+- Replaced the space-heavy homepage sidebar with a sticky full-width navigation bar containing all six primary destinations, responsive horizontal overflow, search, and live status.
+- Promoted the sticky navigation into the shared SEO layout so it appears consistently across every public page.
+- Documented `BaseLayout` as the required shared shell for future public pages.
+- Corrected global layout: header now stays fixed while content scrolls, and public pages use full-width shells with responsive side padding.
+- Removed duplicate page-level headers so the shared navigation is the only global header.
+- Added the first user-facing content route at `/transmissions`, with dedicated artwork, evidence-aware transmission cards, SEO metadata, active navigation state, and sitemap inclusion.
+- Added `/occupations` for the Obsolescence Index with profession search, task-versus-displacement framing, review-gated empty states, dedicated artwork, SEO metadata, and sitemap inclusion.
+- Added read-only `/underground` community landing page with privacy, identity, moderation, peaceful participation guidance, opening-soon state, dedicated artwork, SEO metadata, and sitemap inclusion.
+- Added the `/anomalies/[slug]` detail template, generated only from published API records and structured around evidence, context, alternative explanations, and limitations.
+- Connected the Astro frontend to the Go API through a shared client; dashboard metrics and anomaly list/detail pages now consume published backend data with honest fallbacks.
+- Documented `PUBLIC_API_BASE=http://localhost:8080` for local frontend-to-API integration.
+- Added a single Windows development launcher via `pnpm dev` / `scripts/dev.ps1` for PostgreSQL, migrations, API, and web.
+- Fixed the launcher for Windows by running Go from `backend` and invoking pnpm through Corepack.
+- Made the launcher registry-independent by starting Astro directly from the installed local CLI; `npm run dev` is now the documented entry point.
+- Corrected the launcher working directory and added port reuse to prevent duplicate API bind errors and Astro root 404s.
+- Added `scripts/seed-development.ps1` for a clearly labeled synthetic anomaly fixture that exercises the editorial API workflow locally.
+- Added joined source/evidence data to published anomaly responses and rendered the evidence trail on anomaly detail pages.
+- Connected the dashboard metric to a browser-side `/api/v1/dashboard` request with graceful fallback and development CORS.
+- Expanded the dashboard API and homepage integration to populate all four metric cards plus latest-content fields from live database counts.
+- Connected the homepage transmission list and latest-anomaly rail to published API data with honest empty states.
+- Started the platform identity foundation with users, roles, sessions, and audit-event tables plus automatic migration support.
+- Added the first secure authentication foundation: bcrypt passwords, revocable opaque sessions, `HttpOnly` cookies, and register/login/me/logout API routes.
+- Connected authentication to the UI with a responsive `/login` page, sign-in/register forms, session state, logout, and credentialed API requests.
+- Connected the Underground page to session state with authenticated/unauthenticated access messaging and safe login routing.
+- Built the first Underground community MVP with thread/reply/report APIs, authenticated writes, public reading, empty states, and connected responsive UI.
+- Redirected authenticated users from the login page directly into The Underground.
+- Added authenticated Profile UI with account details, roles, display-name editing, password changes, logout, and header session-state distinction.
+- Added reusable labeled left and right desktop sponsorship rails to `BaseLayout`; rails are sticky, hidden below desktop width, and contain no fabricated live advertising or tracking. Verified with Astro check (0 errors/warnings/hints) and static build (9 routes generated) on 2026-12-18.
+- Added a responsive centered bottom sponsorship banner to `BaseLayout` for otherwise unused page space; it is labeled, non-tracking, and collapses to a mobile-safe stacked slot. Re-ran Astro check/build successfully on 2026-12-18.

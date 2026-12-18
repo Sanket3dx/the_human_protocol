@@ -1,0 +1,23 @@
+---
+import HeroSection from './HeroSection.astro';
+import MetricsStrip from './MetricsStrip.astro';
+import SectionHeading from './SectionHeading.astro';
+import FeatureCard from './FeatureCard.astro';
+import CommunityPanel from './CommunityPanel.astro';
+import SiteFooter from './SiteFooter.astro';
+import TransmissionList from './TransmissionList.astro';
+import ProfessionSearch from './ProfessionSearch.astro';
+import RightRail from './RightRail.astro';
+import ConcentrationPanel from './ConcentrationPanel.astro';
+import { getDashboard, listPublishedContent } from '../data/api';
+const dashboard = await getDashboard();
+const publishedBriefings = (await listPublishedContent()).filter((item) => item.content_type === 'intelligence');
+---
+<div class="app-shell">
+  <main>
+    <HeroSection />
+    <MetricsStrip dashboard={dashboard} />
+    <div class="dashboard-columns"><div class="dashboard-main"><TransmissionList items={publishedBriefings} /><section class="section compact-section"><SectionHeading eyebrow="FIELD INTELLIGENCE" title="Know the system." note="Evidence over alarm." /><div class="grid"><FeatureCard id="anomaly-archives" eyebrow="ANOMALY ARCHIVES" icon="⌁" title="Investigate unexpected machine behavior." text="Documented cases with context, conditions, evidence type, limitations, and original sources." action="Enter the archives" /><FeatureCard id="obsolescence-index" eyebrow="OBSOLESCENCE INDEX" icon="⌖" title="Understand what is changing at work." text="Occupation pages distinguish task exposure, employment change, and verified displacement." action="Explore occupations" /></div></section><ProfessionSearch /><ConcentrationPanel /><CommunityPanel /></div><RightRail dashboard={dashboard} /></div>
+    <SiteFooter />
+  </main>
+</div>

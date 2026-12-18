@@ -1,0 +1,11 @@
+{
+  "name": "human-protocol",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev.ps1",
+    "dev:web": "pnpm --dir apps/web dev",
+    "build:web": "pnpm --dir apps/web build",
+    "check:web": "pnpm --dir apps/web check"
+  }
+}

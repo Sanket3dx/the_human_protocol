@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const apiBase = import.meta.env.PUBLIC_API_BASE ?? 'http://localhost:8080';
+---
+<BaseLayout title="Join the Network — The Human Protocol" description="Sign in or create a Human Protocol account to participate in the moderated network." image="/images/command-center-hero.png" noindex>
+  <main class="auth-page">
+    <section class="auth-visual"><div><p class="eyebrow">THE LAST HUMAN NETWORK</p><h1>Participation<br /><em>with context.</em></h1><p>Public evidence stays open. An account is only needed when you want to participate, submit, or help moderate the network.</p></div></section>
+    <section class="auth-panel">
+      <div class="auth-tabs"><button class="tab active" type="button" data-mode="login">SIGN IN</button><button class="tab" type="button" data-mode="register">CREATE ACCOUNT</button></div>
+      <p class="eyebrow" data-form-eyebrow>SIGN IN</p><h2 data-form-title>Return to the network.</h2>
+      <form data-auth-form="login"><label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="email" required /><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required /><button type="submit">SIGN IN →</button></form>
+      <form data-auth-form="register" hidden><label for="register-name">Display name</label><input id="register-name" name="display_name" autocomplete="name" /><label for="register-email">Email</label><input id="register-email" name="email" type="email" autocomplete="email" required /><label for="register-password">Password</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" required /><small>Use at least 12 characters.</small><button type="submit">CREATE ACCOUNT →</button></form>
+      <p class="auth-status" aria-live="polite" data-auth-status>Public pages remain available without an account.</p>
+      <div class="account-state" data-account hidden><p class="eyebrow">CURRENT SESSION</p><h2 data-account-name></h2><p data-account-email></p><button type="button" data-logout>LOG OUT</button></div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script define:vars={{ apiBase }}>
+  const runtimeApiBase = window.location.hostname === '127.0.0.1' ? apiBase.replace('localhost', '127.0.0.1') : apiBase;
+  const tabs = document.querySelectorAll('[data-mode]');
+  const forms = document.querySelectorAll('[data-auth-form]');
+  const eyebrow = document.querySelector('[data-form-eyebrow]');
+  const title = document.querySelector('[data-form-title]');
+  const status = document.querySelector('[data-auth-status]');
+  const account = document.querySelector('[data-account]');
+  const accountName = document.querySelector('[data-account-name]');
+  const accountEmail = document.querySelector('[data-account-email]');
+  const setStatus = (message, error = false) => { if (status) { status.textContent = message; status.classList.toggle('error', error); } };
+  const setMode = (mode) => {
+    tabs.forEach((tab) => tab.classList.toggle('active', tab.dataset.mode === mode));
+    forms.forEach((form) => { form.hidden = form.dataset.authForm !== mode; });
+    if (eyebrow) eyebrow.textContent = mode === 'login' ? 'SIGN IN' : 'CREATE ACCOUNT';
+    if (title) title.textContent = mode === 'login' ? 'Return to the network.' : 'Join with intention.';
+  };
+  tabs.forEach((tab) => tab.addEventListener('click', () => setMode(tab.dataset.mode)));
+  const redirectToUnderground = () => { window.location.assign('/underground'); };
+  const showAccount = (user) => { if (account) account.hidden = false; if (accountName) accountName.textContent = user.display_name || 'Network member'; if (accountEmail) accountEmail.textContent = user.email; forms.forEach((form) => { form.hidden = true; }); tabs.forEach((tab) => { tab.hidden = true; }); setStatus('Signed in. Redirecting to The Underground…'); window.setTimeout(redirectToUnderground, 350); };
+  document.querySelectorAll('[data-auth-form]').forEach((form) => form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const mode = form.dataset.authForm;
+    const data = Object.fromEntries(new FormData(form).entries());
+    setStatus('Connecting to the network…');
+    try {
+      const response = await fetch(`${runtimeApiBase}/api/v1/auth/${mode}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error?.message || 'Authentication failed.');
+      showAccount(payload);
+    } catch (error) { setStatus(error.message || 'Authentication failed.', true); }
+  }));
+  document.querySelector('[data-logout]')?.addEventListener('click', async () => { await fetch(`${runtimeApiBase}/api/v1/auth/logout`, { method: 'POST', credentials: 'include' }); window.location.reload(); });
+  fetch(`${runtimeApiBase}/api/v1/auth/me`, { credentials: 'include' }).then((response) => response.ok ? response.json() : null).then((user) => { if (user) showAccount(user); });
+</script>
+
+<style>
+  :global(*){box-sizing:border-box}:global(body){margin:0;background:#08090b;color:#e6edf3;font-family:Inter,ui-sans-serif,system-ui,sans-serif}:global(body):before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.035;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px)}
+  .auth-page{display:grid;grid-template-columns:1.15fr .85fr;min-height:calc(100vh - 72px)}.auth-visual{position:relative;display:flex;align-items:end;min-height:620px;padding:clamp(2rem,7vw,7rem);overflow:hidden;background:linear-gradient(90deg,rgba(8,9,11,.15),#08090b),url('/images/command-center-hero.png') center/cover}.auth-visual:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#08090b 0%,transparent 55%)}.auth-visual>div{position:relative;z-index:1;max-width:650px}.eyebrow{margin:0 0 .9rem;color:#39ff88;font:600 .67rem ui-monospace,monospace;letter-spacing:.16em}.auth-visual h1{margin:0;color:#e63946;font-size:clamp(3.5rem,7vw,7rem);line-height:.88;letter-spacing:-.08em}.auth-visual h1 em{color:#e6edf3;font-style:normal}.auth-visual p:last-child{max-width:600px;color:#aab4be;font-size:1.05rem;line-height:1.6}.auth-panel{align-self:center;width:min(480px,calc(100% - 4rem));margin:2rem auto;padding:2rem;border:1px solid #242830;background:#111317}.auth-tabs{display:flex;gap:1.5rem;margin-bottom:3rem;border-bottom:1px solid #242830}.tab{padding:0 0 .8rem;border:0;border-bottom:2px solid transparent;background:none;color:#8b949e;font:.62rem ui-monospace,monospace;letter-spacing:.1em}.tab.active{border-color:#e63946;color:#e6edf3}.auth-panel h2{margin:.2rem 0 1.8rem;font-size:2rem;letter-spacing:-.05em}.auth-panel form{display:grid;gap:.55rem}.auth-panel form[hidden]{display:none}.auth-panel label{margin-top:.8rem;color:#8b949e;font:.62rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.auth-panel input{padding:.85rem;border:1px solid #3b424a;background:#08090b;color:#e6edf3;font:inherit;outline:0}.auth-panel input:focus{border-color:#39ff88}.auth-panel form button,.account-state button{margin-top:1.2rem;padding:.85rem;border:1px solid #e63946;background:#e63946;color:#08090b;font:700 .65rem ui-monospace,monospace;letter-spacing:.08em}.auth-panel small,.auth-status,.account-state>p:not(.eyebrow){color:#8b949e;line-height:1.5}.auth-status{margin:1.5rem 0 0;font-size:.78rem}.auth-status.error{color:#ff6b74}.account-state{border-top:1px solid #242830;margin-top:1.5rem;padding-top:1.5rem}.account-state h2{margin:.2rem 0;font-size:1.3rem}.account-state button{background:transparent;color:#e63946}
+  @media(max-width:800px){.auth-page{display:block;min-height:0}.auth-visual{min-height:380px;padding:3rem 1rem 2rem}.auth-visual h1{font-size:clamp(3rem,15vw,5rem)}.auth-panel{width:calc(100% - 2rem);margin:1rem auto 3rem}.auth-tabs{margin-bottom:2rem}}
+</style>

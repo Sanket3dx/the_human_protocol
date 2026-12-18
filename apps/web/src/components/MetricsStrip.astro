@@ -1,0 +1,28 @@
+---
+import { metrics } from '../data/home';
+import type { DashboardResponse } from '../data/api';
+interface Props { dashboard?: DashboardResponse | null; }
+const { dashboard } = Astro.props;
+const metricKeys = ['published_briefings', 'documented_anomalies', 'occupations_mapped', 'verified_sources'];
+const displayMetrics = metrics.map((metric, index) => dashboard ? { ...metric, value: String(dashboard[metricKeys[index] as keyof DashboardResponse] ?? '—'), note: 'Live API count' } : metric);
+const apiBase = import.meta.env.PUBLIC_API_BASE ?? 'http://localhost:8080';
+---
+<section class="metrics" aria-label="Network metrics">{displayMetrics.map((metric, index) => <div><strong data-dashboard-key={metricKeys[index]}>{metric.value}</strong><span>{metric.label}</span><small data-dashboard-note={metricKeys[index]}>{metric.note}</small></div>)}</section>
+<script define:vars={{ apiBase }}>
+  const keys = ['published_briefings', 'documented_anomalies', 'occupations_mapped', 'verified_sources'];
+  if (document.querySelector('[data-dashboard-key]')) {
+    fetch(`${apiBase}/api/v1/dashboard`, { headers: { Accept: 'application/json' } })
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error('dashboard unavailable')))
+      .then((dashboard) => {
+        keys.forEach((key) => {
+          const value = document.querySelector(`[data-dashboard-key="${key}"]`);
+          const note = document.querySelector(`[data-dashboard-note="${key}"]`);
+          if (value) value.textContent = String(dashboard[key] ?? '—');
+          if (note) note.textContent = 'Live API count';
+        });
+      })
+      .catch(() => {
+        document.querySelectorAll('[data-dashboard-note]').forEach((note) => { note.textContent = 'API unavailable; showing last rendered value'; });
+      });
+  }
+</script>

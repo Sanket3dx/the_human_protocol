@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { listPublishedAnomalies, getPublishedAnomaly, type AnomalyDetail } from '../../data/api';
+
+export async function getStaticPaths() {
+  const summaries = await listPublishedAnomalies();
+  const paths = await Promise.all(summaries.map(async ({ slug }) => {
+    const anomaly = await getPublishedAnomaly(slug);
+    return anomaly ? { params: { slug }, props: { anomaly } } : null;
+  }));
+  return paths.filter((path): path is { params: { slug: string }; props: { anomaly: AnomalyDetail } } => path !== null);
+}
+
+const { anomaly } = Astro.props as { anomaly: AnomalyDetail };
+const publishedDate = anomaly.published_at ? new Date(anomaly.published_at).toLocaleDateString('en', { dateStyle: 'long' }) : 'Publication date unavailable';
+---
+<BaseLayout title={`${anomaly.title} — Anomaly Archives`} description={anomaly.summary} image="/images/anomaly-archives-hero.png" type="article">
+  <main class="case-page">
+    <header class="case-header"><a href="/anomalies">← Anomaly Archives</a><span>CASE {String(anomaly.case_no).padStart(4, '0')} / PUBLISHED</span></header>
+    <section class="case-hero"><p class="eyebrow">{anomaly.category} / VERIFIED ARCHIVE RECORD</p><h1>{anomaly.title}</h1><p class="summary">{anomaly.summary}</p><div class="case-meta"><span>Published {publishedDate}</span><span>Source and evidence review recorded</span></div></section>
+    <div class="case-layout">
+      <article class="case-body">
+        <section><p class="eyebrow">OBSERVED BEHAVIOR</p><h2>What was reported</h2><p>{anomaly.observed_behavior}</p></section>
+        <section><p class="eyebrow">CONTEXT</p><h2>Conditions and setting</h2><p>{anomaly.context}</p></section>
+        <section><p class="eyebrow">CASE RECORD</p><pre>{anomaly.body_markdown}</pre></section>
+        <section class="evidence-section"><p class="eyebrow">SOURCES &amp; EVIDENCE</p><h2>What supports this record</h2>{anomaly.evidence.length > 0 ? anomaly.evidence.map((evidence) => <article class="evidence-card"><div class="evidence-heading"><span class="evidence-relationship">{evidence.relationship}</span><span class="evidence-state">{evidence.review_state}</span></div><h3>{evidence.source_title}</h3><p class="evidence-publisher">{evidence.publisher} · {evidence.evidence_type}</p><p>{evidence.independent_summary}</p>{evidence.limitations && <p class="evidence-limitations"><strong>Limitations:</strong> {evidence.limitations}</p>}<a href={evidence.canonical_url} rel="noreferrer" target="_blank">Open source ↗</a></article>) : <p>No source records are attached to this published case.</p>}</section>
+      </article>
+      <aside class="case-rail"><section><p class="eyebrow">ENVIRONMENT</p><p>{anomaly.environment || 'Not specified in the published record.'}</p></section><section><p class="eyebrow">ALTERNATIVE EXPLANATIONS</p><p>{anomaly.alternative_explanations || 'No alternatives were recorded in the published record.'}</p></section><section class="limits"><p class="eyebrow">LIMITATIONS</p><p>This record describes a documented case. It does not establish intent, general capability, or future behavior beyond the evidence cited by the review.</p></section></aside>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  :global(*){box-sizing:border-box}:global(body){margin:0;background:#08090b;color:#e6edf3;font-family:Inter,ui-sans-serif,system-ui,sans-serif}:global(body):before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.035;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px)}
+  .case-page{width:100%;padding:0 clamp(1rem,4vw,4rem) 5rem}.case-header{display:flex;justify-content:space-between;gap:1rem;padding:2rem 0;border-bottom:1px solid #242830;color:#8b949e;font:.62rem ui-monospace,monospace;letter-spacing:.1em}.case-header a{color:#e63946;text-decoration:none}.case-hero{padding:6rem 0 4rem;border-bottom:1px solid #242830}.eyebrow{margin:0 0 .9rem;color:#39ff88;font:600 .67rem ui-monospace,monospace;letter-spacing:.16em}.case-hero h1{max-width:1000px;margin:0;color:#e63946;font-size:clamp(3rem,7vw,6.5rem);line-height:.92;letter-spacing:-.07em}.summary{max-width:800px;margin:1.5rem 0 0;color:#c6d0da;font-size:1.2rem;line-height:1.55}.case-meta{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2rem;color:#8b949e;font:.62rem ui-monospace,monospace;letter-spacing:.08em}.case-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:5rem;padding-top:4rem}.case-body section{padding-bottom:3rem}.case-body h2{margin:.3rem 0 .8rem;font-size:1.8rem}.case-body p,.case-rail p:not(.eyebrow){max-width:800px;color:#aab4be;line-height:1.75}.case-body pre{white-space:pre-wrap;font:inherit;color:#aab4be;line-height:1.75}.case-rail{display:grid;align-content:start;gap:1rem}.case-rail section{padding:1.3rem;border:1px solid #242830;background:#111317}.case-rail .eyebrow{margin-bottom:.7rem}.case-rail p:not(.eyebrow){margin:0;line-height:1.6}.case-rail .limits{border-color:#7a5012}.case-rail .limits .eyebrow{color:#ffb020}.evidence-card{margin-top:1rem;padding:1.3rem;border:1px solid #242830;background:#111317}.evidence-heading{display:flex;justify-content:space-between;gap:1rem}.evidence-relationship,.evidence-state,.evidence-publisher{font:.6rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.evidence-relationship{color:#e63946}.evidence-state{color:#39ff88}.evidence-card h3{margin:.8rem 0 .35rem;font-size:1.1rem}.evidence-card p{margin:.5rem 0}.evidence-card .evidence-publisher{color:#8b949e}.evidence-card .evidence-limitations{color:#ffb020}.evidence-card a{display:inline-block;margin-top:.5rem;color:#e63946;font:.62rem ui-monospace,monospace;letter-spacing:.08em;text-decoration:none}
+  @media(max-width:750px){.case-header{padding:1.2rem 0;font-size:.52rem}.case-hero{padding:4rem 0 3rem}.case-hero h1{font-size:clamp(2.7rem,13vw,5rem)}.summary{font-size:1rem}.case-meta{display:grid;gap:.6rem}.case-layout{display:block;padding-top:2.5rem}.case-rail{margin-top:1rem}}
+</style>

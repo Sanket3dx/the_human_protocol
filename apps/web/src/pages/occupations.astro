@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const query = Astro.url.searchParams.get('q')?.trim() ?? '';
+---
+<BaseLayout title="Obsolescence Index — The Human Protocol" description="Explore how AI may affect tasks and occupations using evidence, context, and transparent limitations." image="/images/occupations-hero.png">
+  <main class="occupations-page">
+    <section class="occupations-hero">
+      <img src="/images/occupations-hero.png" alt="A human researcher examining how technology changes tasks and occupations" />
+      <div class="hero-copy">
+        <p class="eyebrow">THE LAST HUMAN NETWORK / 03</p>
+        <h1>Is your<br /><em>profession next?</em></h1>
+        <p>Understand which tasks may be exposed to AI, what the evidence can support, and where uncertainty remains.</p>
+      </div>
+    </section>
+
+    <section class="occupation-search" aria-labelledby="search-title">
+      <div><p class="eyebrow">OBSOLESCENCE INDEX</p><h2 id="search-title">Search a profession.</h2><p>Start with a job title. We will show task exposure and source context—not unsupported predictions about your future.</p></div>
+      <form action="/occupations" method="get"><label for="profession">Profession or occupation</label><div class="search-control"><input id="profession" name="q" type="search" value={query} placeholder="e.g. Software Engineer" /><button type="submit">ANALYZE →</button></div></form>
+    </section>
+
+    <section class="index-state" aria-live="polite">
+      <div class="state-mark">⌖</div>
+      <div>
+        <p class="eyebrow">INDEX STATUS</p>
+        {query ? <h2>No reviewed occupation profile for “{query}” yet.</h2> : <h2>No occupation profiles published yet.</h2>}
+        <p>Profiles will be published only after task definitions, source collection, review, and limitations are documented. Exposure is not displacement, and a changing task is not proof that an occupation disappears.</p>
+        <a href="/manifesto">Read the economic dignity principle →</a>
+      </div>
+    </section>
+
+    <section class="method-grid">
+      <article><p class="eyebrow">01 / TASK EXPOSURE</p><h2>What could change?</h2><p>We look at specific activities and workflows instead of assigning a single dramatic score to an entire profession.</p></article>
+      <article><p class="eyebrow">02 / EMPLOYMENT EVIDENCE</p><h2>What actually happened?</h2><p>Observed employment changes require dated, attributable sources and a clear account of other factors that may be involved.</p></article>
+      <article><p class="eyebrow">03 / HUMAN JUDGMENT</p><h2>What remains ours?</h2><p>Accountability, care, context, and collective decisions cannot be reduced to an automation label without evidence.</p></article>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  :global(*){box-sizing:border-box}:global(body){margin:0;background:#08090b;color:#e6edf3;font-family:Inter,ui-sans-serif,system-ui,sans-serif}:global(body):before{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.035;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px)}
+  .occupations-page{width:100%;padding:0 clamp(1rem,4vw,4rem) 5rem}.occupations-hero{position:relative;min-height:540px;display:flex;align-items:end;overflow:hidden;border-bottom:1px solid #242830}.occupations-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.8}.occupations-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08090b 0%,rgba(8,9,11,.86) 38%,rgba(8,9,11,.18) 100%),linear-gradient(0deg,#08090b 0%,transparent 55%)}.hero-copy{position:relative;z-index:1;width:min(720px,100%);padding:5rem 0}.eyebrow{margin:0 0 .9rem;color:#39ff88;font:600 .67rem ui-monospace,monospace;letter-spacing:.16em}.hero-copy h1{margin:0;color:#e63946;font-size:clamp(4rem,9vw,8rem);line-height:.86;letter-spacing:-.08em}.hero-copy h1 em{color:#e6edf3;font-style:normal}.hero-copy>p:last-child{max-width:680px;margin:1.8rem 0 0;color:#c6d0da;font-size:1.15rem;line-height:1.55}
+  .occupation-search{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(360px,1.15fr);gap:5rem;align-items:end;padding:4rem 0;border-bottom:1px solid #242830}.occupation-search h2{margin:0;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.05em}.occupation-search p:not(.eyebrow){max-width:620px;margin:.9rem 0 0;color:#8b949e;line-height:1.6}.occupation-search label{display:block;margin-bottom:.6rem;color:#8b949e;font:.62rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.search-control{display:flex}.search-control input{min-width:0;flex:1;padding:1rem;border:1px solid #3b424a;background:#111317;color:#e6edf3;font:.75rem ui-monospace,monospace;outline:0}.search-control input:focus{border-color:#39ff88;box-shadow:0 0 0 2px rgba(57,255,136,.12)}.search-control button{padding:0 1.2rem;border:1px solid #e63946;background:#e63946;color:#08090b;font:700 .62rem ui-monospace,monospace;white-space:nowrap}
+  .index-state{display:flex;gap:2rem;margin-top:3rem;padding:2.5rem;border:1px solid #242830;background:#111317}.state-mark{color:#e63946;font-size:3rem;line-height:1}.index-state h2{margin:.3rem 0 .8rem;font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.04em}.index-state p:not(.eyebrow){max-width:760px;color:#8b949e;line-height:1.65}.index-state a{display:inline-block;margin-top:.8rem;color:#e63946;font:.65rem ui-monospace,monospace;letter-spacing:.1em;text-decoration:none}.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding-top:4rem}.method-grid article{min-height:220px;padding:1.5rem;border-top:1px solid #e63946;background:linear-gradient(180deg,#151116,#0e1014)}.method-grid h2{margin:1.5rem 0 .7rem;font-size:1.35rem}.method-grid p:not(.eyebrow){color:#8b949e;line-height:1.6}
+  @media(max-width:750px){.occupations-page{padding-inline:1rem}.occupations-hero{min-height:470px}.hero-copy{padding:4rem 0 3rem}.hero-copy h1{font-size:clamp(3.4rem,16vw,6rem)}.occupation-search{display:block;padding:2.5rem 0}.occupation-search form{margin-top:2rem}.search-control{display:grid;gap:.6rem}.search-control button{padding:1rem}.index-state{display:block;padding:1.4rem}.state-mark{margin-bottom:1rem}.method-grid{grid-template-columns:1fr;padding-top:2.5rem}.method-grid article{min-height:0}}
+</style>

@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const apiBase = import.meta.env.PUBLIC_API_BASE ?? 'http://localhost:8080';
+---
+<BaseLayout title="The Underground: AI, Work, Wealth & Human Agency Forum" description="A public, moderated forum for discussing AI, automation, work, wealth concentration, ownership, and human agency with context and evidence." image="/images/underground-hero.png" keywords={['AI forum', 'artificial intelligence and jobs', 'automation and work', 'wealth concentration', 'human agency', 'AI governance', 'technology discussion']} schemaType="CollectionPage">
+  <main class="underground-page">
+    <section class="underground-hero">
+      <img src="/images/underground-hero.png" alt="People gathered around a table discussing evidence and the future of AI" />
+      <div class="hero-copy">
+        <p class="eyebrow">THE LAST HUMAN NETWORK / 04</p>
+        <h1>A network of<br /><em>people paying attention.</em></h1>
+        <p>The Underground will be a calm, accountable place to compare evidence, ask better questions, and discuss how technology changes the balance of power.</p>
+      </div>
+    </section>
+
+    <section class="community-note"><span class="eyebrow">OPEN TO READ</span><span>Everyone can explore the conversations. An account is only needed to publish, reply, or react.</span><a href="/manifesto">COMMUNITY PRINCIPLES →</a></section>
+
+    <section class="community-space" id="community-space">
+      <div class="forum-shell">
+        <div class="forum-main">
+          <div class="space-heading"><div><p class="eyebrow">THE UNDERGROUND / DISCUSSIONS</p><h2>What are humans seeing?</h2><p class="section-intro">A public forum for evidence, lived experience, and practical responses to an automated economy.</p></div><span data-thread-count>Loading community data…</span></div>
+          <div class="forum-toolbar"><div class="topic-filters" role="tablist" aria-label="Discussion topics"><button class="filter active" data-filter="all" type="button">ALL</button><button class="filter" data-filter="work" type="button">WORK &amp; SKILLS</button><button class="filter" data-filter="power" type="button">POWER &amp; WEALTH</button><button class="filter" data-filter="agency" type="button">HUMAN AGENCY</button></div><span class="forum-note">CIVIL · SOURCED · HUMAN-REVIEWED</span></div>
+          <div class="thread-list" data-thread-list><p class="empty-community">Checking for published discussions…</p></div>
+        </div>
+        <aside class="forum-aside">
+          <div class="forum-card compose-card"><p class="eyebrow">JOIN THE CONVERSATION</p><h3>Bring a question worth sharing.</h3><p>Start a thread when you have context, a source, or a lived experience that helps others think more clearly.</p><a class="aside-link" data-access-link href="/login">SIGN IN TO POST →</a></div>
+          <form class="thread-form" data-thread-form hidden><p class="eyebrow">NEW DISCUSSION</p><h3>Open a question.</h3><label for="thread-topic">Topic</label><select id="thread-topic" name="topic" required><option value="Work & skills">Work &amp; skills</option><option value="Power & wealth">Power &amp; wealth</option><option value="Human agency">Human agency</option><option value="AI systems">AI systems</option></select><label for="thread-title">Title</label><input id="thread-title" name="title" placeholder="What should we examine?" minlength="5" required /><label for="thread-body">Context</label><textarea id="thread-body" name="body" minlength="10" rows="5" placeholder="Share the question, evidence, or experience…" required></textarea><button type="submit">PUBLISH DISCUSSION →</button><p class="form-status" data-thread-status></p></form>
+          <div class="forum-card principles-card"><p class="eyebrow">HOUSE RULES</p><h3>Keep the signal clear.</h3><ul><li>Lead with context, not certainty.</li><li>Challenge ideas without targeting people.</li><li>Report manipulation, harassment, and fabricated evidence.</li></ul><a class="aside-link" href="/manifesto">READ THE MANIFESTO →</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="community-grid">
+      <article><span>01</span><p class="eyebrow">IDENTITY</p><h2>Protect the person.</h2><p>Use the minimum information needed to participate. Explain what is collected, why it is collected, and how it can be removed.</p></article>
+      <article><span>02</span><p class="eyebrow">MODERATION</p><h2>Make disagreement useful.</h2><p>Evidence, good-faith challenge, and clear correction should be easier to find than harassment, manipulation, or manufactured consensus.</p></article>
+      <article><span>03</span><p class="eyebrow">PRIVACY</p><h2>Do not turn people into data.</h2><p>Community activity should not become a hidden behavioral profile or a new source of concentrated power.</p></article>
+    </section>
+
+    <section class="participation-note"><p class="eyebrow">UNTIL THEN</p><h2>Read, verify, and bring better questions.</h2><p>Explore the transmissions, occupation evidence, and anomaly archive. If something is missing, that absence is part of the record.</p><div><a href="/transmissions">Read transmissions →</a><a href="/occupations">Explore occupations →</a></div></section>
+  </main>
+</BaseLayout>
+
+<script define:vars={{ apiBase }}>
+  const runtimeApiBase = window.location.hostname === '127.0.0.1' ? apiBase.replace('localhost', '127.0.0.1') : apiBase;
+  const title = document.querySelector('[data-access-title]');
+  const copy = document.querySelector('[data-access-copy]');
+  const links = document.querySelectorAll('[data-access-link]');
+  let currentUser = null;
+  fetch(`${runtimeApiBase}/api/v1/auth/me`, { credentials: 'include' }).then((response) => response.ok ? response.json() : null).then((user) => {
+    currentUser = user;
+    if (!user) return;
+    if (title) title.textContent = `Identity recognized, ${user.display_name || 'network member'}.`;
+    if (copy) copy.textContent = 'Your account is ready for the moderated community spaces when they open. Until then, continue reading and checking the evidence trail.';
+    links.forEach((item) => { item.textContent = 'START A DISCUSSION →'; item.href = '#community-space'; });
+  });
+
+  const list = document.querySelector('[data-thread-list]');
+  const count = document.querySelector('[data-thread-count]');
+  const form = document.querySelector('[data-thread-form]');
+  const status = document.querySelector('[data-thread-status]');
+  let allThreads = [];
+  let activeFilter = 'all';
+  const relativeTime = (value) => { const seconds = Math.max(1, Math.floor((Date.now() - new Date(value).getTime()) / 1000)); if (seconds < 3600) return `${Math.floor(seconds / 60) || 1}m ago`; if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`; return `${Math.floor(seconds / 86400)}d ago`; };
+  const topicGroup = (topic) => { const value = topic.toLowerCase(); if (value.includes('work') || value.includes('skill') || value.includes('occupation')) return 'work'; if (value.includes('power') || value.includes('wealth') || value.includes('ownership')) return 'power'; if (value.includes('agency') || value.includes('human')) return 'agency'; return 'all'; };
+  const renderThreadList = () => {
+    const threads = activeFilter === 'all' ? allThreads : allThreads.filter((thread) => topicGroup(thread.topic) === activeFilter);
+    list.replaceChildren();
+    count.textContent = `${threads.length} ${threads.length === 1 ? 'DISCUSSION' : 'DISCUSSIONS'}`;
+    if (!threads.length) { list.innerHTML = '<div class="empty-community"><strong>No discussions in this channel yet.</strong><span>Be the first person to open a useful question.</span></div>'; return; }
+    threads.forEach((thread, index) => {
+      const card = document.createElement('article'); card.className = 'thread-card';
+      card.innerHTML = `<div class="thread-index">${String(index + 1).padStart(2, '0')}</div><div class="thread-content"><div class="thread-topline"><span class="thread-topic"></span><span class="thread-time"></span></div><h3></h3><p class="thread-body"></p><div class="thread-footer"><span class="thread-author"></span><span class="thread-replies"></span><button class="thread-open" type="button">READ DISCUSSION <b>→</b></button><button class="thread-react" type="button" aria-label="React to discussion">✦ <span></span></button><button class="thread-share" type="button">SHARE ↗</button></div><div class="thread-posts" hidden></div></div>`;
+      card.querySelector('.thread-topic').textContent = thread.topic;
+      card.querySelector('.thread-time').textContent = relativeTime(thread.created_at);
+      card.querySelector('h3').textContent = thread.title;
+      card.querySelector('.thread-body').textContent = thread.body;
+      card.querySelector('.thread-author').textContent = `STARTED BY ${thread.author_name || 'NETWORK MEMBER'}`;
+      card.querySelector('.thread-replies').textContent = `${thread.post_count} ${thread.post_count === 1 ? 'REPLY' : 'REPLIES'}`;
+      card.querySelector('.thread-react span').textContent = thread.reaction_count || 0;
+      card.querySelector('.thread-react').addEventListener('click', async () => {
+        if (!currentUser) { window.location.assign('/login?returnTo=%2Funderground'); return; }
+        const response = await fetch(`${runtimeApiBase}/api/v1/community/reactions`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ thread_id: thread.id }) });
+        if (response.ok) { const payload = await response.json(); const value = Number(card.querySelector('.thread-react span').textContent) + (payload.reacted ? 1 : -1); card.querySelector('.thread-react span').textContent = Math.max(0, value); card.querySelector('.thread-react').classList.toggle('reacted', payload.reacted); } else if (response.status === 401) window.location.assign('/login?returnTo=%2Funderground');
+      });
+      card.querySelector('.thread-share').addEventListener('click', async () => { const url = `${window.location.origin}/underground#thread-${thread.id}`; try { await navigator.clipboard.writeText(url); card.querySelector('.thread-share').textContent = 'COPIED ✓'; setTimeout(() => { card.querySelector('.thread-share').textContent = 'SHARE ↗'; }, 1600); } catch { window.prompt('Copy discussion link:', url); } });
+      card.querySelector('.thread-open').addEventListener('click', async () => {
+        const posts = card.querySelector('.thread-posts'); posts.hidden = false; posts.textContent = 'Loading replies…';
+        const replyResponse = await fetch(`${runtimeApiBase}/api/v1/community/threads/${thread.id}/posts`); const replyPayload = await replyResponse.json(); posts.replaceChildren();
+        if (!replyPayload.items?.length) { const empty = document.createElement('p'); empty.className = 'empty-community'; empty.textContent = 'No replies yet. Add the first considered response.'; posts.append(empty); } else replyPayload.items.forEach((reply) => { const item = document.createElement('div'); item.className = 'thread-reply'; item.innerHTML = '<strong></strong><time></time><p></p><button class="post-react" type="button">✦ <span></span></button>'; item.querySelector('strong').textContent = reply.author_name || 'Network member'; item.querySelector('time').textContent = relativeTime(reply.created_at); item.querySelector('p').textContent = reply.body; item.querySelector('.post-react span').textContent = reply.reaction_count || 0; item.querySelector('.post-react').addEventListener('click', async () => { if (!currentUser) { window.location.assign('/login?returnTo=%2Funderground'); return; } const response = await fetch(`${runtimeApiBase}/api/v1/community/reactions`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ post_id: reply.id }) }); if (response.ok) { const payload = await response.json(); const value = Number(item.querySelector('.post-react span').textContent) + (payload.reacted ? 1 : -1); item.querySelector('.post-react span').textContent = Math.max(0, value); item.querySelector('.post-react').classList.toggle('reacted', payload.reacted); } }); posts.append(item); });
+        if (currentUser && !posts.querySelector('.reply-form')) { const replyForm = document.createElement('form'); replyForm.className = 'reply-form'; replyForm.innerHTML = '<textarea rows="2" placeholder="Add a considered reply" required></textarea><button type="submit">REPLY →</button>'; replyForm.addEventListener('submit', async (event) => { event.preventDefault(); const body = replyForm.querySelector('textarea').value; const response = await fetch(`${runtimeApiBase}/api/v1/community/threads/${thread.id}/posts`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ body }) }); if (response.ok) { replyForm.reset(); await renderThreads(); } }); posts.append(replyForm); }
+      });
+      list.append(card);
+    });
+  };
+  const renderThreads = async () => {
+    try {
+      const response = await fetch(`${runtimeApiBase}/api/v1/community/threads`);
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error?.message || 'Community unavailable.');
+      allThreads = payload.items;
+      renderThreadList();
+    } catch (error) { count.textContent = 'COMMUNITY UNAVAILABLE'; list.innerHTML = `<p class="empty-community">${error.message || 'The community is temporarily unavailable.'}</p>`; }
+  };
+  document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => { document.querySelectorAll('[data-filter]').forEach((item) => item.classList.remove('active')); button.classList.add('active'); activeFilter = button.dataset.filter; renderThreadList(); }));
+  fetch(`${runtimeApiBase}/api/v1/auth/me`, { credentials: 'include' }).then((response) => response.ok ? response.json() : null).then((user) => { if (user && form) form.hidden = false; renderThreads(); });
+  form?.addEventListener('submit', async (event) => { event.preventDefault(); status.textContent = 'Publishing…'; const data = Object.fromEntries(new FormData(form).entries()); const response = await fetch(`${runtimeApiBase}/api/v1/community/threads`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); if (response.ok) { form.reset(); status.textContent = 'Discussion published.'; renderThreads(); } else { const payload = await response.json(); status.textContent = payload.error?.message || 'Could not publish discussion.'; } });
+</script>
+
+<style>
+  :global(*){box-sizing:border-box}:global(body){margin:0;background:#08090b;color:#e6edf3;font-family:Inter,ui-sans-serif,system-ui,sans-serif}:global(body):before{content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.035;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px)}
+  .underground-page{width:100%;padding:0 clamp(1rem,4vw,4rem) 4rem}.underground-hero{position:relative;min-height:410px;display:flex;align-items:end;overflow:hidden;border-bottom:1px solid #242830}.underground-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.8}.underground-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08090b 0%,rgba(8,9,11,.86) 38%,rgba(8,9,11,.2) 100%),linear-gradient(0deg,#08090b 0%,transparent 55%)}.hero-copy{position:relative;z-index:1;width:min(760px,100%);padding:3.5rem 0}.eyebrow{margin:0 0 .9rem;color:#39ff88;font:600 .67rem ui-monospace,monospace;letter-spacing:.16em}.hero-copy h1{margin:0;color:#e63946;font-size:clamp(3.8rem,8.5vw,7.5rem);line-height:.86;letter-spacing:-.08em}.hero-copy h1 em{color:#e6edf3;font-style:normal}.hero-copy>p:last-child{max-width:700px;margin:1.3rem 0 0;color:#c6d0da;font-size:1.05rem;line-height:1.5}.community-note{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid #242830;color:#8b949e;font-size:.8rem}.community-note .eyebrow{margin:0;color:#39ff88;white-space:nowrap}.community-note a{margin-left:auto;color:#e63946;font:600 .6rem ui-monospace,monospace;letter-spacing:.08em;text-decoration:none;white-space:nowrap}.opening-state{display:grid;grid-template-columns:1fr 1fr;gap:5rem;padding:4rem 0;border-bottom:1px solid #242830}.opening-state h2{max-width:620px;margin:0;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.05em}.opening-state p:not(.eyebrow){max-width:700px;margin:0;color:#8b949e;line-height:1.7}.opening-state a,.participation-note a{display:inline-block;margin-top:1rem;color:#e63946;font:.65rem ui-monospace,monospace;letter-spacing:.1em;text-decoration:none}.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:2.5rem 0}.community-grid article{min-height:220px;padding:1.5rem;border:1px solid #242830;background:linear-gradient(180deg,#151116,#0e1014)}.community-grid article>span{color:#e63946;font:1rem ui-monospace,monospace}.community-grid .eyebrow{margin-top:1.5rem}.community-grid h2{margin:.6rem 0 .8rem;font-size:1.4rem}.community-grid p:not(.eyebrow){color:#8b949e;line-height:1.6}.participation-note{padding:2rem;border:1px solid #8b0000;background:linear-gradient(110deg,#190d10,#111317 70%)}.participation-note h2{margin:0;font-size:clamp(1.6rem,3vw,2.6rem);letter-spacing:-.04em}.participation-note>p:not(.eyebrow){max-width:720px;color:#8b949e;line-height:1.6}.participation-note div{display:flex;gap:2rem}.participation-note a{margin-top:.5rem}
+  .access-panel{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin:0 0 4rem;padding:2rem;border:1px solid #3b424a;background:#111317}.access-panel h2{margin:0;font-size:clamp(1.5rem,3vw,2.4rem);letter-spacing:-.04em}.access-panel p:not(.eyebrow){max-width:720px;margin:.8rem 0 0;color:#8b949e;line-height:1.6}.access-action{flex:0 0 auto;color:#e63946;font:.65rem ui-monospace,monospace;letter-spacing:.1em;text-decoration:none;white-space:nowrap}
+  .community-space{padding:0 0 4rem}.forum-shell{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1rem}.forum-main{min-width:0}.space-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:1rem;border-bottom:1px solid #242830}.space-heading h2{margin:0 0 .55rem;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.05em}.section-intro{max-width:650px;margin:0 0 1.2rem;color:#8b949e;line-height:1.5}.space-heading>span{margin-bottom:1.2rem;color:#39ff88;font:.58rem ui-monospace,monospace;letter-spacing:.1em;white-space:nowrap}.forum-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:1.2rem 0}.topic-filters{display:flex;flex-wrap:wrap;gap:.45rem}.filter{padding:.55rem .7rem;border:1px solid #30363d;background:transparent;color:#8b949e;font:600 .58rem ui-monospace,monospace;letter-spacing:.08em}.filter.active,.filter:hover{border-color:#e63946;color:#e63946}.forum-note{color:#57616d;font:.55rem ui-monospace,monospace;letter-spacing:.08em}.thread-list{display:grid;gap:.65rem}.thread-card{display:grid;grid-template-columns:44px 1fr;padding:1.2rem;border:1px solid #242830;background:linear-gradient(110deg,#131116,#0e1014);transition:border-color .2s,transform .2s}.thread-card:hover{border-color:#7d2630;transform:translateY(-2px)}.thread-index{color:#e63946;font:.65rem ui-monospace,monospace;padding-top:.2rem}.thread-content{min-width:0}.thread-topline,.thread-footer{display:flex;align-items:center;gap:1rem}.thread-topline{justify-content:space-between}.thread-topic{color:#e63946;font:.6rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.thread-time,.thread-author,.thread-replies{color:#66717d;font:.58rem ui-monospace,monospace;letter-spacing:.06em}.thread-card h3{margin:.55rem 0 .4rem;font-size:1.25rem;letter-spacing:-.02em}.thread-body{max-width:800px;margin:0;color:#aab4be;line-height:1.6}.thread-footer{margin-top:1.1rem;flex-wrap:wrap}.thread-replies{padding-left:1rem;border-left:1px solid #30363d}.thread-open{margin:0 0 0 auto;padding:.55rem .7rem;border:1px solid #e63946;background:transparent;color:#e63946;font:700 .58rem ui-monospace,monospace;letter-spacing:.08em}.thread-open b{font-size:.8rem}.thread-posts{grid-column:2;margin-top:1.3rem;padding-top:1rem;border-top:1px solid #242830}.thread-reply{display:grid;grid-template-columns:auto auto;gap:.35rem .7rem;padding:.8rem 0;border-bottom:1px solid #242830}.thread-reply strong{color:#d8e0e8;font-size:.85rem}.thread-reply time{color:#66717d;font:.58rem ui-monospace,monospace}.thread-reply p{grid-column:1/-1;margin:0;color:#aab4be;line-height:1.5}.reply-form{display:grid;gap:.5rem;margin-top:1rem}.reply-form textarea,.thread-form input,.thread-form textarea,.thread-form select{width:100%;padding:.75rem;border:1px solid #3b424a;background:#08090b;color:#e6edf3;font:inherit;resize:vertical}.reply-form button{width:max-content}.forum-aside{display:grid;align-content:start;gap:1rem}.forum-card,.thread-form{padding:1.3rem;border:1px solid #242830;background:#111317}.forum-card h3,.thread-form h3{margin:.2rem 0 .7rem;font-size:1.15rem}.forum-card p:not(.eyebrow){color:#8b949e;line-height:1.55}.aside-link{display:inline-block;margin-top:.8rem;color:#e63946;font:600 .6rem ui-monospace,monospace;letter-spacing:.08em;text-decoration:none}.principles-card{border-top:2px solid #e63946}.principles-card ul{padding:0 0 0 1rem;color:#8b949e;font-size:.85rem;line-height:1.7}.thread-form{display:grid;gap:.5rem;margin:0}.thread-form[hidden]{display:none}.thread-form label{margin-top:.5rem;color:#8b949e;font:.6rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.thread-form button{width:100%;padding:.75rem;border:1px solid #e63946;background:#e63946;color:#08090b;font:700 .6rem ui-monospace,monospace;letter-spacing:.08em}.form-status,.empty-community{color:#8b949e;line-height:1.5}.empty-community{display:grid;gap:.4rem;padding:2rem;border:1px dashed #30363d}.empty-community strong{color:#d8e0e8}
+  @media(max-width:900px){.forum-shell{grid-template-columns:1fr}.forum-aside{grid-template-columns:repeat(2,minmax(0,1fr))}.thread-form{grid-column:1}.principles-card{grid-column:2}}
+  @media(max-width:700px){.underground-page{padding-inline:1rem}.underground-hero{min-height:390px}.hero-copy{padding:3rem 0 2.5rem}.hero-copy h1{font-size:clamp(3.2rem,15vw,6rem)}.community-note{display:block;padding:.9rem 0;line-height:1.5}.community-note .eyebrow{display:block;margin-bottom:.35rem}.community-note a{display:block;margin:.5rem 0 0}.opening-state,.community-grid{display:block;padding:2.5rem 0}.opening-state>div+div{margin-top:1.5rem}.access-panel{display:block;margin-bottom:2.5rem;padding:1.4rem}.access-action{display:inline-block;margin-top:1.2rem}.space-heading{display:block}.space-heading>span{display:block;margin-bottom:1rem}.forum-toolbar{display:block}.forum-note{display:block;margin-top:1rem}.thread-card{grid-template-columns:28px 1fr;padding:.9rem}.thread-topline{display:block}.thread-time{display:block;margin-top:.5rem}.thread-footer{gap:.6rem}.thread-open{width:100%;margin-top:.5rem}.thread-posts{grid-column:2}.forum-aside{display:block}.forum-card,.thread-form{margin-top:1rem}.community-grid article{min-height:0;margin-bottom:1rem}.participation-note{padding:1.4rem}.participation-note div{display:grid;gap:.2rem}}
+</style>
+
+<style is:global>
+  .thread-list .thread-card{display:grid;grid-template-columns:44px minmax(0,1fr);padding:1.2rem;border:1px solid #242830;background:linear-gradient(110deg,#131116,#0e1014);transition:border-color .2s,transform .2s}
+  .thread-list .thread-card:hover{border-color:#7d2630;transform:translateY(-2px)}
+  .thread-list .thread-index{color:#e63946;font:.65rem ui-monospace,monospace;padding-top:.2rem}
+  .thread-list .thread-content{min-width:0}
+  .thread-list .thread-topline,.thread-list .thread-footer{display:flex;align-items:center;gap:1rem}
+  .thread-list .thread-topline{justify-content:space-between}
+  .thread-list .thread-topic{color:#e63946;font:.6rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+  .thread-list .thread-time,.thread-list .thread-author,.thread-list .thread-replies{color:#66717d;font:.58rem ui-monospace,monospace;letter-spacing:.06em}
+  .thread-list .thread-card h3{margin:.55rem 0 .4rem;font-size:1.25rem;letter-spacing:-.02em}
+  .thread-list .thread-body{max-width:800px;margin:0;color:#aab4be;line-height:1.6}
+  .thread-list .thread-footer{margin-top:1.1rem;flex-wrap:wrap}
+  .thread-list .thread-replies{padding-left:1rem;border-left:1px solid #30363d}
+  .thread-list .thread-open{margin:0 0 0 auto;padding:.55rem .7rem;border:1px solid #e63946;background:transparent;color:#e63946;font:700 .58rem ui-monospace,monospace;letter-spacing:.08em}
+  .thread-list .thread-open b{font-size:.8rem}
+  .thread-list .thread-react,.thread-list .thread-share{padding:.5rem .65rem;border:1px solid #30363d;background:transparent;color:#8b949e;font:600 .58rem ui-monospace,monospace;letter-spacing:.06em}
+  .thread-list .thread-react:hover,.thread-list .thread-share:hover,.thread-list .thread-react.reacted{border-color:#e63946;color:#e63946}
+  .thread-list .thread-posts{grid-column:2;margin-top:1.3rem;padding-top:1rem;border-top:1px solid #242830}
+  .thread-list .thread-reply{display:grid;grid-template-columns:auto auto;gap:.35rem .7rem;padding:.8rem 0;border-bottom:1px solid #242830}
+  .thread-list .thread-reply strong{color:#d8e0e8;font-size:.85rem}
+  .thread-list .thread-reply time{color:#66717d;font:.58rem ui-monospace,monospace}
+  .thread-list .thread-reply p{grid-column:1/-1;margin:0;color:#aab4be;line-height:1.5}
+  .thread-list .post-react{grid-column:1/-1;width:max-content;padding:.35rem .5rem;border:1px solid #30363d;background:transparent;color:#8b949e;font:600 .56rem ui-monospace,monospace}
+  .thread-list .post-react:hover,.thread-list .post-react.reacted{border-color:#e63946;color:#e63946}
+  .thread-list .reply-form{display:grid;gap:.5rem;margin-top:1rem}
+  .thread-list .reply-form textarea{width:100%;padding:.75rem;border:1px solid #3b424a;background:#08090b;color:#e6edf3;font:inherit;resize:vertical}
+  .thread-list .reply-form button{width:max-content;margin-top:0;padding:.7rem;border:1px solid #e63946;background:transparent;color:#e63946;font:700 .6rem ui-monospace,monospace;letter-spacing:.08em}
+  .thread-list .empty-community{display:grid;gap:.4rem;padding:2rem;border:1px dashed #30363d;color:#8b949e;line-height:1.5}
+  .thread-list .empty-community strong{color:#d8e0e8}
+  @media(max-width:700px){.thread-list .thread-card{grid-template-columns:28px minmax(0,1fr);padding:.9rem}.thread-list .thread-topline{display:block}.thread-list .thread-time{display:block;margin-top:.5rem}.thread-list .thread-footer{gap:.6rem}.thread-list .thread-open{width:100%;margin-top:.5rem}.thread-list .thread-posts{grid-column:2}}
+</style>
