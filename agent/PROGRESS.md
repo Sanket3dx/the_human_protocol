@@ -45,3 +45,7 @@ The site directory is self-contained. Serve it as static files. Indexing stays d
 - Superseded the illustrative dates and three artworks with one countdown and monolith. Old scenario links resolve to this clock. The timer and PNG poster use the same METR projection. Theories are independent of the calculation.
 - When METR publishes a comparable combined benchmark, update site/benchmark.js, the method, source dates, fallback text, poster and tests together. Figure 10 uses human task minutes at 50% success. The clock stops at the projected threshold until evidence is reviewed.
 - Verified the local Pages build, three benchmark tests, old links, method dialog, PNG download, expanded theories and layouts at 320px, 390px, 770px and desktop. Indexing remains disabled.
+
+## 18 December 2026 · Theories
+
+- Removed the four original entries. Only add theories supplied by the owner. The first asks whether a superintelligence could secretly run a leading AI company. It opens by default.
