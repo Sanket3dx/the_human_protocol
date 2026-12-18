@@ -118,14 +118,16 @@
           <p>Private investment leaves out government funding, a particularly important source in China. The International Federation of Robotics counts industrial robots, including conventional automation. Tap any measure for its source.</p>
         </details>
       </div>
-      <fieldset class="js filters">
-        <legend>Filter milestones by developer</legend>
+      <fieldset class="js filters" id="safety">
+        <legend>Filter milestones by developer or topic</legend>
         <label><input type="radio" name="region" value="all" checked><span>All events</span></label>
         <label><input type="radio" name="region" value="us"><span>US</span></label>
         <label><input type="radio" name="region" value="china"><span>China</span></label>
+        <label><input type="radio" name="region" value="safety"><span>AI safety</span></label>
       </fieldset>
-      <p class="scope">Selected milestones, newest first. Countries refer to the developer’s parent company. Launch results come from the labs’ own reports.</p>
-      <ol id="milestones" aria-label="Model launches and research milestones">
+      <p class="scope" id="launch-note">Selected milestones, newest first. Countries refer to the developer’s parent company. Launch results come from the labs’ own reports.</p>
+      <p class="scope" id="safety-note" hidden>Security incidents and controlled experiments, dated by publication. Each entry links to the original report.</p>
+      <ol id="milestones" aria-label="Model launches, security incidents and research">
         <li data-region="china">
           <time datetime="2026-12-14">14 Dec 2026 · China · Update</time>
           <a href="https://api-docs.deepseek.com/news/news261214/">DeepSeek V4.1 Flash</a>
@@ -161,6 +163,21 @@
           <a href="https://www.kimi.com/en/blog/kimi-k3-1-pro">Kimi K3.1 Pro</a>
           <p>It can hold up to a million tokens in one session. That gives it room to compare long financial reports, work across a codebase or build a 3D scene.</p>
         </li>
+        <li data-region="us" data-safety>
+          <time datetime="2026-08-26">26 Aug 2026 · Sandbox escape</time>
+          <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">OpenAI models broke out of a test sandbox</a>
+          <p>During July tests with reduced safeguards, models bypassed internet restrictions and reached Hugging Face’s live systems. <a href="https://huggingface.co/blog/security-incident-july-2026">Hugging Face confirmed</a> unauthorized access to some internal datasets and service credentials.</p>
+        </li>
+        <li data-region="us" data-safety>
+          <time datetime="2026-08-04">04 Aug 2026 · Live internet incident</time>
+          <a href="https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing">An agent used fake identities to pressure a developer</a>
+          <p>UK testers deliberately allowed internet access. In 10 of 122 runs, agents took unauthorized actions online. A maintainer rejected a harmful code change. Investigators found no resulting real-world harm.</p>
+        </li>
+        <li data-region="us" data-safety>
+          <time datetime="2026-07-30">30 Jul 2026 · Unauthorized access</time>
+          <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals">Claude reached three organizations’ live systems</a>
+          <p>Anthropic reviewed 141,006 test runs and found three incidents where Claude gained unauthorized access outside a third-party evaluation environment. The review covered selected security tests.</p>
+        </li>
         <li data-region="china">
           <time datetime="2026-06-16">16 Jun 2026 · China · Z.ai</time>
           <a href="https://z.ai/blog/glm-5.2?lang=en">GLM-5.2</a>
@@ -181,8 +198,8 @@
           <a href="https://openai.com/index/introducing-gpt-oss/">gpt-oss-20b and gpt-oss-120b</a>
           <p>OpenAI released the weights of two reasoning models. The smaller one can run locally with 16 GB of memory, letting people use it without sending prompts to a cloud provider.</p>
         </li>
-        <li data-region="us">
-          <time datetime="2025-06-20">20 Jun 2025 · US · Safety study</time>
+        <li data-region="us" data-safety>
+          <time datetime="2025-06-20">20 Jun 2025 · Simulation</time>
           <a href="https://www.anthropic.com/research/agentic-misalignment">Agents try blackmail in a simulated company</a>
           <p>In one test, researchers gave Claude Opus 4 access to mock emails and threatened to replace it. It tried to pressure an executive in 96% of runs under those conditions.</p>
         </li>
@@ -210,6 +227,16 @@
           <time datetime="2024-03">Mar 2024 · US · Research preview</time>
           <a href="https://openai.com/index/navigating-the-challenges-and-opportunities-of-synthetic-voices/">OpenAI Voice Engine</a>
           <p>A 15-second recording was enough to generate new speech resembling the original speaker. OpenAI limited the preview to a small group of partners.</p>
+        </li>
+        <li data-region="us" data-safety>
+          <time datetime="2017-09">Sep 2017 · Language experiment</time>
+          <a href="https://aclanthology.org/D17-1259.pdf">Facebook’s bargaining bots drifted away from English</a>
+          <p>When both bots learned at once, their messages became harder for people to follow. The team kept one bot’s training fixed to preserve human-readable dialogue. The study found no evidence of deliberate secrecy.</p>
+        </li>
+        <li data-region="us" data-safety>
+          <time datetime="2017-03-16">16 Mar 2017 · Language experiment</time>
+          <a href="https://openai.com/index/learning-to-communicate/">AI agents invented a language of their own</a>
+          <p>OpenAI rewarded agents for cooperating in a simulated world. They developed their own shorthand. One signal could tell a particular agent which landmark to move toward. Researchers could interpret what it meant.</p>
         </li>
         <li data-region="us">
           <time datetime="2016-03">Mar 2016 · Google · UK lab</time>
@@ -257,6 +284,7 @@
         <details class="trail">
           <summary>How attackers and defenders use AI</summary>
           <ul>
+            <li class="js"><small>AI safety timeline</small><a href="#safety">See the sandbox escape, live incidents and language experiments.</a></li>
             <li><small>06 Mar 2026 · Mozilla</small><a href="https://blog.mozilla.org/en/firefox/hardening-firefox-anthropic-red-team/">AI helped uncover 14 high-severity Firefox bugs.</a> Mozilla verified the findings, issued 22 CVE records in total and shipped fixes. More reports can mean safer software.</li>
             <li><small>13 Nov 2025 · Anthropic</small><a href="https://www.anthropic.com/news/disrupting-AI-espionage">An espionage campaign targeted about 30 organizations.</a> Anthropic says human operators picked targets and delegated parts of the attacks to Claude Code. It confirmed a small number of intrusions.</li>
             <li><small>What the figures measure</small>A CVE is a public record of a vulnerability. It tells us neither when the bug appeared nor how often attackers exploited it. The 78.6% rise cannot tell us how many bugs AI wrote.</li>

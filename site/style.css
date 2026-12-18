@@ -196,6 +196,9 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
 .race>p,.scope,#milestones p{margin-top:12px;font-size:15px;line-height:1.5;color:#c4c1be}
 .race .trail p{margin:8px 0 12px;padding-left:18px;border-left:1px solid #78302b}
 .filters{margin:17px 0 0;max-width:none;scroll-margin-top:115px}
+.filters label{min-width:0}
+.filters label:first-of-type,.filters label:last-of-type{flex:1.35}
+@media(max-width:360px){.filters label span{font-size:12px}}
 .scope{font-size:13px;color:var(--muted)}
 #milestones{margin-top:25px}
 #milestones li>a{font-size:18px;font-weight:bold}

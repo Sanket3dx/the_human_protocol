@@ -23,3 +23,8 @@ The site directory is self-contained. Serve it as static files. Indexing stays d
 - Extended Point of No Return with a sourced US–China comparison and 18 dated milestones. Region follows company affiliation, including Google’s UK-based DeepMind lab. The milestones are a selection. The table uses independent annual data and a March Arena snapshot.
 - node --check dist/clock.js passed. HTMLParser checks covered region counts, descending dates, section targets and unique IDs.
 - Browser checks covered the four-row default, both region filters, expanding and collapsing the list, and all 18 entries. Table and expanded list scroll widths matched client widths at 320px and 390px. The mobile screenshot capture timed out, so sizing was checked using browser layout measurements.
+
+## 18 December 2026 · Safety timeline
+
+- Added three incident reports and two studies of emergent communication. The #safety view includes all five and the existing blackmail simulation. Dates refer to the source publication. Experimental language findings are separate from the incidents.
+- node --check dist/clock.js passed. HTMLParser checks found 23 chronological milestones, 6 safety entries and 42 distinct external sources. Verified #safety in the local browser, including the shortcut from Signals, switching back to China and All events, and six visible entries without list overflow at 320px and 390px.

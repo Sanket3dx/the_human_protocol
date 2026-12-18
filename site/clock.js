@@ -53,6 +53,7 @@ function highlight() {
     if (document.querySelector(link.hash).getBoundingClientRect().top <= 130) best = link;
   }
   const anchor = links.find(link => link.hash === location.hash);
+  if (location.hash === '#safety' && best.hash === '#signals' && document.querySelector('#timeline').getBoundingClientRect().bottom > 130) best = links.find(link => link.hash === '#timeline');
   if (anchor && Math.abs(document.querySelector(anchor.hash).offsetTop - document.querySelector(best.hash).offsetTop)<5) best = anchor;
   links.forEach(a => a === best ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
 }
@@ -141,17 +142,32 @@ const moreEvents = $('more-events');
 const initialRows = 4;
 function renderEvents(expanded) {
   const region = regionFilters.find(field => field.checked).value;
+  const safety = region === 'safety';
+  $('safety-note').hidden = !safety;
+  $('launch-note').hidden = safety;
   let count = 0;
   for (const event of releases) {
-    const matches = region === 'all' || event.dataset.region === region;
+    const matches = safety ? event.hasAttribute('data-safety') : region === 'all' || event.dataset.region === region;
     if (matches) count++;
-    event.hidden = !matches || (!expanded && count > initialRows);
+    event.hidden = !matches || (!safety && !expanded && count > initialRows);
   }
-  moreEvents.hidden = count <= initialRows;
+  moreEvents.hidden = safety || count <= initialRows;
   moreEvents.setAttribute('aria-expanded', String(expanded));
   moreEvents.textContent = expanded ? 'Show fewer milestones' : 'Show '+(count-initialRows)+' earlier milestones';
 }
-regionFilters.forEach(field => field.onchange = () => renderEvents(false));
+regionFilters.forEach(field => field.onchange = () => {
+  if (field.value === 'safety') history.replaceState(null, '', '#safety');
+  else if (location.hash === '#safety') history.replaceState(null, '', '#timeline');
+  renderEvents(false);
+  highlight();
+});
+function openSafety() {
+  if (location.hash !== '#safety') return;
+  regionFilters.find(field => field.value === 'safety').checked = true;
+  renderEvents(false);
+  $('safety').scrollIntoView({block:'start',behavior:'instant'});
+}
+window.addEventListener('hashchange', openSafety);
 moreEvents.onclick = () => {
   const expand = moreEvents.getAttribute('aria-expanded') !== 'true';
   renderEvents(expand);
@@ -163,3 +179,4 @@ moreEvents.onclick = () => {
   }
 };
 renderEvents(false);
+openSafety();
