@@ -53,7 +53,7 @@ function highlight() {
     if (document.querySelector(link.hash).getBoundingClientRect().top <= 130) best = link;
   }
   const anchor = links.find(link => link.hash === location.hash);
-  if (location.hash === '#safety' && best.hash === '#signals' && document.querySelector('#timeline').getBoundingClientRect().bottom > 130) best = links.find(link => link.hash === '#timeline');
+  if (['#safety','#breakthroughs','#riemann'].includes(location.hash) && best.hash === '#signals' && document.querySelector('#timeline').getBoundingClientRect().bottom > 130) best = links.find(link => link.hash === '#timeline');
   if (anchor && Math.abs(document.querySelector(anchor.hash).offsetTop - document.querySelector(best.hash).offsetTop)<5) best = anchor;
   links.forEach(a => a === best ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
 }
@@ -140,34 +140,47 @@ const releases = [...$('milestones').children];
 const regionFilters = [...document.querySelectorAll('input[name=region]')];
 const moreEvents = $('more-events');
 const initialRows = 4;
+let oldestFirst = false;
 function renderEvents(expanded) {
   const region = regionFilters.find(field => field.checked).value;
   const safety = region === 'safety';
+  const progress = region === 'breakthroughs';
+  const topic = safety || progress;
   $('safety-note').hidden = !safety;
-  $('launch-note').hidden = safety;
+  $('launch-note').hidden = topic;
+  $('progress-note').hidden = !progress;
+  $('chronology').textContent = oldestFirst ? 'Newest first' : 'Start in 1997';
+  const ordered = progress && oldestFirst ? [...releases].reverse() : releases;
+  if ($('milestones').firstElementChild !== ordered[0]) $('milestones').append(...ordered);
   let count = 0;
   for (const event of releases) {
-    const matches = safety ? event.hasAttribute('data-safety') : region === 'all' || event.dataset.region === region;
+    const matches = progress ? event.hasAttribute('data-breakthrough')
+      : safety ? event.hasAttribute('data-safety')
+      : region === 'all' || event.dataset.region === region;
     if (matches) count++;
-    event.hidden = !matches || (!safety && !expanded && count > initialRows);
+    event.hidden = !matches || (!topic && !expanded && count > initialRows);
   }
-  moreEvents.hidden = safety || count <= initialRows;
+  moreEvents.hidden = topic || count <= initialRows;
   moreEvents.setAttribute('aria-expanded', String(expanded));
   moreEvents.textContent = expanded ? 'Show fewer milestones' : 'Show '+(count-initialRows)+' earlier milestones';
 }
+$('chronology').onclick = () => {
+  oldestFirst = !oldestFirst;
+  renderEvents(false);
+};
 regionFilters.forEach(field => field.onchange = () => {
-  if (field.value === 'safety') history.replaceState(null, '', '#safety');
-  else if (location.hash === '#safety') history.replaceState(null, '', '#timeline');
+  history.replaceState(null, '', ['safety','breakthroughs'].includes(field.value) ? '#'+field.value : '#timeline');
   renderEvents(false);
   highlight();
 });
-function openSafety() {
-  if (location.hash !== '#safety') return;
-  regionFilters.find(field => field.value === 'safety').checked = true;
+function openTopic() {
+  if (!['#safety','#breakthroughs','#riemann'].includes(location.hash)) return;
+  const filter = location.hash === '#safety' ? 'safety' : 'breakthroughs';
+  regionFilters.find(field => field.value === filter).checked = true;
   renderEvents(false);
-  $('safety').scrollIntoView({block:'start',behavior:'instant'});
+  $(location.hash === '#riemann' ? 'riemann' : 'breakthroughs').scrollIntoView({block:'start',behavior:'instant'});
 }
-window.addEventListener('hashchange', openSafety);
+window.addEventListener('hashchange', openTopic);
 moreEvents.onclick = () => {
   const expand = moreEvents.getAttribute('aria-expanded') !== 'true';
   renderEvents(expand);
@@ -179,4 +192,4 @@ moreEvents.onclick = () => {
   }
 };
 renderEvents(false);
-openSafety();
+openTopic();

@@ -29,3 +29,8 @@ The site directory is self-contained. Serve it as static files. Indexing stays d
 - Added three incident reports and two studies of emergent communication. The #safety view includes all five and the existing blackmail simulation. Dates refer to the source publication. Experimental language findings are separate from the incidents.
 - node --check dist/clock.js passed. HTMLParser checks found 23 chronological milestones, 6 safety entries and 42 distinct external sources. Verified #safety in the local browser, including the shortcut from Signals, switching back to China and All events, and six visible entries without list overflow at 320px and 390px.
 - The first Pages check returned a new filter with stale script behavior. The Pages workflow now uses commit-specific CSS and JavaScript filenames in the published HTML and retains the original files for older cached pages.
+
+## 18 December 2026 · Breakthroughs
+
+- Made Breakthroughs the initial timeline view. Added ten milestones alongside AlphaGo, including the formal Riemann proof announcement and a separate December preprint. The timeline compares different systems over time. The chronology can run from 1997 forward or newest first.
+- node --check dist/clock.js and HTMLParser checks passed. There are 33 dated entries, including 11 breakthroughs and 6 safety entries. The browser confirmed both sort orders and switching to All events, US, China and AI safety. Filter and list widths fit 320px, 390px, 770px and desktop previews.

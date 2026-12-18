@@ -197,7 +197,18 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
 .race .trail p{margin:8px 0 12px;padding-left:18px;border-left:1px solid #78302b}
 .filters{margin:17px 0 0;max-width:none;scroll-margin-top:115px}
 .filters label{min-width:0}
-.filters label:first-of-type,.filters label:last-of-type{flex:1.35}
+.filters label:first-of-type{flex:2}
+.filters label:nth-of-type(2),.filters label:last-of-type{flex:1.4}
+#progress-note{display:flex;gap:15px;align-items:center;margin-top:12px}
+#progress-note .scope{margin:0}
+#chronology{color:#ff7165;min-height:44px;flex:none;font-size:14px;font-weight:bold}
+#chronology:hover{text-decoration:underline}
+#riemann,#safety{scroll-margin-top:115px}
+@media(max-width:1060px){
+  .filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .filters label{grid-column:span 2}
+  .filters label:nth-of-type(-n+2){grid-column:span 3}
+}
 @media(max-width:360px){.filters label span{font-size:12px}}
 .scope{font-size:13px;color:var(--muted)}
 #milestones{margin-top:25px}
