@@ -30,10 +30,6 @@ section{scroll-margin-top:83px}
 .hero{isolation:isolate;position:relative;display:flex;align-items:center;min-height:clamp(610px,48vw,760px);padding:50px 0}
 .art{position:absolute;z-index:-1;width:min(54%,712px);aspect-ratio:1;right:-3%;top:50%;transform:translateY(-50%);mix-blend-mode:screen;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 1.5%,#000 91%,transparent 100%)}
 .art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(to right,transparent,black 16%,black 86%,transparent);animation:breathe 7s ease-in-out infinite}
-.art img.inactive{opacity:0;animation:none}
-@media(prefers-reduced-motion:no-preference){body:not(.paused) .art img{transition:opacity .55s ease}}
-.art[data-scene="2028"] .embers i{animation-duration:4s}
-.art[data-scene="2040"] .embers{opacity:.25}
 .dial{position:absolute;width:100%;height:100%;inset:0;color:#ff4135;opacity:.82;mask-image:linear-gradient(black 45%,transparent 79%);stroke-linecap:butt}
 .dial circle:nth-child(3),#sweep{transform-origin:493px 430px}
 .dial circle:nth-child(3){animation:orbit 120s linear infinite}
@@ -48,8 +44,8 @@ section{scroll-margin-top:83px}
 .label{color:var(--red);gap:14px;margin-bottom:22px;letter-spacing:2.6px;font-size:15px}
 .label i{width:29px;height:16px;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px);transform:skewX(-24deg);margin-left:3px}
 h1,h2,.counter b,.counter span,.grid b{font-family:Display,Impact,sans-serif;font-weight:400;line-height:.93;text-transform:uppercase}
-h1{font-size:clamp(76px,7.7vw,116px);letter-spacing:-.012em}
-.premise{font-size:clamp(17px,1.45vw,22px);color:#c9c5c2;margin:18px 0 24px}
+h1{font-size:min(6.85vw,103px);letter-spacing:-.012em}
+.premise{max-width:min(92%,49ch);font-size:clamp(17px,1.35vw,21px);color:#c9c5c2;margin:18px 0 24px}
 .premise strong{color:white}
 .counter{display:flex;align-items:flex-start;color:#b6b2b0;letter-spacing:1.6px;font-size:12px;text-align:center;gap:clamp(11px,1.3vw,21px);margin-left:-1px}
 .counter b,.counter span{display:block;color:var(--red);font-size:clamp(74px,7vw,105px);letter-spacing:.01em;margin-bottom:5px}
@@ -64,7 +60,21 @@ input:checked+span{color:#ff665a;border-color:#89332e;background:#331311}
 .note{color:#aaa5a3;gap:14px;font-size:14px}
 .note button{height:44px;gap:5px;font-size:14px}
 .note svg{width:17px}
-#status{border-right:1px solid #433a38;padding-right:14px}
+.note a{border-right:1px solid #433a38;padding-right:14px;text-decoration:underline;text-underline-offset:3px}
+.estimate{font:13px/1.45 var(--mono);color:#bdb9b8;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.estimate strong{color:var(--fg);white-space:nowrap}
+#expired{color:#ff776c;margin-top:12px}
+.pace{max-width:min(92%,490px);display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #3b2928;margin-top:20px;padding:12px 0 3px;text-align:left}
+.pace small{display:block;font-size:11px;letter-spacing:.6px;line-height:1.3}
+.pace b{display:block;font:31px/1 Display,sans-serif;margin-top:4px}
+.trend{width:43%;height:auto;color:var(--red)}
+#method a{color:#ff776c;text-decoration:underline;text-underline-offset:3px}
+#method{max-height:88svh}
+#theories summary{min-height:0;padding:19px 46px 19px 18px;font-size:19px;font-weight:bold;color:var(--fg);line-height:1.3}
+#theories small{display:block;color:#ff7165;margin-bottom:7px}
+#theories details{margin-top:12px}
+#theories p{line-height:1.5}
+#theories strong{display:block;color:var(--fg);margin-bottom:3px}
 #pause{width:36px;justify-content:center}
 #pause svg{stroke-width:3}
 .block{border-top:1px solid var(--line);padding:40px 0 56px}
@@ -123,7 +133,7 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
   .share span{display:none}
   nav{gap:15px}
   nav a{font-size:13px}
-  h1{font-size:8vw}
+  h1{font-size:6.7vw}
   .hero{min-height:540px}
   .counter b{font-size:7.8vw}
   .counter span{font-size:5.2vw}
@@ -147,8 +157,13 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
   .copy{width:100%;text-align:center}
   .label{justify-content:center;font-size:13px;margin-bottom:14px}
   .label i{height:14px}
-  h1{font-size:min(14.5vw,84px)}
-  .premise{margin:14px 0 18px;font-size:clamp(14px,4.2vw,18px)}
+  h1{font-size:min(12.6vw,84px)}
+  .premise{margin:12px auto 16px;font-size:clamp(14px,4.2vw,18px);max-width:41ch}
+  .estimate{font-size:clamp(11px,3vw,13px);letter-spacing:.6px}
+  .pace{max-width:400px;margin:16px auto 0;padding-top:9px}
+  .pace small{font-size:10px}
+  .pace b{font-size:26px}
+  .trend{width:39%}
   .counter{justify-content:center;gap:min(2.3vw,14px);margin:0}
   .counter b{font-size:min(14.2vw,80px)}
   .counter span{font-size:min(9.45vw,54px)}
@@ -156,7 +171,7 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
   label span{padding:11px 0}
   .note{justify-content:center;gap:9px}
   .note,.note button{font-size:13px}
-  #status{padding-right:10px}
+  .note a{padding-right:10px}
   .heading,footer{flex-direction:column;align-items:flex-start;gap:12px}
   .grid,.split{display:block}
   .block{padding:30px 0}
@@ -169,6 +184,7 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
   .actions button,.actions a{padding:0 9px}
 }
 @media(max-width:360px){
+  nav a{font-size:12px}
   .bar .brand{font-size:18px;letter-spacing:.7px;gap:5px}
   .bar .red{padding:0 9px}
   .counter{gap:1.8vw}

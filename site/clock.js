@@ -1,78 +1,49 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const choices = [...document.querySelectorAll('input[name=scenario]')];
 const units = ['days', 'hours', 'minutes', 'seconds'];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let target, pausedAt, posterUrl;
-function parts(now) {
-  const left = Math.max(0, Math.ceil((target - now) / 1000));
-  return [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60]
-    .map(value => String(value).padStart(2, '0'));
+const {start, end, interval, target} = project(benchmark);
+const month = new Date(target).toLocaleDateString('en-US', {month:'long',year:'numeric',timeZone:'UTC'});
+$('month').textContent = month;
+$('rate').textContent = Math.round(interval / 86400000) + ' days';
+const clockLink = new URL(location.pathname, location.origin).href;
+// Old shared links should resolve to the same clock without losing deep links.
+const incoming = new URL(location.href);
+if (incoming.searchParams.has('scenario')) {
+  incoming.searchParams.delete('scenario');
+  history.replaceState(null, '', incoming);
 }
+
+function plotTrend() {
+  const scale = Math.log2(benchmark.limitMinutes / benchmark.fromMinutes);
+  const point = (date, minutes) => [
+    4 + 172 * (date - start) / (target - start),
+    5 + 47 * Math.log2(benchmark.limitMinutes / minutes) / scale
+  ];
+  const last = point(end, benchmark.toMinutes);
+  $('history-line').setAttribute('d', 'M4,52 L' + last);
+  $('forecast-line').setAttribute('d', 'M' + last + ' L176,5');
+  for (const [date, minutes] of benchmark.observations) {
+    const [x,y] = point(Date.parse(date), minutes);
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', x);
+    dot.setAttribute('cy', y);
+    dot.setAttribute('r', 1.8);
+    $('observations').append(dot);
+  }
+}
+plotTrend();
+let pausedAt, posterUrl;
 function tick() {
   const now = pausedAt || Date.now();
-  parts(now).forEach((value,i) => {
+  countdown(target, now).forEach((value,i) => {
     const node = $(units[i]);
     if (value !== node.textContent) node.textContent = value;
   });
   $('sweep').style.transform = reduced.matches ? 'none' : 'rotate(' + Math.floor(Math.min(target, now)/1000)%60*6 + 'deg)';
-  $('status').textContent = now >= target ? 'Scenario ended' : pausedAt ? 'Scenario paused' : 'Scenario clock';
+  $('expired').hidden = now < target;
 }
-// Fetch alternate illustrations only when requested. Leave the last scene in
-// place until its replacement has decoded, even on a slow mobile connection.
-const art = document.querySelector('.art');
-const sceneImages = new Map([['2030', $('eclipse')]]);
-const sceneDescriptions = {
-  2028: 'A lone human faces a fleet of machines descending through a red storm.',
-  2040: 'The machine breaks apart above a lone human as light returns to the valley.'
-};
-async function showScene(year) {
-  if (!sceneImages.has(year)) {
-    const image = new Image();
-    image.alt = sceneDescriptions[year];
-    image.className = 'inactive';
-    image.setAttribute('aria-hidden','true');
-    image.src = 'monolith-' + year + '.webp';
-    art.insertBefore(image, art.querySelector('.dial'));
-    sceneImages.set(year, image);
-  }
-  let next = sceneImages.get(year);
-  try {
-    await next.decode();
-  } catch {
-    if (year === '2030') throw new Error('Artwork unavailable');
-    if (sceneImages.get(year) === next) {
-      next.remove();
-      sceneImages.delete(year);
-    }
-    next = $('eclipse');
-    await next.decode();
-  }
-  if ($('year').textContent === year) {
-    art.dataset.scene = next === $('eclipse') ? '2030' : year;
-    for (const image of sceneImages.values()) {
-      image.classList.toggle('inactive', image !== next);
-      image.setAttribute('aria-hidden', String(image !== next));
-    }
-  }
-  return next;
-}
-let currentScene;
-function selectScenario(choice, update) {
-  choice.checked = true;
-  $('year').textContent = choice.value;
-  currentScene = showScene(choice.value).catch(() => null);
-  target = Date.UTC(Number(choice.value),0,1);
-  if (update) {
-    const url = new URL(location.href);
-    url.searchParams.set('scenario', choice.value);
-    history.replaceState(null, '', url);
-  }
-  tick();
-}
-const initial = new URLSearchParams(location.search).get('scenario');
-selectScenario(choices.find(c => c.value === initial) || choices[1], false);
-choices.forEach(c => c.onchange = () => selectScenario(c,true));
+tick();
 setInterval(tick, 1000);
 $('pause').onclick = () => {
   pausedAt = pausedAt ? 0 : Date.now();
@@ -95,6 +66,10 @@ function highlight() {
   }
   const anchor = links.find(link => link.hash === location.hash);
   if (['#safety','#breakthroughs','#riemann'].includes(location.hash) && best.hash === '#signals' && document.querySelector('#timeline').getBoundingClientRect().bottom > 130) best = links.find(link => link.hash === '#timeline');
+  const theories = $('theories').getBoundingClientRect();
+  if (theories.top < innerHeight && (location.hash === '#theories' || innerHeight + scrollY >= document.documentElement.scrollHeight - 2)) {
+    best = links.find(link => link.hash === '#theories');
+  }
   if (anchor && Math.abs(document.querySelector(anchor.hash).offsetTop - document.querySelector(best.hash).offsetTop)<5) best = anchor;
   links.forEach(a => a === best ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
 }
@@ -102,23 +77,17 @@ window.addEventListener('scroll',highlight,{passive:true});
 window.addEventListener('hashchange',highlight);
 highlight();
 
-function scenarioLink() {
-  const url = new URL(location.pathname,location.origin);
-  url.searchParams.set('scenario',$('year').textContent);
-  return url.href;
-}
 async function makePoster() {
   $('link').hidden = $('preview').hidden = $('save').hidden = $('native').hidden = true;
   $('message').textContent = 'Preparing poster…';
-  const year = $('year').textContent;
+  const image = $('eclipse');
   const date = new Date(pausedAt || Date.now());
-  const time = parts(date);
+  const time = countdown(target, date.getTime());
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1920;
   const ctx = canvas.getContext('2d');
-  const [image] = await Promise.all([currentScene, document.fonts.load('100px Display')]);
-  if (!image) throw new Error('Artwork unavailable');
+  await Promise.all([image.decode(), document.fonts.load('100px Display')]);
   ctx.fillStyle = '#070707';
   ctx.fillRect(0,0,1080,1920);
   ctx.drawImage(image,0,70,1080,1080);
@@ -129,28 +98,27 @@ async function makePoster() {
     ctx.fillText(text,540,y,964);
   }
   line('THE HUMAN PROTOCOL',87,52);
-  const scenario = choices.find(choice => choice.value === year).nextElementSibling.textContent;
-  line('AI DOOMSDAY CLOCK    /    '+scenario.toUpperCase()+' SCENARIO',1165,36,true,'monospace');
-  line('WHAT IF WE LOSE CONTROL',1305,114);
-  line('OF AI BY '+year+'?',1420,114);
+  line('AI PROGRESS CLOCK    /    PROJECTION',1165,36,true,'monospace');
+  line('ONE AI AGENT.',1305,114);
+  line('FIVE WEEKS OF WORK.',1420,114);
   line(time[0]+' DAYS  '+time.slice(1).join(':'),1595,150,true);
-  line('Simulation captured '+date.toISOString().slice(0,10)+' UTC',1660,32,false,'monospace');
-  line('What happens when AI builds its successor?',1752,38,false,'Arial');
-  line('Automated AI research risk · Low to uncertain · Anthropic, 10 Dec 2026',1802,30,false,'Arial');
+  line('Snapshot '+date.toISOString().slice(0,10)+' UTC',1660,32,false,'monospace');
+  line('50% success on 200-hour tasks · '+month,1752,38,false,'Arial');
+  line(date >= target ? 'Projection passed · Awaiting benchmark results' : 'If the trend holds · METR benchmark, Nov 2026',1802,33,false,'Arial');
   line(location.host+location.pathname,1880,29,true,'monospace');
   const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
   if (!blob) throw Error('Export unavailable');
-  const name = 'human-protocol-'+year+'-'+date.toISOString().slice(0,10)+'.png';
+  const name = 'human-protocol-'+date.toISOString().slice(0,10)+'.png';
   if (posterUrl) URL.revokeObjectURL(posterUrl);
   posterUrl = URL.createObjectURL(blob);
   $('preview').src = $('save').href = posterUrl;
-  $('preview').alt = scenario+' scenario for '+year+'. '+image.alt;
+  $('preview').alt = 'AI progress clock. Projected 200-hour milestone in '+month+'. '+image.alt;
   $('save').download = name;
   $('preview').hidden = $('save').hidden = false;
   $('message').textContent = '';
   if (navigator.share) {
     const file = new File([blob],name,{type:blob.type});
-    const payload = navigator.canShare?.({files:[file]}) ? {files:[file]} : {title:'AI Doomsday Clock',text:'What if we lose control of AI by '+year+'?',url:scenarioLink()};
+    const payload = navigator.canShare?.({files:[file]}) ? {files:[file]} : {title:'AI Progress Clock',text:'One AI agent. Five weeks of work. How close are we?',url:clockLink};
     $('native').hidden = false;
     $('native').onclick = async () => {
       try { await navigator.share(payload); }
@@ -159,15 +127,15 @@ async function makePoster() {
   }
 }
 $('copy').onclick = async () => {
-  const url = scenarioLink();
+  const url = clockLink;
   try {
     await navigator.clipboard.writeText(url);
-    $('message').textContent = 'Scenario link copied';
+    $('message').textContent = 'Clock link copied';
   } catch {
     $('link').value = url;
     $('link').hidden = false;
     $('link').select();
-    $('message').textContent = 'Copy this scenario link';
+    $('message').textContent = 'Copy this clock link';
   }
 };
 document.querySelectorAll('[data-open]').forEach(button => button.onclick = () => {

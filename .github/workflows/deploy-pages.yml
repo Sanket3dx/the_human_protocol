@@ -1,4 +1,4 @@
-name: Deploy the AI Doomsday Clock
+name: Deploy the AI Progress Clock
 on:
   push:
     branches: [main]
@@ -17,13 +17,14 @@ jobs:
       - name: Verify static site
         run: |
           node --check site/clock.js
-          for file in index.html style.css clock.js eye.svg monolith-{2028,2030,2040}.webp BebasNeue_400Regular.ttf OFL.txt; do
+          node --test tests/benchmark.test.js
+          for file in index.html style.css benchmark.js clock.js eye.svg monolith.webp BebasNeue_400Regular.ttf OFL.txt; do
             test -s "site/$file"
           done
           grep -q 'noindex' site/index.html
       - name: Version the script and stylesheet for this release
         run: |
-          for file in clock.js style.css; do
+          for file in benchmark.js clock.js style.css; do
             versioned="${GITHUB_SHA:0:12}-$file"
             cp "site/$file" "site/$versioned"
             sed -i "s|\"$file\"|\"$versioned\"|g" site/index.html

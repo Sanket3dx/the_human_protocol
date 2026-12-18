@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#070707">
-  <title>AI Doomsday Clock — The Human Protocol</title>
-  <meta name="description" content="What if we lose control of AI? Compare three countdown scenarios and track model releases, scientific advances, cyber incidents and who controls the technology.">
-  <meta property="og:title" content="How much time do we have left? | The Human Protocol">
-  <meta property="og:description" content="An AI doomsday simulation. Explore the real events behind the fear.">
-  <meta property="og:image" content="https://sanket3dx.github.io/the_human_protocol/monolith-2030.webp">
+  <title>AI Progress Clock — The Human Protocol</title>
+  <meta name="description" content="How close is one AI agent to doing five weeks of work? Track the pace of AI progress using METR’s benchmarks, explore the timeline and examine theories about who controls AI.">
+  <meta property="og:title" content="One AI agent. Five weeks of work. | The Human Protocol">
+  <meta property="og:description" content="A countdown to a 50% success rate on 200-hour software tasks, projected from METR’s research.">
+  <meta property="og:image" content="https://sanket3dx.github.io/the_human_protocol/monolith.webp">
   <meta property="og:image:alt" content="A lone human faces a colossal floating machine silhouetted against a red eclipse.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="eye.svg">
   <link rel="preload" href="BebasNeue_400Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script defer src="benchmark.js"></script>
   <script defer src="clock.js"></script>
 </head>
 <body>
@@ -23,15 +24,15 @@
   <div class="wrap bar">
     <a class="brand" href="#clock"><img src="eye.svg" width="41" height="36" alt="">The Human Protocol</a>
     <nav aria-label="Primary">
-      <a href="#clock" aria-current="location">Clock</a><a href="#threats">Threat monitor</a><a href="#timeline">Timeline</a><a href="#signals">Signals</a>
+      <a href="#clock" aria-current="location">Clock</a><a href="#threats">Threats</a><a href="#timeline">Timeline</a><a href="#signals">Signals</a><a href="#theories">Theories</a>
     </nav>
     <button class="share red js" data-open="poster"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/></svg>Share<span> clock</span></button>
   </div>
 </header>
 <main>
   <section id="clock" class="wrap hero">
-    <div class="art" data-scene="2030">
-      <img id="eclipse" src="monolith-2030.webp" width="1254" height="1254" fetchpriority="high" alt="A lone human faces a colossal floating machine silhouetted against a red eclipse.">
+    <div class="art">
+      <img id="eclipse" src="monolith.webp" width="1254" height="1254" fetchpriority="high" alt="A lone human faces a colossal floating machine silhouetted against a red eclipse.">
       <svg class="dial" viewBox="0 0 1000 1000" aria-hidden="true">
         <circle cx="493" cy="430" r="394" stroke-width="11" pathLength="360" stroke-dasharray=".17 1.83"/>
         <circle cx="493" cy="430" r="398" stroke-width="26" pathLength="360" stroke-dasharray=".28 9.72"/>
@@ -41,23 +42,28 @@
       <div class="embers" aria-hidden="true"></div>
     </div>
     <div class="copy">
-      <p class="label"><i></i>AI Doomsday Clock</p>
-      <h1>How much time<br>do we have left?</h1>
-      <p class="premise">What if we lose control of AI by <strong id="year">2030</strong>?</p>
-      <div class="counter js" role="timer" aria-label="Scenario countdown" aria-live="off">
+      <p class="label"><i></i>AI progress clock</p>
+      <h1>One AI agent.<br>Five weeks of work.</h1>
+      <p class="premise">When could AI reach <strong>50%&nbsp;success</strong> on software tasks that take a human expert <strong>200&nbsp;hours</strong>?</p>
+      <p class="estimate">Projected milestone <strong id="month">July 2027</strong></p>
+      <div class="counter js" role="timer" aria-label="Estimated time until the 200-hour benchmark" aria-live="off">
         <div><b id="days">----</b>Days</div><span>:</span>
         <div><b id="hours">--</b>Hours</div><span>:</span>
         <div><b id="minutes">--</b>Minutes</div><span>:</span>
         <div><b id="seconds">--</b>Seconds</div>
       </div>
-      <noscript>Enable JavaScript to run the clock and create a poster. All evidence is available below.</noscript>
-      <fieldset class="js">
-        <legend>Choose a countdown scenario</legend>
-        <label><input type="radio" name="scenario" value="2028"><span>Worst case</span></label>
-        <label><input type="radio" name="scenario" value="2030" checked><span>Moderate</span></label>
-        <label><input type="radio" name="scenario" value="2040"><span>Optimistic</span></label>
-      </fieldset>
-      <div class="note"><span id="status">Scenario clock</span><button class="js" data-open="method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v2"/></svg>How it works</button>
+      <p id="expired" hidden>Projection date passed. Waiting for new benchmark results.</p>
+      <noscript>Enable JavaScript for the countdown and poster. The estimate assumes the observed pace continues.</noscript>
+      <div class="pace">
+        <div><small>Task length doubled every</small><b id="rate">110 days</b></div>
+        <svg class="trend js" viewBox="0 0 180 56" aria-hidden="true">
+          <path d="M0 5H178M0 29H178M0 53H178" stroke="#352b2b" stroke-width="1"/>
+          <path id="history-line"/><path id="forecast-line" stroke-dasharray="3 4"/>
+          <g id="observations" fill="#f5f2eb" stroke="none"></g>
+          <circle cx="176" cy="5" r="3" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="note"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR · Nov 2026</a><button class="js" data-open="method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v2"/></svg>How it works</button>
         <button class="js" id="pause" aria-label="Pause clock and motion"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
       </div>
     </div>
@@ -307,6 +313,7 @@
         <li class="future"><small>Hypothetical</small>What if nobody can shut it down?</li>
       </ol>
     </section>
+    <div>
     <section id="signals" class="block">
       <h2><svg viewBox="0 0 32 32"><circle cx="16" cy="15" r="3"/><path d="M10 8q-7 7 0 14M22 8q7 7 0 14M6 4q-11 11 0 22M26 4q11 11 0 22M16 18v12"/></svg>Latest signals</h2>
       <article><small>10 Dec 2026 · Anthropic</small>
@@ -349,23 +356,55 @@
         </details>
       </article>
     </section>
+    <section id="theories" class="block">
+      <h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27 16 3l14 24ZM7 18q9-10 18 0-9 10-18 0Z"/><circle cx="16" cy="18" r="2.5"/></svg>Theories</h2>
+      <p class="scope">Open a theory to see where the evidence ends.</p>
+      <details>
+        <summary><small>01 / The dead internet</small>What if most people in your feed are bots?</summary>
+        <p>That argument in the replies might be two machines talking to each other. Thales counted bots behind 53% of the web traffic it measured in 2025.</p>
+        <p><strong>The gap</strong> A crawler can request thousands of pages without posting a single comment. Traffic counts alone tell us little about who wrote the replies in your feed.</p>
+        <a href="https://cpl.thalesgroup.com/en-gb/node/52621">Thales · 2026 Bad Bot Report ↗</a>
+      </details>
+      <details>
+        <summary><small>02 / The cloud owners</small>What if the AI race has already been won?</summary>
+        <p>Picture a company that backs an AI lab, then gets much of its money back when the lab rents its servers. The US Federal Trade Commission found spending commitments like this in deals it reviewed.</p>
+        <p><strong>The gap</strong> Those contracts can make switching providers costly. The report offers no proof that rival cloud companies agreed on who gets to build the next model.</p>
+        <a href="https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-issues-staff-report-ai-partnerships-investments-study">FTC · Cloud partnerships report ↗</a>
+      </details>
+      <details>
+        <summary><small>03 / The private channel</small>Could two AIs talk around us?</summary>
+        <p>In a bargaining experiment, researchers let two bots learn from each other. Their messages drifted away from human language. The researchers kept one bot fixed so people could still negotiate with the other.</p>
+        <p><strong>The gap</strong> The bots earned points for making deals. There’s no evidence in the paper that they were trying to hide one from us.</p>
+        <a href="https://arxiv.org/pdf/1706.05125">Lewis et al. · Deal or No Deal? ↗</a>
+      </details>
+      <details>
+        <summary><small>04 / The audition</small>Does an AI know when it’s being tested?</summary>
+        <p>Researchers told Claude 3 Opus that only some conversations would be used for training. In one test, it sometimes answered requests it would usually refuse. Its written reasoning suggested it was trying to avoid being changed.</p>
+        <p><strong>The gap</strong> The researchers supplied the clues. Whether a deployed system could spot a hidden test on its own is a different question.</p>
+        <a href="https://www.anthropic.com/research/alignment-faking">Anthropic &amp; Redwood Research · Alignment faking ↗</a>
+      </details>
+    </section>
+    </div>
   </div>
 </main>
 <footer class="wrap"><a class="brand" href="#clock"><img src="eye.svg" alt="" width="30" height="27">The Human Protocol</a><span>Manually updated evidence · AI-generated illustration</span></footer>
 <dialog id="method" aria-labelledby="about">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h2 id="about">Behind the clock</h2>
-  <p>Imagine the day people can no longer stop an AI system from acting against their wishes. How soon could that day come? It may never happen.</p>
-  <p>We chose three dates to explore that question. Worst case assumes 2028, moderate assumes 2030, and optimistic assumes 2040. The dates are illustrative. No one can reliably predict when or whether we’ll lose control.</p>
-  <p>The clock subtracts your device time from midnight UTC on January 1 of the selected year. At zero, the scenario ends. The findings below are independent of the timer.</p>
+  <p>How long would an expert need for a task that an AI agent can finish half the time? METR calls this the 50% time horizon. Its combined software and AI research benchmark goes up to 200 hours, or five 40-hour workweeks.</p>
+  <p>The dots show estimates for individual models. The solid line shows METR’s fitted trend from May 2024 to September 2026. It rose from 8.1 minutes to 27.4 hours. The chart uses a logarithmic scale so equal steps mean equal doublings.</p>
+  <p>The dashed line extends that pace. From 27.4 hours, it takes about 2.9 doublings to reach 200. METR estimates 3.6 months per doubling, with a 95% confidence interval of 2.1 to 4.9 months. The estimate could shift by months.</p>
+  <p>The timer counts down to when the trend line reaches 200 hours. Only new test results can confirm that an AI has actually reached it. The clock cannot predict job losses or a loss of human control.</p>
+  <p>We update the data by hand. Only the benchmark feeds the clock. Theories and headlines have no effect.</p>
+  <p><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR · 20 Nov 2026, Figure 10</a> · <a href="https://metr.org/assets/images/q4-2026-capability-update/cad6b5d98261f80c.json">Chart data</a></p>
 </dialog>
 <dialog id="poster" aria-labelledby="share-title">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <h2 id="share-title">Share the clock</h2>
-  <img id="preview" hidden alt="Your AI scenario countdown poster">
+  <img id="preview" hidden alt="AI progress clock poster for the projected 200-hour milestone">
   <p role="status" id="message"></p>
   <div class="actions"><a class="red" id="save" hidden>Save poster</a><button id="native" hidden>Share</button><button id="copy">Copy link</button></div>
-  <input type="text" id="link" aria-label="Scenario link" readonly hidden>
+  <input type="text" id="link" aria-label="Clock link" readonly hidden>
 </dialog>
 </body>
 </html>
