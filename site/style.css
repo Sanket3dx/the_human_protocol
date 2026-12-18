@@ -28,8 +28,12 @@ nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:
 .share span{margin-left:.28em}
 section{scroll-margin-top:83px}
 .hero{isolation:isolate;position:relative;display:flex;align-items:center;min-height:clamp(610px,48vw,760px);padding:50px 0}
-.art{position:absolute;z-index:-1;width:min(58%,790px);aspect-ratio:1;right:-5%;top:50%;transform:translateY(-50%);mix-blend-mode:screen;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 88%,transparent 99%)}
-.art img{display:block;width:100%;height:auto;mask-image:linear-gradient(to right,transparent,black 18%,black 86%,transparent);animation:breathe 7s ease-in-out infinite}
+.art{position:absolute;z-index:-1;width:min(54%,712px);aspect-ratio:1;right:-3%;top:50%;transform:translateY(-50%);mix-blend-mode:screen;pointer-events:none;mask-image:linear-gradient(to bottom,transparent,#000 1.5%,#000 91%,transparent 100%)}
+.art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(to right,transparent,black 16%,black 86%,transparent);animation:breathe 7s ease-in-out infinite}
+.art img.inactive{opacity:0;animation:none}
+@media(prefers-reduced-motion:no-preference){body:not(.paused) .art img{transition:opacity .55s ease}}
+.art[data-scene="2028"] .embers i{animation-duration:4s}
+.art[data-scene="2040"] .embers{opacity:.25}
 .dial{position:absolute;width:100%;height:100%;inset:0;color:#ff4135;opacity:.82;mask-image:linear-gradient(black 45%,transparent 79%);stroke-linecap:butt}
 .dial circle:nth-child(3),#sweep{transform-origin:493px 430px}
 .dial circle:nth-child(3){animation:orbit 120s linear infinite}
@@ -139,7 +143,7 @@ form button{position:absolute;right:10px;top:10px;font-size:30px;width:44px;just
   nav{order:2;width:100%;height:46px;justify-content:space-between;gap:4px}
   section{scroll-margin-top:98px}
   .hero{display:block;padding:0 0 18px}
-  .art{position:relative;transform:none;right:auto;width:min(110%,420px);margin:-1% auto max(-10vw,-50px);left:50%;translate:-50% 0;mask-image:linear-gradient(black 74%,transparent 99%)}
+  .art{position:relative;transform:none;right:auto;width:min(110%,420px);margin:1% auto max(-4vw,-20px);left:50%;translate:-50% 0;mask-image:linear-gradient(black 88%,transparent 100%)}
   .copy{width:100%;text-align:center}
   .label{justify-content:center;font-size:13px;margin-bottom:14px}
   .label i{height:14px}

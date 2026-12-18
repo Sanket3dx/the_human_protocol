@@ -18,9 +18,50 @@ function tick() {
   $('sweep').style.transform = reduced.matches ? 'none' : 'rotate(' + Math.floor(Math.min(target, now)/1000)%60*6 + 'deg)';
   $('status').textContent = now >= target ? 'Scenario ended' : pausedAt ? 'Scenario paused' : 'Scenario clock';
 }
+// Fetch alternate illustrations only when requested. Leave the last scene in
+// place until its replacement has decoded, even on a slow mobile connection.
+const art = document.querySelector('.art');
+const sceneImages = new Map([['2030', $('eclipse')]]);
+const sceneDescriptions = {
+  2028: 'A lone human faces a fleet of machines descending through a red storm.',
+  2040: 'The machine breaks apart above a lone human as light returns to the valley.'
+};
+async function showScene(year) {
+  if (!sceneImages.has(year)) {
+    const image = new Image();
+    image.alt = sceneDescriptions[year];
+    image.className = 'inactive';
+    image.setAttribute('aria-hidden','true');
+    image.src = 'monolith-' + year + '.webp';
+    art.insertBefore(image, art.querySelector('.dial'));
+    sceneImages.set(year, image);
+  }
+  let next = sceneImages.get(year);
+  try {
+    await next.decode();
+  } catch {
+    if (year === '2030') throw new Error('Artwork unavailable');
+    if (sceneImages.get(year) === next) {
+      next.remove();
+      sceneImages.delete(year);
+    }
+    next = $('eclipse');
+    await next.decode();
+  }
+  if ($('year').textContent === year) {
+    art.dataset.scene = next === $('eclipse') ? '2030' : year;
+    for (const image of sceneImages.values()) {
+      image.classList.toggle('inactive', image !== next);
+      image.setAttribute('aria-hidden', String(image !== next));
+    }
+  }
+  return next;
+}
+let currentScene;
 function selectScenario(choice, update) {
   choice.checked = true;
   $('year').textContent = choice.value;
+  currentScene = showScene(choice.value).catch(() => null);
   target = Date.UTC(Number(choice.value),0,1);
   if (update) {
     const url = new URL(location.href);
@@ -76,10 +117,11 @@ async function makePoster() {
   canvas.width = 1080;
   canvas.height = 1920;
   const ctx = canvas.getContext('2d');
-  await Promise.all([document.fonts.load('100px Display'),$('eclipse').decode()]);
+  const [image] = await Promise.all([currentScene, document.fonts.load('100px Display')]);
+  if (!image) throw new Error('Artwork unavailable');
   ctx.fillStyle = '#070707';
   ctx.fillRect(0,0,1080,1920);
-  ctx.drawImage($('eclipse'),0,70,1080,1080);
+  ctx.drawImage(image,0,70,1080,1080);
   ctx.textAlign = 'center';
   function line(text,y,size,red=false,face='Display') {
     ctx.fillStyle = red ? '#ff4135' : '#f5f2eb';
@@ -87,7 +129,8 @@ async function makePoster() {
     ctx.fillText(text,540,y,964);
   }
   line('THE HUMAN PROTOCOL',87,52);
-  line('AI DOOMSDAY CLOCK    /    WHAT-IF SCENARIO',1165,36,true,'monospace');
+  const scenario = choices.find(choice => choice.value === year).nextElementSibling.textContent;
+  line('AI DOOMSDAY CLOCK    /    '+scenario.toUpperCase()+' SCENARIO',1165,36,true,'monospace');
   line('WHAT IF WE LOSE CONTROL',1305,114);
   line('OF AI BY '+year+'?',1420,114);
   line(time[0]+' DAYS  '+time.slice(1).join(':'),1595,150,true);
@@ -101,6 +144,7 @@ async function makePoster() {
   if (posterUrl) URL.revokeObjectURL(posterUrl);
   posterUrl = URL.createObjectURL(blob);
   $('preview').src = $('save').href = posterUrl;
+  $('preview').alt = scenario+' scenario for '+year+'. '+image.alt;
   $('save').download = name;
   $('preview').hidden = $('save').hidden = false;
   $('message').textContent = '';

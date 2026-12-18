@@ -34,3 +34,8 @@ The site directory is self-contained. Serve it as static files. Indexing stays d
 
 - Made Breakthroughs the initial timeline view. Added ten milestones alongside AlphaGo, including the formal Riemann proof announcement and a separate December preprint. The timeline compares different systems over time. The chronology can run from 1997 forward or newest first.
 - node --check dist/clock.js and HTMLParser checks passed. There are 33 dated entries, including 11 breakthroughs and 6 safety entries. The browser confirmed both sort orders and switching to All events, US, China and AI safety. Filter and list widths fit 320px, 390px, 770px and desktop previews.
+
+## 18 December 2026 · Scenario artwork
+
+- Replaced the skull with a human facing a machine under a red eclipse. The default scene is 2030. Alternate scenes load on selection. A downloaded poster uses the chosen scene and scenario name. Static social metadata uses the 2030 scene for every link.
+- Checked all three scenes in Chromium, including 320px and 390px mobile layouts, reloaded the 2040 link and verified its poster preview and PNG download. The local Pages build checks passed, including all three WebP assets and the noindex directive.
