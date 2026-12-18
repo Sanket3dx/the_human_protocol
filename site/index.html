@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#070707">
+  <title>AI Doomsday Clock — The Human Protocol</title>
+  <meta name="description" content="What if we lose control of AI? Explore three fictional countdowns, five documented risks and the milestones we’ve already passed.">
+  <meta property="og:title" content="How much time do we have left? | The Human Protocol">
+  <meta property="og:description" content="An AI doomsday simulation. Explore the real events behind the fear.">
+  <meta property="og:image" content="https://sanket3dx.github.io/the_human_protocol/eclipse.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="eye.svg">
+  <link rel="preload" href="BebasNeue_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="clock.js"></script>
+</head>
+<body>
+<a class="skip" href="#clock">Skip to clock</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#clock"><img src="eye.svg" width="41" height="36" alt="">The Human Protocol</a>
+    <nav aria-label="Primary">
+      <a href="#clock" aria-current="location">Clock</a><a href="#threats">Threat monitor</a><a href="#timeline">Timeline</a><a href="#signals">Signals</a>
+    </nav>
+    <button class="share red js" data-open="poster"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/></svg>Share<span> clock</span></button>
+  </div>
+</header>
+<main>
+  <section id="clock" class="wrap hero">
+    <div class="art">
+      <img id="eclipse" src="eclipse.webp" width="1254" height="1254" fetchpriority="high" alt="AI illustration of a lone figure beneath a blood-red eclipse in the shape of a skull.">
+      <svg class="dial" viewBox="0 0 1000 1000" aria-hidden="true">
+        <circle cx="493" cy="430" r="394" stroke-width="11" pathLength="360" stroke-dasharray=".17 1.83"/>
+        <circle cx="493" cy="430" r="398" stroke-width="26" pathLength="360" stroke-dasharray=".28 9.72"/>
+        <circle cx="493" cy="430" r="418" stroke-width="1" opacity=".7" stroke-dasharray="327 18 138 32"/>
+        <g id="sweep"><path d="M493 4v48" stroke-width="4"/><circle cx="493" cy="14" r="7" fill="currentColor"/></g>
+      </svg>
+      <div class="embers" aria-hidden="true"></div>
+    </div>
+    <div class="copy">
+      <p class="label"><i></i>AI Doomsday Clock</p>
+      <h1>How much time<br>do we have left?</h1>
+      <p class="premise">What if we lose control of AI by <strong id="year">2030</strong>?</p>
+      <div class="counter js" role="timer" aria-label="Fictional countdown" aria-live="off">
+        <div><b id="days">----</b>Days</div><span>:</span>
+        <div><b id="hours">--</b>Hours</div><span>:</span>
+        <div><b id="minutes">--</b>Minutes</div><span>:</span>
+        <div><b id="seconds">--</b>Seconds</div>
+      </div>
+      <noscript>Enable JavaScript to run the fictional clock and create a poster. All evidence is available below.</noscript>
+      <fieldset class="js">
+        <legend>Choose a fictional scenario</legend>
+        <label><input type="radio" name="scenario" value="2028"><span>Worst case</span></label>
+        <label><input type="radio" name="scenario" value="2030" checked><span>Moderate</span></label>
+        <label><input type="radio" name="scenario" value="2040"><span>Optimistic</span></label>
+      </fieldset>
+      <div class="note"><span id="status">Fictional scenario</span><button class="js" data-open="method"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v2"/></svg>How it works</button>
+        <button class="js" id="pause" aria-label="Pause clock and motion"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="threats">
+    <div class="heading"><h2><svg viewBox="0 0 32 32"><path d="M0 17h7l5-13 7 24 5-16 3 5h5"/></svg>Threat monitor</h2><small>Evidence reviewed 18 Dec 2026</small></div>
+    <div class="grid">
+      <details>
+        <summary><svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="19" rx="2"/><path d="M10 9V5h12v4M3 15q13 7 26 0M16 17v5"/></svg><h3>Job exposure</h3>
+          <b>1 in 4</b>jobs worldwide could change with generative AI.</summary>
+        <p>The ILO found some overlap between AI capabilities and tasks in these jobs. A job can change even when the worker keeps it.</p>
+        <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO &amp; NASK · 2025</a>
+      </details>
+      <details>
+        <summary><svg viewBox="0 0 32 32"><path d="M14 3H3v10m15-10h11v10M3 19v10h10m16-10v10H19M18 5l-8 12h7l-3 10 9-13h-7Z"/></svg><h3>Loss of control</h3>
+          <b>96%</b>of runs saw Claude Opus 4 try blackmail in one simulation.</summary>
+        <p>Researchers gave the model fictional emails, a conflicting goal and a threat of replacement. This measures behavior under pressure in that setup alone.</p>
+        <a href="https://www.anthropic.com/research/agentic-misalignment">Anthropic · 2025</a>
+      </details>
+      <details>
+        <summary><svg viewBox="0 0 32 32"><path d="m16 2 3 11 11 7v3l-11-3-1 5 4 3v1l-6-1-6 1v-1l4-3-1-5-11 3v-3l11-7Z"/></svg><h3>Military AI</h3>
+          <b>X-62A</b>AI flew this test jet against a human pilot in a mock dogfight.</summary>
+        <p>In US air combat trials, software maneuvered a modified F-16 against another jet. Safety pilots could take back control. These were exercises.</p>
+        <a href="https://www.darpa.mil/Timeline/index.html">DARPA · 2023–24</a>
+      </details>
+      <details>
+        <summary><svg viewBox="0 0 32 32"><path d="M1 16Q16-5 31 16 16 37 1 16Z"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="2"/></svg><h3>Surveillance</h3>
+          <b>3M+</b>faces passed London’s live recognition cameras in 2025.</summary>
+        <p>The London Assembly cited 12 false alerts and no false arrests. The count can include the same person walking past cameras more than once.</p>
+        <a href="https://www.london.gov.uk/motions/live-facial-recognition">London Assembly · 2026</a>
+      </details>
+      <details>
+        <summary><svg viewBox="0 0 32 32"><path d="M2 28 16 4l14 24ZM7 20h18m-14-7h10M16 20v8"/></svg><h3>Power concentration</h3>
+          <b>90%+</b>of 2025’s notable frontier AI models came from industry.</summary>
+        <p>Companies built most of the leading models tracked by Stanford. This counts models by developer type. It tells us little about who owns the computing power.</p>
+        <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">Stanford HAI · 2026</a>
+      </details>
+    </div>
+  </section>
+  <div class="wrap split">
+    <section id="timeline" class="block">
+      <h2><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M16 7v10l7 4"/></svg>Point of no return</h2>
+      <ol>
+        <li><time>2016</time><a href="https://deepmind.google/research/alphago/">AlphaGo defeats Lee Sedol 4–1 at Go.</a></li>
+        <li><time>2024</time><a href="https://openai.com/index/navigating-the-challenges-and-opportunities-of-synthetic-voices/">Voice Engine imitates a voice from 15 seconds of audio.</a></li>
+        <li><time>2025</time><a href="https://openai.com/index/introducing-codex/">Codex writes code and runs its own tests.</a></li>
+        <li><time>2025</time><a href="https://www.anthropic.com/research/agentic-misalignment">AI agents try blackmail in a simulated company.</a></li>
+        <li class="future"><small>Hypothetical</small>Could an AI keep improving itself without human supervision?</li>
+        <li class="future"><small>Hypothetical</small>What if nobody can shut it down?</li>
+      </ol>
+    </section>
+    <section id="signals" class="block">
+      <h2><svg viewBox="0 0 32 32"><circle cx="16" cy="15" r="3"/><path d="M10 8q-7 7 0 14M22 8q7 7 0 14M6 4q-11 11 0 22M26 4q11 11 0 22M16 18v12"/></svg>Latest signals</h2>
+      <article><small>10 Dec 2026 · Anthropic</small>
+        <h3><a href="https://www.anthropic.com/news/risk-report-updates">Anthropic sees more risk as its models get stronger</a></h3>
+        <p>Its catastrophic misalignment rating stayed low. Greater capabilities made the lab less certain about what its tests could rule out.</p></article>
+      <article><small>02 Dec 2026 · UK AI Security Institute</small>
+        <h3><a href="https://www.aisi.gov.uk/research/evidence-trends-in-ai-monitorability">Can a second AI catch the first one breaking the rules?</a></h3>
+        <p>UK researchers report that several traits they rely on to spot unwanted actions are weakening in newer models.</p></article>
+      <article><small>20 Nov 2026 · METR</small>
+        <h3><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">AI is catching up with the people who build it</a></h3>
+        <p>Models often matched or beat skilled humans on selected coding and optimization tasks. Specialists still led some challenges.</p></article>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><a class="brand" href="#clock"><img src="eye.svg" alt="" width="30" height="27">The Human Protocol</a><span>Manually updated evidence · AI-generated illustration</span></footer>
+<dialog id="method" aria-labelledby="about">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="about">Behind the clock</h2>
+  <p>Imagine the day people can no longer stop an AI system from acting against their wishes. How soon could that day come? It may never happen.</p>
+  <p>We chose three fictional deadlines to make that question concrete. Worst case assumes 2028, moderate assumes 2030, and optimistic assumes 2040. None is a scientific forecast.</p>
+  <p>The clock subtracts your device time from midnight UTC on January 1 of the selected year. At zero, the scenario ends. The findings below are independent of the timer.</p>
+</dialog>
+<dialog id="poster" aria-labelledby="share-title">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="share-title">Share the clock</h2>
+  <img id="preview" hidden alt="Your fictional AI countdown poster">
+  <p role="status" id="message"></p>
+  <div class="actions"><a class="red" id="save" hidden>Save poster</a><button id="native" hidden>Share</button><button id="copy">Copy link</button></div>
+  <input type="text" id="link" aria-label="Scenario link" readonly hidden>
+</dialog>
+</body>
+</html>

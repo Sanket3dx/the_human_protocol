@@ -1,4 +1,0 @@
----
-import { transmissions } from '../data/home';
----
-<section id="transmissions" class="dashboard-panel transmission-list"><div class="panel-title"><span class="panel-icon">◉</span><div><p class="eyebrow">INCOMING TRANSMISSIONS</p><h2>Latest intelligence</h2></div><a class="text-link" href="#transmissions">VIEW ALL →</a></div>{transmissions.map((signal, index) => <article class="transmission-row"><span class="row-number">0{index + 1}</span><div><span class="row-tag">{signal.tag}</span><h3>{signal.title}</h3><p>{signal.text}</p></div><span class="row-arrow">›</span></article>)}</section>

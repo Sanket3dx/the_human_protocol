@@ -1,5 +1,0 @@
----
-interface Props { id: string; eyebrow: string; icon: string; title: string; text: string; action: string }
-const { id, eyebrow, icon, title, text, action } = Astro.props;
----
-<article id={id} class="card feature"><p class="eyebrow">{eyebrow}</p><span class="feature-icon">{icon}</span><h3>{title}</h3><p>{text}</p><a class="read-link" href={id === 'anomaly-archives' ? '/anomalies' : `#${id}`}>{action} →</a></article>
