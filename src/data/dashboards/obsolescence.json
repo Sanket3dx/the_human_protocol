@@ -1,0 +1,19 @@
+{
+  "section": "professions",
+  "title": "Occupation exposure at a glance",
+  "description": "A data-first view of selected occupation projections and the tasks that may change as software becomes cheaper to produce.",
+  "updatedAt": "2026-12-18",
+  "status": "Latest reviewed snapshot",
+  "metrics": [
+    {"label": "Software developer projection", "value": "+10.2%", "detail": "Projected US employment change from 2025 to 2035.", "scope": "United States · BLS occupation projection", "sourceIds": ["bls-software-developers"]},
+    {"label": "Computer programmer projection", "value": "−7.3%", "detail": "Projected US employment change from 2025 to 2035.", "scope": "United States · BLS occupation projection", "sourceIds": ["bls-computer-projections"]},
+    {"label": "Customer support projection", "value": "−5.0%", "detail": "Projected US employment change from 2025 to 2035.", "scope": "United States · BLS occupation projection", "sourceIds": ["bls-customer-service"]},
+    {"label": "What the number does not say", "value": "TASKS", "detail": "An occupation projection is not a direct estimate of jobs lost to AI.", "scope": "Interpretation rule · Human Protocol", "sourceIds": []}
+  ],
+  "charts": [
+    {"title": "Selected US occupation projections", "subtitle": "Projected employment change, 2025–2035", "valueLabel": "Change", "note": "BLS projections cover whole occupations and reflect many economic and technological influences. They are not an AI layoff forecast.", "sourceIds": ["bls-computer-projections", "bls-software-developers", "bls-customer-service"], "items": [{"label": "Software developers", "value": 10.2, "display": "+10.2%"}, {"label": "Computer programmers", "value": -7.3, "display": "−7.3%"}, {"label": "Customer support representatives", "value": -5, "display": "−5.0%"}]}
+  ],
+  "tables": [
+    {"title": "How to read the index", "columns": ["Layer", "Question", "Meaning"], "rows": [["Capability", "Can a tool perform this task?", "A technical observation, not a labor forecast."], ["Exposure", "How much of the role contains this task?", "A role-specific interpretation."], ["Employment", "What does the official projection say?", "A geographic and time-bounded forecast."], ["Agency", "What remains accountable to a person?", "Judgment, verification and responsibility."], ["Sources", "BLS occupation data and selected studies", "Read the scope before comparing values."]]}
+  ]
+}

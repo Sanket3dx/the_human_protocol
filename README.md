@@ -23,14 +23,14 @@ Output: `dist/`. No database, API, Docker, authentication, secrets, or runtime e
 - `src/content/anomalies/*.json`: incident and experiment records.
 - `src/content/professions/*.json`: occupational profiles.
 - `src/content/transmissions/*.md`: the single long-form editorial stream, including cross-topic essays.
-- `src/content/power-and-wealth/*.md`: dashboard draft placeholders.
-- `src/content/force-and-autonomy/*.md`: dashboard draft placeholders.
-- `src/data/signals.json`: evidence-graded signals linked to published records.
+- `src/data/dashboards/*.json`: independent datasets for the occupation, anomaly, wealth and force dashboards.
+- `src/data/signals.json`: evidence-graded signals linked directly to source IDs.
 - `src/data/sources.json`: canonical source metadata (one record per source).
 - `src/content.config.ts`: collection schemas.
-- `src/lib/catalog.ts`: published projection, referential validation, metrics and search.
+- `src/lib/catalog.ts`: editorial projection, referential validation, metrics and search.
+- `src/lib/dashboard.ts`: dashboard dataset contract and source validation.
 
-The four draft templates are placeholders for authors; none are public. Start by copying a template to a meaningful slug and assigning a new permanent ID. See [TECHNICAL_SPEC.md](TECHNICAL_SPEC.md) for field rules and publishing. All claims need human verification. Sixteen source-backed records are currently approved for the preview, including the first Force & Autonomy dossier. New articles require owner review and approval. Every published record needs a distinct SEO title, description, keyword target, related search phrases and at least two reader questions answered from the evidence.
+The draft templates are placeholders for authors; none are public. Start by copying a template to a meaningful slug and assigning a new permanent ID. See [TECHNICAL_SPEC.md](TECHNICAL_SPEC.md) for field rules and publishing. All claims need human verification. Transmissions require editorial review; dashboards require a reviewed dataset snapshot, scope, update date and source trail. A dashboard does not need an article to function.
 
 ## Deployment — GitHub Pages
 

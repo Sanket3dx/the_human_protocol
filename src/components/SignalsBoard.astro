@@ -1,14 +1,12 @@
 ---
-import { recordUrl, type RecordEntry } from '../lib/catalog';
-import { signalEvidence, signals } from '../lib/signals';
-const { records } = Astro.props as { records: RecordEntry[] };
+import { signalSources, signals } from '../lib/signals';
 ---
 <section class="signals-board" aria-labelledby="signals-board-heading">
   <div class="signal-intro">
     <div>
       <p class="eyebrow">EVIDENCE-GRADED PATTERNS</p>
       <h2 id="signals-board-heading">Follow the pattern. Stop before the leap.</h2>
-      <p>Signals are connections worth examining, not permission to turn uncertainty into a fact. Every card names its evidence level and links back to the published records behind it.</p>
+      <p>Signals are connections worth examining, not permission to turn uncertainty into a fact. Every card names its evidence level and links to the source trail behind it.</p>
     </div>
     <div class="signal-legend" aria-label="Evidence grades">
       <span class="signal-key documented">Documented</span>
@@ -18,13 +16,13 @@ const { records } = Astro.props as { records: RecordEntry[] };
   </div>
   <div class="signal-grid">
     {signals.map(signal => {
-      const evidence = signalEvidence(signal, records);
+      const sources = signalSources(signal);
       return <article class:list={['signal-card', signal.gradeTone]}>
         <div class="signal-card-top"><span class="signal-id">{signal.id}</span><span class="signal-grade">{signal.grade}</span></div>
         <h3>{signal.title}</h3>
         <p>{signal.claim}</p>
         <p class="signal-question">{signal.question}</p>
-        <div class="signal-evidence"><small>FOLLOW THE EVIDENCE</small>{evidence.map(record => <a href={recordUrl(record)}>{record.data.recordId} · {record.data.title}</a>)}</div>
+        <div class="signal-evidence"><small>FOLLOW THE SOURCE TRAIL</small>{sources.map(source => <a href={source.url}>{source.publisher} · {source.title}</a>)}</div>
       </article>;
     })}
   </div>

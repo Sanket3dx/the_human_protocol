@@ -1,0 +1,20 @@
+{
+  "section": "power-and-wealth",
+  "title": "Ownership concentration at a glance",
+  "description": "A data-first view of who owns financial assets and the infrastructure through which machine intelligence is delivered.",
+  "updatedAt": "2026-12-18",
+  "status": "Latest reviewed snapshot",
+  "metrics": [
+    {"label": "Corporate equities held by wealthiest 10%", "value": "≈88%", "detail": "Share of measured US corporate equities and mutual fund shares.", "scope": "United States · Federal Reserve · Q2 2026", "sourceIds": ["fred-dfa-equities-2026q2"]},
+    {"label": "Corporate equities held by bottom 50%", "value": "<1%", "detail": "Share of the same measured asset category.", "scope": "United States · Federal Reserve · Q2 2026", "sourceIds": ["fred-dfa-equities-2026q2"]},
+    {"label": "AWS share in investigated IaaS market", "value": "30–40%", "detail": "Approximate share in the market scope examined by the UK competition authority.", "scope": "UK / EEA IaaS market · 2024", "sourceIds": ["cma-cloud-market-2025"]},
+    {"label": "Microsoft share in investigated IaaS market", "value": "30–40%", "detail": "Approximate share in the same defined market scope.", "scope": "UK / EEA IaaS market · 2024", "sourceIds": ["cma-cloud-market-2025"]}
+  ],
+  "charts": [
+    {"title": "Measured household equity ownership", "subtitle": "Share of US corporate equities and mutual fund shares", "valueLabel": "Share", "note": "This is one Federal Reserve asset category, not all wealth or global ownership. The estimates can be revised.", "sourceIds": ["fred-dfa-equities-2026q2"], "items": [{"label": "Wealthiest 10%", "value": 88, "display": "≈88%"}, {"label": "Bottom 50%", "value": 0.9, "display": "<1%"}]},
+    {"title": "Cloud infrastructure concentration", "subtitle": "Approximate share in the investigated UK IaaS market", "valueLabel": "Share", "note": "The market definition and geography matter. This is not a global cloud ownership estimate.", "sourceIds": ["cma-cloud-market-2025"], "items": [{"label": "AWS", "value": 35, "display": "30–40%"}, {"label": "Microsoft", "value": 35, "display": "30–40%"}]}
+  ],
+  "tables": [
+    {"title": "What concentration changes", "columns": ["Layer", "Measured here", "Still unknown"], "rows": [["Financial ownership", "Who holds a defined category of assets.", "Every form of wealth or influence."], ["Infrastructure", "Share in a defined cloud market.", "The whole global AI stack."], ["Partnerships", "Selected arrangements examined by regulators.", "Every private agreement."], ["Human outcome", "Possible distribution of gains.", "The future path; policy and bargaining still matter."]]}
+  ]
+}

@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { sitePath } from '../lib/paths';
 import { agendaAxis, evidenceLabel, getPublished, recordUrl, sectionUrl } from '../lib/catalog';
+import { getDashboard, type DashboardSection } from '../lib/dashboard';
+import { signals } from '../lib/signals';
 import { heroImages } from '../lib/images';
 import DataBarChart from '../components/DataBarChart.astro';
 import DataMetric from '../components/DataMetric.astro';
@@ -9,7 +11,9 @@ import StayInformed from '../components/StayInformed.astro';
 const entries = await getPublished();
 const editorialCollections = new Set(['transmissions','power-and-wealth','force-and-autonomy']);
 const editorialEntries = entries.filter(entry => editorialCollections.has(entry.collection));
-const countFor = (key: string) => key === 'transmissions' ? editorialEntries.length : entries.filter(entry => entry.collection === key).length;
+const dashboardData = Object.fromEntries((['professions','anomalies','power-and-wealth','force-and-autonomy'] as DashboardSection[]).map(key => [key, getDashboard(key)])) as Record<DashboardSection, ReturnType<typeof getDashboard>>;
+const countFor = (key: string) => key === 'transmissions' ? editorialEntries.length : key === 'signals-and-conspiracies' ? signals.length : dashboardData[key as DashboardSection].metrics.length;
+const countLabelFor = (key: string) => key === 'transmissions' ? 'Editorial files' : key === 'signals-and-conspiracies' ? 'Evidence patterns' : 'Dashboard metrics';
 const modules = [
  {key:'transmissions', title:'Transmissions', line:'The long-form record of what is changing.', image:'/images/transmissions-hero.webp'},
  {key:'professions', title:'Obsolescence Index', line:'Where are tasks and livelihoods under pressure?', image:'/images/command-center-hero.webp'},
@@ -42,7 +46,7 @@ const questions = [
     <div class="scan"></div>
     <div class="copy"><p class="kicker">THE AGE OF HUMAN OBSOLESCENCE?</p><h1>WE CREATED<br/>INTELLIGENCE.<br/><em>AT WHAT COST?</em></h1><p>Our livelihoods. Our privacy. Our autonomy. What happens when humanity is no longer necessary?</p><a class="btn" href="#intelligence">Explore the evidence →</a></div>
   </section>
-  <div class="counters">{modules.map(m=><a href={sectionUrl(m.key)}><span>{m.title}</span><strong>{String(countFor(m.key)).padStart(2,'0')}</strong><small>{m.key === 'signals-and-conspiracies' ? 'Evidence patterns' : m.key === 'transmissions' ? 'Editorial files' : 'Archive records'}</small></a>)}</div>
+  <div class="counters">{modules.map(m=><a href={sectionUrl(m.key)}><span>{m.title}</span><strong>{String(countFor(m.key)).padStart(2,'0')}</strong><small>{countLabelFor(m.key)}</small></a>)}</div>
   <section class="visualization-section" aria-labelledby="signals-heading">
     <div class="unit-heading"><h2 id="signals-heading">THE NUMBERS BEHIND THE FEAR</h2><p>These are measured outcomes and market facts—not predictions of an inevitable future.</p></div>
     <div class="data-grid">

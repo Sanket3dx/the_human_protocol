@@ -7,6 +7,13 @@
 - Added the Signals & Conspiracies evidence board with four linked signals and three evidence grades: documented pattern, interpretation grounded in evidence and open question.
 - Added redirects for the former Power & Wealth and Force & Autonomy essay URLs.
 
+## Independent dashboard datasets
+
+- Added standalone dashboard JSON snapshots for Obsolescence, Anomalies, Power & Wealth and Force & Autonomy.
+- Added a shared dataset contract with metrics, charts, tables, update status and source validation.
+- Removed dashboard-page dependence on published editorial records; Transmissions remains the only article stream.
+- Changed Signals & Conspiracies to resolve source IDs directly instead of requiring related article records.
+
 ## 2026-12-17 — Phase 1
 - Owner-approved branch and static-only architecture; main retains prior work.
 - Standalone Astro project, JSON/Markdown data, source and related-ID validation, public-only content projection and four detail/list templates.

@@ -1,0 +1,19 @@
+{
+  "section": "anomalies",
+  "title": "Documented system behavior at a glance",
+  "description": "A case inventory for unusual model behavior, deployed automation failures and corrective responses. The dashboard counts cases; it does not rank danger.",
+  "updatedAt": "2026-12-18",
+  "status": "Latest reviewed snapshot",
+  "metrics": [
+    {"label": "Cases in this snapshot", "value": "03", "detail": "Three documented cases are currently indexed in the anomaly dataset.", "scope": "Human Protocol inventory · reviewed 2026-12-17", "sourceIds": []},
+    {"label": "Controlled experiments", "value": "01", "detail": "A behavior observed under a controlled research setup.", "scope": "Case classification · not a deployment claim", "sourceIds": ["alignment-faking-2024"]},
+    {"label": "Deployment incidents", "value": "01", "detail": "An automated system produced a documented real-world consequence.", "scope": "Case classification · specific facts only", "sourceIds": ["moffatt-air-canada-2024"]},
+    {"label": "Corrective response", "value": "01", "detail": "A documented rollback or policy response is tracked separately from the original behavior.", "scope": "Case classification · mechanism may remain unknown", "sourceIds": ["openai-sycophancy-2025"]}
+  ],
+  "charts": [
+    {"title": "Case type inventory", "subtitle": "Number of documented cases by evidence setting", "valueLabel": "Cases", "note": "This is the current archive inventory, not a prevalence estimate. A small count can reflect limited coverage rather than a small real-world problem.", "sourceIds": ["alignment-faking-2024", "openai-sycophancy-2025", "moffatt-air-canada-2024"], "items": [{"label": "Controlled experiment", "value": 1, "display": "01"}, {"label": "Deployment incident", "value": 1, "display": "01"}, {"label": "Rollback / response", "value": 1, "display": "01"}]}
+  ],
+  "tables": [
+    {"title": "Minimum case fields", "columns": ["Field", "Why it matters", "Do not infer"], "rows": [["Observed behavior", "What actually happened in the source record.", "A general model tendency."], ["Context", "Where, when and under what conditions.", "That another deployment will match it."], ["Mechanism", "What the evidence establishes about cause.", "A technical explanation the source never tested."], ["Alternative explanations", "What remains plausible or unresolved.", "Certainty from a striking headline."]]}
+  ]
+}

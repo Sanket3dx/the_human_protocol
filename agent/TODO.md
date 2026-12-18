@@ -8,3 +8,4 @@
 | P1-010 | P1 | India and global profession coverage | Add India-specific or global occupational evidence only after identifying comparable official datasets; do not mix BLS projections with Indian labor-market claims |
 | P1-011 | P1 | Force & Autonomy series | Add separately reviewed dossiers on human control, private military power, battlefield surveillance and accountability; keep every claim source-backed and non-operational |
 | P1-012 | P1 | Dashboard data refresh | Replace archive-state counts with additional reviewed datasets as they are sourced; never label a static snapshot as live external monitoring |
+| P1-013 | P1 | Dashboard interaction | Add client-side filters, time-range toggles and downloadable data views after the first independent datasets are reviewed |

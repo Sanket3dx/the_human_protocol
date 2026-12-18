@@ -1,0 +1,24 @@
+---
+import type { DashboardDataset } from '../lib/dashboard';
+import DashboardChart from './DashboardChart.astro';
+import { sourceById } from '../lib/catalog';
+import { sitePath } from '../lib/paths';
+const { dataset } = Astro.props as { dataset: DashboardDataset };
+const metricSources = (ids: string[]) => [...new Set(ids)].map(sourceById);
+---
+<section class="dashboard-view" aria-labelledby="dashboard-title">
+  <section class="section dashboard-intro"><div class="section-head"><div><p class="eyebrow">STATS ONLY / INDEPENDENT DATASET</p><h2 id="dashboard-title">{dataset.title}</h2></div><span class="dashboard-status">{dataset.status} · {dataset.updatedAt}</span></div><p>{dataset.description}</p></section>
+  <section class="dashboard-metric-grid" aria-label="Dashboard metrics">
+    {dataset.metrics.map(metric => { const sources = metricSources(metric.sourceIds); return <article class="dashboard-metric"><p class="metric-label">{metric.label}</p><strong>{metric.value}</strong><p>{metric.detail}</p><small>{metric.scope}</small>{sources.length > 0 && <div class="metric-sources">{sources.map(source => <a href={source.url}>Source: {source.publisher}</a>)}</div>}</article>; })}
+  </section>
+  {(dataset.charts?.length ?? 0) > 0 && <section class="section dashboard-charts"><div class="section-head"><h2>Charts and comparisons</h2><span class="muted">Values are scoped to the source below each chart</span></div><div class="data-grid">{dataset.charts?.map(chart => <DashboardChart chart={chart}/>)}</div></section>}
+  {(dataset.tables?.length ?? 0) > 0 && <section class="section dashboard-tables">{dataset.tables?.map(table => <div class="dashboard-table-wrap"><h2>{table.title}</h2><div class="table-scroll"><table><thead><tr>{table.columns.map(column => <th scope="col">{column}</th>)}</tr></thead><tbody>{table.rows.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody></table></div></div>)}</section>}
+  <section class="dashboard-method"><p><strong>Dataset note:</strong> this page is generated from its own reviewed data snapshot. It does not require an editorial article to exist, and it is not an external real-time feed.</p><a href={sitePath('/methodology/')}>Read the data and review method →</a></section>
+</section>
+<style>
+.dashboard-status{font:.7rem var(--mono);color:var(--accent);letter-spacing:.05em;text-transform:uppercase}.dashboard-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}.dashboard-metric{min-height:220px;padding:1.15rem;background:var(--surface)}.dashboard-metric .metric-label{color:var(--muted);font:600 .68rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}.dashboard-metric strong{display:block;margin:.7rem 0;color:var(--accent);font:clamp(2.2rem,4vw,3.8rem)/1 var(--mono);letter-spacing:-.08em}.dashboard-metric p{margin-bottom:.65rem}.dashboard-metric small{display:block;color:var(--muted);font-size:.74rem}.metric-sources{display:grid;gap:.25rem;margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--line)}.metric-sources a{font:.7rem var(--mono)}.dashboard-charts .data-grid{margin-top:1rem}.dashboard-tables{display:grid;gap:1.5rem}.dashboard-table-wrap h2{font-size:1.35rem}.table-scroll{overflow-x:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:680px;background:var(--surface)}th,td{text-align:left;vertical-align:top;padding:.85rem 1rem;border-bottom:1px solid var(--line)}th{color:var(--accent);font:.68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#1a1215}td{color:#c6cdd6;font-size:.9rem}tr:last-child td{border-bottom:0}.dashboard-method{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-top:2.7rem;padding:1rem 1.2rem;border:1px dashed #5b3c43;background:#161012}.dashboard-method p{margin:0;max-width:75ch;font-size:.88rem}.dashboard-method strong{color:var(--accent)}@media(max-width:900px){.dashboard-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.dashboard-metric-grid{grid-template-columns:1fr}.dashboard-method{display:grid}}
+</style>
+<style>
+.dashboard-charts .data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:1rem}
+@media(max-width:900px){.dashboard-charts .data-grid{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,14 @@
+---
+import { sourceById } from '../lib/catalog';
+import type { DashboardChart as Chart } from '../lib/dashboard';
+const { chart } = Astro.props as { chart: Chart };
+const sources = [...new Set(chart.sourceIds)].map(sourceById);
+const max = Math.max(...chart.items.map(item => Math.abs(item.value)), 1);
+---
+<figure class="data-figure dashboard-chart">
+  <div class="data-heading"><div><p class="data-kicker">DATASET VISUALIZATION</p><h3>{chart.title}</h3><p>{chart.subtitle}</p></div><span class="data-unit">{chart.valueLabel}</span></div>
+  <div class="data-bars" role="list" aria-label={chart.title}>
+    {chart.items.map(item => <div class="data-row" role="listitem"><div class="data-label"><span>{item.label}</span>{item.note && <small>{item.note}</small>}</div><div class="data-track" aria-hidden="true"><span class:list={{negative:item.value < 0}} style={'width:' + Math.max(5, Math.abs(item.value) / max * 100) + '%'}></span></div><strong>{item.display}</strong></div>)}
+  </div>
+  <figcaption>{chart.note} {sources.length > 0 && <>Sources: {sources.map((source, index) => <><a href={source.url}>{source.publisher}</a>{index < sources.length - 1 ? ', ' : ''}</>)}</>} </figcaption>
+</figure>

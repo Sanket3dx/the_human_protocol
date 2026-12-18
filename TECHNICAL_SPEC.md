@@ -24,7 +24,19 @@ Trailing slashes are canonical for pages; sitemap and links use the same convent
 
 ## Data model and author workflow
 
-Every record has a globally unique permanent `recordId` (ANM/PRO/TRN/PWR/FOR prefixes), section-local stable lowercase `slug`, title, summary, status, optional ISO dates, tags, limits/uncertainties, source IDs, related record IDs. Published records also require SEO title/description, a distinct primary keyword, related phrases, and source-backed reader questions. Questions are rendered in ordinary visible HTML, not unsupported rich-result promises. JSON records have type-specific fields. Markdown articles carry these fields in frontmatter and the narrative in the body. Markdown narratives are surfaced through Transmissions; dashboard sections expose compact statistics and source links instead of an editorial feed. Signals are a separate validated data file that links back to published records and must declare their evidence grade. Read the schemas and draft templates for examples.
+Every record has a globally unique permanent `recordId` (ANM/PRO/TRN/PWR/FOR prefixes), section-local stable lowercase `slug`, title, summary, status, optional ISO dates, tags, limits/uncertainties, source IDs, related record IDs. Published editorial records also require SEO title/description, a distinct primary keyword, related phrases, and source-backed reader questions. Questions are rendered in ordinary visible HTML, not unsupported rich-result promises. JSON records have type-specific fields. Markdown articles carry these fields in frontmatter and the narrative in the body. Markdown narratives are surfaced through Transmissions. Dashboard sections are independent JSON datasets with their own title, description, `updatedAt`, status, metrics, optional charts and tables, and source IDs; they do not call `getPublished()` and do not need an article to exist. Signals are a separate source-linked data file and must declare their evidence grade. Read the schemas and draft templates for examples.
+
+Dashboard dataset example:
+
+```json
+{
+  "section": "power-and-wealth",
+  "title": "Ownership concentration at a glance",
+  "updatedAt": "2026-12-18",
+  "status": "Latest reviewed snapshot",
+  "metrics": [{"label": "Example", "value": "88%", "detail": "Scoped fact", "scope": "Country · year", "sourceIds": ["source-id"]}]
+}
+```
 
 Source registry entries:
 

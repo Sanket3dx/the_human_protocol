@@ -119,9 +119,13 @@ test('command center separates transmissions from stats dashboards and signals',
     assert.ok(html.includes('href="'+base+'/'+route+'"'));
   }
   assert.match(read('transmissions/index.html'), /THE ONE EDITORIAL STREAM/);
-  assert.match(read('professions/index.html'), /STATS ONLY \/ NO EDITORIAL FEED/);
+  assert.match(read('professions/index.html'), /TOOL \/ DATA DASHBOARD/);
+  assert.match(read('professions/index.html'), /STATS ONLY \/ INDEPENDENT DATASET/);
+  assert.match(read('power-and-wealth/index.html'), /Ownership concentration at a glance/);
+  assert.doesNotMatch(read('power-and-wealth/index.html'), /Long-form investigations/);
   assert.match(read('signals-and-conspiracies/index.html'), /Follow the pattern/);
   assert.match(read('signals-and-conspiracies/index.html'), /Open question/);
+  assert.match(read('signals-and-conspiracies/index.html'), /FOLLOW THE SOURCE TRAIL/);
   assert.match(read('manifesto/index.html'), /Our resistance is peaceful/);
   assert.match(read('tracker/index.html'), /Published signals/);
   assert.match(read('corrections/index.html'), /If we get it wrong/);

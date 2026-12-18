@@ -1,0 +1,16 @@
+{
+  "section": "force-and-autonomy",
+  "title": "Force and control at a glance",
+  "description": "A governance dashboard for autonomous force: what is defined, what is documented and what remains a hypothetical warning.",
+  "updatedAt": "2026-12-18",
+  "status": "Latest reviewed snapshot",
+  "metrics": [
+    {"label": "Definitions and governance sources", "value": "04", "detail": "UN, UNODA and ICRC documents used for the current terminology and governance frame.", "scope": "International governance sources · accessed 2026-12-17", "sourceIds": ["un-autonomous-weapons-faq-2026", "icrc-autonomous-weapons-faq-2026", "unoda-lethal-autonomous-weapons", "icrc-autonomous-weapons-ihl-2026"]},
+    {"label": "Human-control question", "value": "OPEN", "detail": "Meaningful human judgment and accountability remain the central governance test.", "scope": "Interpretive dashboard status", "sourceIds": ["un-autonomous-weapons-faq-2026", "icrc-autonomous-weapons-faq-2026"]},
+    {"label": "5,000-machine private force", "value": "HYPOTHETICAL", "detail": "A thought experiment about concentrated force, not a report of an existing capability.", "scope": "Scenario status · no operational claim", "sourceIds": ["icrc-autonomous-weapons-ihl-2026"]},
+    {"label": "Operational guidance", "value": "0", "detail": "No instructions for building, arming or deploying weapons are published.", "scope": "Editorial safety boundary", "sourceIds": []}
+  ],
+  "tables": [
+    {"title": "Decision authority spectrum", "columns": ["System mode", "Decision at the moment of force", "Dashboard status"], "rows": [["Remote-controlled", "Human operator", "Documented concept"], ["AI-assisted", "Human plus machine recommendation", "Documented concept"], ["Autonomous", "System may identify, select or apply force without intervention", "Governance question"], ["Private autonomous force", "Accountability and intervention may be concentrated", "Hypothetical scenario"]]}
+  ]
+}

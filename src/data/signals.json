@@ -6,7 +6,7 @@
     "grade": "Documented pattern",
     "gradeTone": "documented",
     "question": "When does a helpful service become a system of observation?",
-    "recordIds": ["TRN-000002", "ANM-000003", "ANM-000004"]
+    "sourceIds": ["ftc-social-platform-surveillance-2024", "ftc-xmode-final-order-2024"]
   },
   {
     "id": "SIG-000002",
@@ -15,7 +15,7 @@
     "grade": "Documented pattern",
     "gradeTone": "documented",
     "question": "Who carries the cost when the interface is wrong?",
-    "recordIds": ["ANM-000002", "ANM-000004"]
+    "sourceIds": ["moffatt-air-canada-2024", "openai-sycophancy-2025"]
   },
   {
     "id": "SIG-000003",
@@ -24,7 +24,7 @@
     "grade": "Interpretation grounded in evidence",
     "gradeTone": "interpretation",
     "question": "Who gets the time and wealth created by machine productivity?",
-    "recordIds": ["PWR-000002", "PRO-000002", "PRO-000003"]
+    "sourceIds": ["fred-dfa-equities-2026q2", "cma-cloud-market-2025", "qje-generative-ai-work"]
   },
   {
     "id": "SIG-000004",
@@ -33,6 +33,6 @@
     "grade": "Open question",
     "gradeTone": "open",
     "question": "What safeguards would remain if private wealth controlled autonomous force?",
-    "recordIds": ["FOR-000001"]
+    "sourceIds": ["un-autonomous-weapons-faq-2026", "icrc-autonomous-weapons-faq-2026"]
   }
 ]

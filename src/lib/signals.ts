@@ -1,5 +1,5 @@
 import rawSignals from '../data/signals.json';
-import type { RecordEntry } from './catalog';
+import { sourceById } from './catalog';
 
 export type SignalGradeTone = 'documented' | 'interpretation' | 'open';
 export type Signal = {
@@ -9,16 +9,11 @@ export type Signal = {
   grade: string;
   gradeTone: SignalGradeTone;
   question: string;
-  recordIds: string[];
+  sourceIds: string[];
 };
 
 export const signals = rawSignals as Signal[];
 
-export function signalEvidence(signal: Signal, records: RecordEntry[]) {
-  const recordMap = new Map(records.map(record => [record.data.recordId, record]));
-  return signal.recordIds.map(id => {
-    const record = recordMap.get(id);
-    if (!record) throw new Error(`Unknown signal record ${id} for ${signal.id}`);
-    return record;
-  });
+export function signalSources(signal: Signal) {
+  return signal.sourceIds.map(sourceById);
 }
